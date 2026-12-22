@@ -1,0 +1,6 @@
+{
+  "name": "Upchar PLUS Polyclinic & Diagnostic Center",
+  "description": "Upchar PLUS Polyclinic & Diagnostic Center in Mhasrul, Nashik offers medical consultations, diagnostic services and preventive healthcare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

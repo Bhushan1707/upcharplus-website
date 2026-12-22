@@ -1,0 +1,2074 @@
+# UPCHAR PLUS — OUR MEDICAL & DIAGNOSTIC SERVICES PAGE
+
+## 1. Role and objective
+
+Act as a senior UI/UX designer, frontend architect and creative frontend developer with over 10 years of experience developing premium healthcare websites.
+
+I already have an existing Upchar PLUS Polyclinic & Diagnostic Centre website with a developed Home page and About Us page.
+
+Now I want to develop the next dedicated page:
+
+**Our Medical & Diagnostic Services**
+
+I have attached the complete approved page design image.
+
+Use the attached image as the primary visual reference and reproduce it as closely as possible.
+
+This is a reference-based development task, not a redesign task.
+
+Match the attached image's:
+
+- Section sequence.
+- Content placement.
+- Typography.
+- Image composition.
+- Image cropping.
+- Card designs.
+- Glassmorphism effects.
+- Icons.
+- Background gradients.
+- Organic curved shapes.
+- Button styles.
+- Horizontal and vertical spacing.
+- Colour combinations.
+- Overall visual proportions.
+
+The page must look like a premium, professionally developed extension of the existing Upchar PLUS website.
+
+Do not modify the existing Home page or About Us page.
+
+---
+
+# 2. Existing project integration
+
+Before implementing the page, thoroughly inspect the existing application.
+
+Identify:
+
+- Existing framework and architecture.
+- Routing configuration.
+- Header and Footer components.
+- Global CSS and design tokens.
+- Existing fonts.
+- Shared buttons and card components.
+- Existing animation libraries.
+- Smooth scrolling implementation.
+- Appointment booking functionality.
+- Language switching functionality.
+- Responsive breakpoints.
+
+Reuse the existing architecture and components.
+
+Create the dedicated page route:
+
+`/services`
+
+If an existing Our Services route is already available, use it instead of creating a duplicate.
+
+Update the Our Services navigation link.
+
+Highlight Our Services as the active navigation item.
+
+When navigating to this page, scroll to the top and play the page entrance animations.
+
+Do not create a separate application.
+
+---
+
+# 3. Strict reference matching
+
+The attached image is the approved visual design.
+
+Do not replace its design with a generic medical website template.
+
+Preserve:
+
+- Nine service cards in a three-column, three-row grid.
+- Floating glass service navigation strip.
+- Premium glass icon tiles.
+- Photographic card headers.
+- Green outline buttons.
+- General Medicine detailed section.
+- Six Why Choose Us features.
+- Six health package cards.
+- Four-step patient care journey.
+- Dark teal appointment CTA banner.
+- Existing website header and footer.
+
+Do not implement the attached image as one large screenshot.
+
+Every heading, paragraph, image, icon, button and card must be developed as an independent responsive HTML element.
+
+All functionality must work.
+
+The official Upchar PLUS website document takes priority over generated mockup text for medical service information, operational status and clinic details.
+
+---
+
+# 4. Branding and visual design system
+
+## Official identity
+
+Brand name:
+
+उपचार PLUS
+
+English name:
+
+UPCHAR PLUS POLYCLINIC & DIAGNOSTIC CENTRE
+
+Tagline:
+
+Your Health. Our Priority.
+
+Location:
+
+Mhasrul, Nashik, Maharashtra, India.
+
+Use the original approved Upchar PLUS logo and icon already available in the project.
+
+Do not recreate, recolour, distort or modify the original logo.
+
+The generated reference image may contain minor logo inaccuracies. Ignore those inaccuracies and use the actual brand assets.
+
+## Colour palette
+
+Reuse the existing homepage colour palette.
+
+Recommended supporting colours:
+
+| Purpose | Colour |
+|---|---|
+| Primary Navy | #09264A |
+| Brand Green | #009447 |
+| Primary Teal | #008477 |
+| Dark Green | #006F48 |
+| Deep Teal | #043238 |
+| Red Heart Accent | #FF4935 |
+| Soft Mint | #E5F5EE |
+| Pale Mint | #F0FAF6 |
+| White | #FFFFFF |
+| Body Text | #405765 |
+| Muted Text | #677982 |
+| Light Border | #DCECE5 |
+
+Use navy and green combinations in headings exactly as presented in the attached image.
+
+Avoid introducing unrelated blue, purple, gold or neon colours.
+
+## Typography
+
+Reuse the existing website fonts.
+
+If required, use:
+
+- Headings: Manrope or Plus Jakarta Sans.
+- Body: Inter.
+- Marathi and Hindi: Noto Sans Devanagari.
+
+Recommended desktop typography:
+
+| Element | Font size | Weight |
+|---|---|---|
+| Page hero heading | 48–60px | 700–750 |
+| Section headings | 34–44px | 650–700 |
+| Service card titles | 21–24px | 650–700 |
+| Package titles | 18–21px | 650 |
+| Feature titles | 15–17px | 600–650 |
+| Body descriptions | 15–16px | 400 |
+| Card supporting text | 13–15px | 400 |
+| Button labels | 13–15px | 600 |
+
+Maintain premium typography without making all text unnecessarily bold.
+
+Use responsive clamp() typography.
+
+---
+
+# 5. Premium glassmorphism design
+
+Glassmorphism is an important part of the attached design.
+
+Create elegant translucent surfaces throughout the page without making the interface excessively glossy.
+
+Use glass effects for:
+
+- Hero service navigation strip.
+- Service cards.
+- Floating service icons.
+- General Medicine condition labels.
+- Why Choose Us feature cards.
+- Health package cards.
+- Patient journey cards.
+
+Suggested base glass style:
+
+```css
+.premium-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(224, 245, 236, 0.78)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 32px rgba(0, 103, 74, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+```
+
+Adjust these values to match the reference.
+
+Use:
+
+- Thin white highlights.
+- Subtle mint glow.
+- Soft depth.
+- Translucent surfaces.
+- Consistent rounded corners.
+- Gentle gradients.
+
+Do not use:
+
+- Excessive backdrop blur.
+- Heavy green shadows.
+- Neon glowing borders.
+- Excessive reflections.
+- Strong 3D effects.
+- Multiple unnecessary nested cards.
+
+Text readability must always remain excellent.
+
+---
+
+# 6. Complete page structure
+
+Develop the following sections in this exact order:
+
+1. Existing Header.
+2. Medical & Diagnostic Services Hero.
+3. All Our Services at a Glance.
+4. Nine Medical & Diagnostic Service Cards.
+5. General Medicine & Ongoing Care.
+6. Why Choose Upchar PLUS for Services?
+7. Health Check-up Packages.
+8. Your Care Journey with Us.
+9. Appointment CTA Banner.
+10. Existing Footer.
+
+Do not add unrelated sections.
+
+---
+
+# SECTION 01 — HEADER
+
+Reuse the existing website Header component.
+
+Preserve:
+
+- Original logo.
+- Navigation structure.
+- Existing fonts and colours.
+- Header height.
+- Sticky navigation.
+- Language selector.
+- Book Appointment button.
+- Mobile navigation.
+
+Highlight Our Services as the active navigation item.
+
+Do not create a different header based on minor differences in the generated image.
+
+Maintain consistency with Home and About Us.
+
+---
+
+# SECTION 02 — MEDICAL & DIAGNOSTIC SERVICES HERO
+
+## Layout
+
+Reproduce the compact split-layout hero from the attached reference.
+
+Desktop composition:
+
+- Left content: approximately 40%.
+- Right photograph: approximately 60%.
+- Height: approximately 380–460px at a 1440px desktop viewport.
+- Full-width pale mint background.
+- Organic curved image boundary.
+- Layered translucent mint-green decorative shapes.
+
+This should be a premium internal-page banner, not a full-screen homepage hero.
+
+## Left-side content
+
+Breadcrumb:
+
+Home > Our Services
+
+Main heading:
+
+**Our Medical &**
+**Diagnostic Services**
+
+Use deep navy for the first line.
+
+Use healthcare green for the second line.
+
+Supporting text:
+
+Comprehensive healthcare under one roof, with medical consultation, diagnostic investigations and patient-centred healthcare services.
+
+Additional supporting paragraph:
+
+Explore our range of medical consultation, modern diagnostic facilities and patient support services designed to make healthcare accessible and convenient.
+
+## Buttons
+
+Primary:
+
+Book an Appointment
+
+Secondary:
+
+Contact Us
+
+Primary button styling:
+
+- Green background.
+- White text.
+- Small calendar icon.
+- Pill-shaped.
+- Soft shadow.
+
+Secondary button styling:
+
+- White translucent background.
+- Navy text.
+- Small phone icon.
+- Thin green border.
+- Subtle glass effect.
+
+Connect both buttons to the existing website functionality.
+
+## Right-side photograph
+
+Use a premium, photorealistic medical consultation or diagnostic room photograph.
+
+The reference contains:
+
+- Ultrasound machine.
+- Examination couch.
+- Modern clinical interior.
+- Glass partitions.
+- Clean white walls.
+- Warm wood materials.
+- Natural lighting.
+- Upchar PLUS branding.
+
+Use the same composition and proportions.
+
+Do not use CT or MRI equipment.
+
+Do not generate incorrect Upchar PLUS wall signage.
+
+Use actual clinic photographs when available. Until then, use appropriate illustrative images that do not misrepresent the clinic's actual facilities.
+
+## Image shape
+
+Reproduce the flowing curved image boundary:
+
+- Broad organic curve on the left.
+- Soft mint layers behind the photograph.
+- Rounded upper-right corner.
+- Smooth green curve in the lower-right.
+- Subtle white edge highlight.
+
+The image should feel naturally integrated into the banner.
+
+## Animation
+
+On page entry:
+
+1. Breadcrumb fades in.
+2. First heading line reveals upward through a mask.
+3. Green heading line reveals next.
+4. Supporting paragraphs fade upward.
+5. Buttons appear sequentially.
+6. Photograph reveals through a clipping mask.
+7. Photograph scales smoothly from 1.07 to 1.
+8. Background shapes become visible subtly.
+
+Use a coordinated, overlapping timeline.
+
+Complete the primary entrance within approximately 1.3–1.6 seconds.
+
+---
+
+# SECTION 03 — ALL OUR SERVICES AT A GLANCE
+
+Create the premium floating glass service navigation strip shown below the hero.
+
+The strip should overlap the lower portion of the banner slightly.
+
+## Left-side label
+
+All Our Services
+at a Glance
+
+Use navy and green typography.
+
+## Nine service shortcuts
+
+1. General Medicine
+2. USG
+3. Laboratory
+4. Digital X-ray
+5. ECG
+6. 2D Echo
+7. PFT
+8. Pharmacy
+9. Day-care
+
+Each shortcut should contain:
+
+- Small green medical outline icon.
+- Compact navy label.
+- Translucent glass surface.
+- Subtle white border.
+- Comfortable spacing.
+
+Use a continuous rounded glass container.
+
+Avoid oversized individual shortcut cards.
+
+## Functionality
+
+Clicking each service shortcut should smoothly scroll to the corresponding service card or navigate to its available details page.
+
+Use stable section IDs.
+
+Account for the sticky header height.
+
+Provide a subtle active or hover state.
+
+On mobile, allow horizontal scrolling with touch support.
+
+## Animation
+
+- Entire glass strip rises approximately 30px into its final position.
+- Opacity transitions from 0 to 1.
+- Nine service shortcuts reveal sequentially.
+- Stagger approximately 50–70ms.
+- Duration approximately 650ms.
+
+---
+
+# SECTION 04 — OUR SERVICES AT UPCHAR PLUS
+
+This is the main section of the page.
+
+## Heading
+
+**Our Services at Upchar PLUS**
+
+Use navy for Our Services at.
+
+Use green for Upchar PLUS.
+
+Add short decorative green lines on both sides of the centered heading.
+
+Supporting text:
+
+From physician consultation to diagnostic investigations and patient support, our services are designed to provide a convenient and comprehensive healthcare experience.
+
+## Desktop layout
+
+Display exactly nine service cards in a three-column, three-row grid.
+
+Do not use a carousel on this dedicated Services page.
+
+The homepage already provides the services carousel.
+
+This page should allow patients to explore every service without repeatedly navigating slides.
+
+Grid arrangement:
+
+Row 1:
+- General Medicine.
+- Ultrasonography.
+- Laboratory Services.
+
+Row 2:
+- Digital X-ray.
+- ECG.
+- 2D Echocardiography.
+
+Row 3:
+- Pulmonary Function Test.
+- Pharmacy.
+- Day-care Facilities.
+
+Use consistent card heights and image proportions.
+
+---
+
+# 7. Exact nine service cards
+
+## CARD 01 — General Medicine & Physician Consultation
+
+Description:
+
+Comprehensive medical consultation for adults, focusing on diagnosis, treatment and management of common and chronic medical conditions.
+
+Key areas:
+
+- Diabetes & Hypertension.
+- Thyroid Disorders.
+- Fever & General Medical Care.
+
+Icon:
+
+Stethoscope.
+
+Image:
+
+Natural photograph of a physician discussing healthcare with a patient in a professional consultation room.
+
+Do not show a stock-image doctor as an actual Upchar PLUS doctor.
+
+Button:
+
+View Details
+
+Destination:
+
+`/services/general-medicine`
+
+---
+
+## CARD 02 — Ultrasonography (USG)
+
+Description:
+
+Non-invasive diagnostic imaging to evaluate internal organs and support the assessment of various medical conditions.
+
+Key areas:
+
+- Whole Abdomen & Pelvis.
+- Obstetric Ultrasound.
+- Gynecological Ultrasound.
+
+Icon:
+
+Ultrasound monitor.
+
+Image:
+
+Modern ultrasound examination equipment.
+
+Use the actual approved ultrasound machine photograph when available.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/ultrasonography`
+
+Additional official investigations to include on the dedicated detail page:
+
+- KUB Ultrasound.
+- Thyroid Ultrasound.
+- Soft Tissue Ultrasound.
+- Other clinically indicated examinations.
+
+All examinations must be subject to applicable clinical indications and regulatory requirements.
+
+---
+
+## CARD 03 — Laboratory Services
+
+Description:
+
+Laboratory investigations supporting diagnosis, disease monitoring and preventive healthcare.
+
+Key areas:
+
+- Hematology & CBC.
+- Diabetes & Thyroid Tests.
+- Kidney & Liver Function.
+
+Icon:
+
+Laboratory flask or microscope.
+
+Image:
+
+Professional laboratory environment with sample tubes and diagnostic instruments.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/laboratory`
+
+Do not include unsupported promises regarding report turnaround times.
+
+The dedicated Laboratory detail page should contain the complete investigation categories from the official document.
+
+---
+
+## CARD 04 — Digital X-ray
+
+Description:
+
+Digital radiography services to assist in evaluating medical and orthopedic conditions.
+
+Key areas:
+
+- Chest X-ray.
+- Bone & Joint X-ray.
+- Spine & Extremities.
+
+Icon:
+
+X-ray or skeleton imaging icon.
+
+Image:
+
+Actual digital radiography machine or professional X-ray viewing workstation.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/digital-x-ray`
+
+Do not use CT or MRI images.
+
+---
+
+## CARD 05 — ECG (Electrocardiography)
+
+Description:
+
+ECG records the electrical activity of the heart and assists in the evaluation of heart rhythm and cardiac abnormalities.
+
+Key areas:
+
+- Heart Rhythm Assessment.
+- Electrical Activity Recording.
+- Cardiac Evaluation.
+
+Icon:
+
+ECG waveform.
+
+Image:
+
+Professional ECG equipment with appropriate leads and waveform display.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/ecg`
+
+---
+
+## CARD 06 — 2D Echocardiography
+
+Description:
+
+Cardiac ultrasound examination used to evaluate the structure and function of the heart.
+
+Key areas:
+
+- Heart Chamber Assessment.
+- Pumping Function & Ejection Fraction.
+- Heart Valve Evaluation.
+
+Icon:
+
+Heart ultrasound or heart pulse icon.
+
+Image:
+
+Echocardiography equipment displaying a realistic cardiac ultrasound image.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/2d-echocardiography`
+
+Additional details for the dedicated page:
+
+- Wall motion abnormalities.
+- Other structural cardiac abnormalities.
+
+---
+
+## CARD 07 — Pulmonary Function Test (PFT)
+
+Description:
+
+Pulmonary function testing evaluates lung function and supports the assessment and monitoring of respiratory conditions.
+
+Key areas:
+
+- Lung Function Assessment.
+- Respiratory Evaluation.
+- Asthma & COPD Monitoring.
+
+Icon:
+
+Lungs.
+
+Image:
+
+Professional spirometry testing equipment.
+
+Use a realistic respiratory diagnostic setup.
+
+Button:
+
+View Details
+
+Destination:
+
+`/diagnostics/pft`
+
+---
+
+## CARD 08 — Pharmacy
+
+Description:
+
+Convenient access to prescribed medicines and selected healthcare products at the healthcare centre.
+
+Key areas:
+
+- Prescription Medicines.
+- Commonly Prescribed Medicines.
+- Healthcare Products.
+
+Icon:
+
+Capsule or pharmacy symbol.
+
+Image:
+
+Clean and organized pharmacy shelves.
+
+Button:
+
+View Details
+
+Destination:
+
+`/services/pharmacy`
+
+Medicine availability must remain subject to stock and applicable pharmacy requirements.
+
+Do not advertise the pharmacy as operational until confirmed.
+
+---
+
+## CARD 09 — Day-care Facilities
+
+Description:
+
+Planned facilities for appropriate medical observation and short-duration treatment, according to clinical suitability and operational availability.
+
+Key areas:
+
+- Medical Observation.
+- Short-duration Treatment.
+- Patient Monitoring.
+
+Icon:
+
+Medical bed.
+
+Image:
+
+Clean and comfortable day-care observation room.
+
+Button:
+
+View Details
+
+Destination:
+
+`/services/day-care`
+
+Day-care is described as a planned facility in the official document.
+
+Do not imply that inpatient admission, ICU, emergency care or 24-hour monitoring is available.
+
+---
+
+# 8. Service card visual design
+
+Follow the attached reference as closely as possible.
+
+Each card should contain:
+
+1. Large landscape medical photograph.
+2. Floating glass icon tile.
+3. Navy service title.
+4. Short service description.
+5. Three key service features.
+6. Compact View Details button.
+
+## Card container
+
+Recommended desktop styling:
+
+- Border radius: 22–26px.
+- Thin translucent white border.
+- Soft mint-green glass background.
+- Subtle inner white highlight.
+- Very light green shadow.
+- Overflow hidden where appropriate.
+- Equal card heights within each row.
+
+## Image area
+
+- Approximately 190–240px height at desktop sizes.
+- Full card width.
+- Object-fit: cover.
+- Carefully adjusted object-position.
+- Rounded upper corners.
+- Subtle curved or softened lower boundary.
+- Natural photographic colours.
+
+Keep all nine image areas consistent.
+
+## Floating icon tile
+
+Position the icon tile overlapping the photograph and content boundary.
+
+- Approximately 48–56px square.
+- White translucent glass background.
+- Rounded corners.
+- Green outline medical icon.
+- Thin white border.
+- Soft mint shadow.
+
+Do not make icons unnecessarily large.
+
+## Card content area
+
+Use comfortable internal padding.
+
+- Title in navy.
+- Description in grey-blue.
+- Three supporting features with small green check icons.
+- Consistent feature spacing.
+- Compact typography.
+- No excessive blank space.
+
+## View Details button
+
+Use a small outlined green pill-shaped button.
+
+Label:
+
+View Details →
+
+Styling:
+
+- Translucent mint background.
+- Thin green border.
+- Medium-weight green typography.
+- Small right arrow.
+- Subtle glass highlight.
+
+Align buttons consistently across all cards.
+
+Do not create a large full-width solid button.
+
+If the corresponding detail page is not yet implemented, provide an accessible expandable detail panel using the official service content, rather than linking to a broken route.
+
+---
+
+# 9. Service card reveal animations
+
+This should be one of the most premium animation sequences on the page.
+
+Use the previously shared CareNova website video as the animation inspiration.
+
+Do not animate all nine cards simultaneously.
+
+Reveal each row as it enters the viewport.
+
+## Row-by-row reveal
+
+For each row:
+
+- First card starts immediately.
+- Second card starts approximately 120ms later.
+- Third card starts approximately 240ms later.
+
+Initial state:
+
+- Opacity: 0.
+- TranslateY: 40px.
+- Scale: 0.96.
+
+Final state:
+
+- Opacity: 1.
+- TranslateY: 0.
+- Scale: 1.
+
+Duration:
+
+750–900ms.
+
+Easing:
+
+`power3.out`
+
+The result should feel smooth and premium, without bouncing.
+
+## Photograph reveal
+
+Each image should reveal through a subtle clipping mask.
+
+Initial:
+
+- Image scale: 1.06.
+- Partial clipping.
+- Gentle opacity transition.
+
+Final:
+
+- Image scale: 1.
+- Full image visibility.
+
+Duration:
+
+Approximately 1.0–1.2 seconds.
+
+## Floating icon animation
+
+Reveal the icon tile slightly after the card starts appearing.
+
+- Scale: 0.88 to 1.
+- Opacity: 0 to 1.
+- TranslateY: 10px to 0.
+
+## Supporting features animation
+
+Reveal the three key features sequentially using a small 50–70ms stagger.
+
+Keep the feature animation subtle.
+
+## Hover interaction
+
+On desktop:
+
+- Card rises approximately 4px.
+- Shadow becomes slightly stronger.
+- Border receives a subtle green tint.
+- Image scales to approximately 1.035.
+- View Details arrow moves 3px to the right.
+- Icon tile becomes slightly brighter.
+
+Transition duration:
+
+250–350ms.
+
+Do not use continuous floating effects, card rotation on hover or aggressive image zoom.
+
+---
+
+# SECTION 05 — GENERAL MEDICINE & ONGOING CARE
+
+This section provides additional information about physician consultation, as specified in the official website document.
+
+Do not omit it.
+
+## Layout
+
+Two-column composition.
+
+- Left photograph: approximately 38–42%.
+- Right content: approximately 58–62%.
+
+Use the same curved image framing and compact condition-label design shown in the attached reference.
+
+## Left photograph
+
+Use a realistic physician-patient consultation photograph.
+
+The image should communicate:
+
+- Listening to patient concerns.
+- Professional medical assessment.
+- Personal attention.
+- Compassionate communication.
+
+Use illustrative photography without identifying the model as an actual clinic doctor.
+
+## Right content
+
+Heading:
+
+**General Medicine & Ongoing Care**
+
+Use navy and green emphasis.
+
+Supporting text:
+
+Our physician consultation services focus on comprehensive clinical evaluation, appropriate investigations, individualized treatment and regular follow-up.
+
+## Official areas of medical care
+
+Include all eleven categories from the official document:
+
+1. Diabetes Mellitus.
+2. Hypertension.
+3. Thyroid Disorders.
+4. Cardiovascular Risk Factors.
+5. Fever and Infections.
+6. Respiratory Diseases.
+7. Gastrointestinal Disorders.
+8. Kidney-related Medical Conditions.
+9. Liver Diseases.
+10. Joint Pain and General Medical Complaints.
+11. Preventive Healthcare.
+
+The attached image shows fewer categories, but the official document requires the complete list.
+
+Preserve the visual style while including all eleven.
+
+## Condition-label design
+
+Use compact horizontal glass labels.
+
+Each label contains:
+
+- Small green medical outline icon.
+- Navy title.
+- Soft mint translucent background.
+- Thin white border.
+- Rounded corners.
+
+Desktop:
+
+Three labels per row.
+
+Allow the final row to align naturally.
+
+Tablet:
+
+Two labels per row.
+
+Mobile:
+
+One or two labels per row depending on available width.
+
+Do not create large cards or lengthy descriptions for every condition.
+
+## Animation
+
+- Photograph reveals through an organic clipping mask.
+- Heading reveals line by line.
+- Supporting paragraph fades upward.
+- Condition labels reveal in a staggered grid sequence.
+- Photograph has a subtle scroll-linked scale transformation.
+
+Recommended initial image scale:
+
+0.94 to 1.
+
+Optional rotation:
+
+-3 degrees to 0.
+
+Do not rotate the text or condition labels.
+
+---
+
+# SECTION 06 — WHY CHOOSE UPCHAR PLUS FOR SERVICES?
+
+## Heading
+
+**Why Choose Upchar PLUS for Services?**
+
+Use navy and green typography.
+
+Add short decorative green lines beside the centered heading.
+
+## Official six features
+
+Use the following content from the official website brief.
+
+### 01. Healthcare Under One Roof
+
+Medical consultation and multiple diagnostic services at one location.
+
+Icon: Healthcare building.
+
+### 02. Modern Diagnostic Infrastructure
+
+Technology-supported diagnostic investigations.
+
+Icon: Microscope.
+
+### 03. Patient-centred Approach
+
+Individual attention and clear communication.
+
+Icon: People or patient-care symbol.
+
+### 04. Convenient Investigations
+
+Access to multiple diagnostic services at one centre.
+
+Icon: Calendar check.
+
+### 05. Preventive Healthcare
+
+Focus on early diagnosis, regular monitoring and health awareness.
+
+Icon: Shield or heart.
+
+### 06. Continuity of Care
+
+Support through follow-up consultations and medical guidance.
+
+Icon: Circular arrows.
+
+## Layout
+
+Three columns and two rows on desktop.
+
+Use compact horizontal glass feature cards.
+
+Each card contains:
+
+- Small green outline icon on the left.
+- Navy feature title.
+- One short supporting description.
+- Translucent white-mint background.
+- Thin border.
+- Rounded corners.
+- Very subtle shadow.
+
+Maintain the exact reference composition.
+
+Avoid oversized icons or excessively tall cards.
+
+## Animation
+
+- Heading reveals through a text mask.
+- First row appears sequentially.
+- Second row appears as it enters the viewport.
+- Cards move upward approximately 25px.
+- Opacity transitions from 0 to 1.
+- Stagger approximately 90–100ms.
+- Duration approximately 650–750ms.
+
+---
+
+# SECTION 07 — HEALTH CHECK-UP PACKAGES
+
+Create a compact preview of all six official health check-up packages.
+
+A separate Health Packages page will contain the complete package details in the future.
+
+## Heading
+
+**Health Check-up Packages for a Healthier You**
+
+Use navy and green typography.
+
+Supporting text:
+
+Preventive health check-up categories designed to support different age groups and healthcare needs.
+
+## Six official packages
+
+### Package 01 — Basic Health Check-up
+
+Description:
+
+A general health assessment supporting routine preventive healthcare.
+
+Image:
+
+Stethoscope and medical examination clipboard.
+
+### Package 02 — Comprehensive Health Check-up
+
+Description:
+
+A broader assessment of important health parameters and overall wellness.
+
+Image:
+
+Professional healthcare consultation or medical examination.
+
+### Package 03 — Diabetes Health Check-up
+
+Description:
+
+Focused health assessment supporting diabetes screening and monitoring.
+
+Image:
+
+Blood glucose monitoring equipment.
+
+### Package 04 — Cardiac Risk Assessment
+
+Description:
+
+Assessment of heart health and important cardiovascular risk factors.
+
+Image:
+
+Professional cardiac diagnostic imagery.
+
+### Package 05 — Senior Citizen Health Check-up
+
+Description:
+
+A focused health assessment designed around the healthcare needs of older adults.
+
+Image:
+
+Senior Indian couple in a natural healthcare-related setting.
+
+### Package 06 — Women's Health Check-up
+
+Description:
+
+Preventive health assessment designed to support women's health and wellness.
+
+Image:
+
+Professional healthcare consultation involving an adult woman.
+
+## Desktop layout
+
+Display all six compact package cards in one horizontal row, as shown in the attached reference, on sufficiently wide desktop screens.
+
+For smaller desktop widths, use a horizontal carousel if six cards would become too narrow.
+
+Do not reduce typography to an unreadable size just to fit all six cards.
+
+## Package card structure
+
+Each card contains:
+
+- Small landscape photograph.
+- Small overlapping glass icon.
+- Two-line package title.
+- Short supporting description.
+- Compact outlined View Details button.
+
+Use:
+
+- Rounded corners.
+- Translucent white surfaces.
+- Subtle mint highlights.
+- Thin borders.
+- Soft shadows.
+- Consistent card heights.
+
+These cards should be smaller and lighter than the primary service cards.
+
+## Important content restrictions
+
+Do not add:
+
+- Package prices.
+- Discount percentages.
+- Number of tests.
+- Unconfirmed test names.
+- Promotional offers.
+- Invented package inclusions.
+
+The official document states that package contents, prices and investigations will be added after finalization.
+
+Use an editable data structure for these future details.
+
+## Functionality
+
+View Details should navigate to the corresponding Health Packages page or available package details.
+
+If package details are not yet available, use an enquiry action or display a short availability message.
+
+Do not generate fake package details.
+
+## Animation
+
+- Heading reveals through a clipping mask.
+- Six cards reveal progressively from left to right.
+- Each card starts at scale 0.97 and translateY 30px.
+- Opacity transitions from 0 to 1.
+- Stagger approximately 90ms.
+- Duration approximately 750ms.
+
+Apply restrained photograph zoom and subtle button hover animations.
+
+---
+
+# SECTION 08 — YOUR CARE JOURNEY WITH US
+
+Create the connected patient journey shown in the attached reference.
+
+This is a supporting presentation of the clinic's proposed patient-friendly workflow.
+
+## Heading
+
+**Your Care Journey with Us**
+
+Supporting text:
+
+A simple, patient-friendly process for consultation, diagnostic investigations and continuing care.
+
+## Layout
+
+- Left photograph: approximately 28–32%.
+- Right four-step process: approximately 68–72%.
+
+## Left photograph
+
+Use a natural reception and patient-registration interaction.
+
+The photograph should show:
+
+- Organized reception.
+- Professional patient assistance.
+- Clean and welcoming healthcare environment.
+
+Do not repeat the hero photograph.
+
+## Four patient journey steps
+
+### Step 01 — Book Your Appointment
+
+Contact the clinic or submit an appointment request for your required service.
+
+Icon: Calendar.
+
+### Step 02 — Visit Our Centre
+
+Attend your scheduled consultation or diagnostic investigation, subject to availability.
+
+Icon: Stethoscope.
+
+### Step 03 — Get Your Results
+
+Receive information about your investigations and report availability, where applicable.
+
+Icon: Medical report.
+
+### Step 04 — Follow-up & Ongoing Care
+
+Review your results and receive further medical guidance as advised.
+
+Icon: Patient-care or people icon.
+
+## Card styling
+
+Create four connected glass cards.
+
+Each card contains:
+
+- Small floating green medical icon.
+- Step number.
+- Navy step title.
+- Short description.
+- Pale mint glass background.
+- Thin white border.
+- Soft shadow.
+- Rounded corners.
+
+Use small green connecting arrows between adjacent cards.
+
+Maintain consistent card heights.
+
+## Connected step animation
+
+The journey should unfold sequentially as the visitor scrolls.
+
+Animation sequence:
+
+1. Photograph reveals.
+2. Heading reveals.
+3. First step card appears.
+4. First connecting arrow draws toward Step 02.
+5. Second card appears.
+6. Second arrow draws toward Step 03.
+7. Third card appears.
+8. Final connecting arrow draws.
+9. Fourth card appears.
+
+Use overlapping timelines.
+
+Recommended timing:
+
+- Card duration: 650–800ms.
+- Step stagger: 150ms.
+- Connector duration: 250ms.
+- Initial translateY: 25px.
+- Initial scale: 0.96.
+- Easing: power3.out.
+
+Do not use a continuously repeating animation.
+
+The sequence should play once when the section enters the viewport.
+
+On mobile, convert it into a vertical connected patient journey.
+
+---
+
+# SECTION 09 — APPOINTMENT CTA BANNER
+
+Recreate the premium dark teal banner immediately before the footer.
+
+## Layout
+
+- Left content: approximately 55%.
+- Right photograph: approximately 45%.
+- Rounded outer container.
+- Compact horizontal composition.
+- Organic curved transition between content and photograph.
+
+## Heading
+
+**Your Health. Our Priority.**
+
+Use white for Your Health.
+
+Use a lighter healthcare green for Our Priority.
+
+Include a small red heart accent.
+
+## Supporting text
+
+Book an appointment or contact our team to learn more about our medical and diagnostic services.
+
+## Buttons
+
+Primary:
+
+Book an Appointment
+
+Secondary:
+
+Contact Us
+
+Primary button:
+
+- Solid green.
+- White text.
+- Small calendar icon.
+- Rounded pill shape.
+
+Secondary button:
+
+- Transparent background.
+- Thin white or mint border.
+- White text.
+- Phone icon.
+- Rounded pill shape.
+
+## Right photograph
+
+Use a premium medical still-life image containing:
+
+- Stethoscope.
+- Medical clipboard.
+- Neutral desk.
+- Professional natural lighting.
+- Subtle greenery.
+
+Do not repeat previously used photographs.
+
+## Background
+
+- Deep teal.
+- Layered green organic curves.
+- Soft transition into the photograph.
+- Subtle shadow.
+- Strong text contrast.
+
+## Functionality
+
+Book an Appointment must connect to the existing appointment request functionality.
+
+Contact Us must navigate to the Contact Us page.
+
+Do not add another full appointment form to this page.
+
+## Animation
+
+- Banner fades upward.
+- Main heading reveals through a mask.
+- Supporting text appears.
+- Buttons reveal sequentially.
+- Right photograph reveals through its curved mask.
+
+Keep the CTA animation elegant and restrained.
+
+---
+
+# SECTION 10 — FOOTER
+
+Reuse the existing website Footer component.
+
+Do not create a new footer.
+
+Maintain:
+
+- Original logo.
+- Existing brand message.
+- Existing footer styling.
+- Quick links.
+- Service links.
+- Contact information.
+- Language support.
+- Social links where available.
+- Privacy Policy.
+- Terms & Conditions.
+- Medical Disclaimer.
+
+Official address:
+
+Shop No. 1, 2 & 3, Ground Floor, Shri Sai Krupa Residency, Mhasrul–Peth Link Road, Mhasrul, Nashik – 422003, Maharashtra, India.
+
+Contact number: Pending confirmation.
+
+WhatsApp number: Pending confirmation.
+
+Working hours: To be announced.
+
+Do not publish dummy phone numbers, email addresses or operating hours.
+
+Use a dynamic copyright year.
+
+---
+
+# 10. SERVICE DETAILS FUNCTIONALITY
+
+The dedicated Services page should provide complete navigation to all medical and diagnostic services.
+
+Prepare the following route structure:
+
+```text
+/services
+  /general-medicine
+  /pharmacy
+  /day-care
+
+/diagnostics
+  /ultrasonography
+  /laboratory
+  /digital-x-ray
+  /ecg
+  /2d-echocardiography
+  /pft
+
+/health-packages
+```
+
+If these dedicated pages are not yet developed, do not generate generic unfinished pages.
+
+For the current implementation:
+
+- Build the complete Our Services page.
+- Make service shortcuts functional.
+- Prepare structured service data.
+- Use existing valid detail routes where available.
+- Provide accessible expandable information as an interim solution where routes do not exist.
+
+The separate Diagnostic Centre page will be developed afterward with more detailed investigations, preparation information and diagnostic service content.
+
+Do not unnecessarily duplicate the entire Diagnostic Centre page here.
+
+---
+
+# 11. PREMIUM SCROLL ANIMATION SYSTEM
+
+Use the same motion design implemented on the existing Home and About Us pages.
+
+Follow the previously shared CareNova website reference video.
+
+Reuse GSAP, ScrollTrigger, Lenis or the existing animation system.
+
+Do not install multiple animation libraries for the same purpose.
+
+## Required animation styles
+
+- Smooth page entrance.
+- Masked heading reveals.
+- Line-by-line text animation.
+- Image clipping-mask reveals.
+- Staggered card reveals.
+- Row-by-row scroll animations.
+- Subtle image parallax.
+- Scroll-linked image scale.
+- Connected patient journey animation.
+- Smooth hover interactions.
+- Smooth anchor navigation.
+
+## Global motion configuration
+
+```ts
+export const servicePageMotion = {
+  duration: {
+    heading: 0.95,
+    paragraph: 0.7,
+    image: 1.2,
+    card: 0.85,
+    feature: 0.7,
+    connector: 0.25,
+    hover: 0.3,
+  },
+
+  stagger: {
+    headingLines: 0.1,
+    cards: 0.12,
+    features: 0.08,
+    journey: 0.15,
+  },
+
+  easing: {
+    heading: "power4.out",
+    standard: "power3.out",
+    image: "power2.out",
+    scroll: "none",
+  },
+
+  scroll: {
+    revealStart: "top 88%",
+    transformStart: "top 95%",
+    transformEnd: "top 45%",
+    scrub: 0.8,
+  },
+};
+```
+
+These are recommended starting values.
+
+Adjust them to integrate smoothly with the existing website.
+
+## Row-based service card animation example
+
+```ts
+gsap.utils.toArray<HTMLElement>(".service-row")
+  .forEach((row) => {
+    const cards = row.querySelectorAll(".service-card");
+
+    gsap.fromTo(
+      cards,
+      {
+        opacity: 0,
+        y: 40,
+        scale: 0.96,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: row,
+          start: "top 88%",
+          once: true,
+        },
+      }
+    );
+  });
+```
+
+Adapt the implementation to the existing responsive grid.
+
+Do not hardcode desktop row wrappers that break tablet or mobile layouts.
+
+Group animations according to visible cards and responsive breakpoints.
+
+## Animation safeguards
+
+- Use scoped GSAP contexts.
+- Clean up animations when the page unmounts.
+- Avoid duplicate ScrollTrigger instances.
+- Avoid conflicting transforms.
+- Do not permanently hide content.
+- Use transform and opacity wherever possible.
+- Avoid animating backdrop-filter continuously.
+- Do not introduce scroll-jacking.
+- Do not create forced pinned sections.
+- Disable all ScrollTrigger development markers.
+- Respect prefers-reduced-motion.
+- Keep navigation and CTA buttons immediately usable.
+
+---
+
+# 12. SECTION-WISE ANIMATION CHOREOGRAPHY
+
+| Section | Animation |
+|---|---|
+| Hero | Masked heading, photograph reveal, staggered buttons |
+| Service shortcuts | Floating glass entrance, icon stagger |
+| Service grid row 1 | Three staggered cards |
+| Service grid row 2 | Independent scroll-triggered card reveal |
+| Service grid row 3 | Independent scroll-triggered card reveal |
+| General Medicine | Organic image reveal, staggered condition labels |
+| Why Choose Us | Two-row feature reveal |
+| Health Packages | Six-card sequential reveal |
+| Care Journey | Connected four-step animated process |
+| Appointment CTA | Masked text and photograph reveal |
+| Footer | Existing footer animations |
+
+Do not apply an identical generic fade-up animation to every section.
+
+The overall scrolling experience should feel coordinated and professionally designed.
+
+---
+
+# 13. Responsive design
+
+## Desktop — 1280px and above
+
+- Two-column hero.
+- Nine-item floating services strip.
+- Three-column service grid.
+- Two-column General Medicine section.
+- Three-column Why Choose Us grid.
+- Six package cards where space permits.
+- Horizontal four-step patient journey.
+- Two-column appointment CTA.
+
+## Tablet — 768px to 1279px
+
+- Reduce hero heading and spacing proportionally.
+- Use a horizontally scrollable service shortcut strip.
+- Display two service cards per row.
+- Maintain readable card descriptions.
+- Display two or three health packages per row or carousel view.
+- Adapt General Medicine condition labels.
+- Adapt the patient journey to available space.
+
+## Mobile — below 768px
+
+- Stack hero content and image.
+- Preserve organic image framing.
+- Use horizontally scrollable service shortcuts.
+- Display one service card per row.
+- Keep image heights consistent.
+- Use compact condition labels.
+- Display Why Choose Us features in one or two columns.
+- Use one or two package cards per carousel view.
+- Convert patient journey into a vertical timeline.
+- Stack appointment CTA content and photograph.
+
+Maintain:
+
+- Readable typography.
+- Comfortable touch targets.
+- No horizontal page overflow.
+- Natural touch scrolling.
+- Reduced animation intensity.
+- Accessible controls.
+
+Do not simply shrink the desktop layout.
+
+---
+
+# 14. Image and asset requirements
+
+Use separate, service-specific images.
+
+| Section or Service | Required visual |
+|---|---|
+| Hero | Modern diagnostic or consultation room |
+| General Medicine | Physician-patient consultation |
+| USG | Ultrasound examination equipment |
+| Laboratory | Sample tubes and pathology equipment |
+| Digital X-ray | Digital radiography equipment |
+| ECG | ECG machine |
+| 2D Echo | Cardiac ultrasound equipment |
+| PFT | Spirometry equipment |
+| Pharmacy | Organized medicine shelves |
+| Day-care | Medical observation room |
+| Ongoing Care | Physician discussing patient concerns |
+| Patient Journey | Reception and registration |
+| Appointment CTA | Medical still-life photograph |
+
+Do not repeat identical photographs across multiple sections.
+
+Use actual clinic photographs and equipment photographs when provided.
+
+Do not use generated interior photographs as evidence of actual clinic infrastructure.
+
+Optimize images with:
+
+- WebP or AVIF.
+- Responsive image sizes.
+- Appropriate object-fit.
+- Carefully selected object-position.
+- Reserved image dimensions.
+- Lazy loading below the hero.
+- Meaningful alternative text.
+
+---
+
+# 15. Editable data architecture
+
+Keep medical services and health packages in structured data files or the existing CMS integration.
+
+Suggested structure:
+
+```ts
+interface MedicalService {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  detailedDescription: string;
+  image: string;
+  imageAlt: string;
+  icon: string;
+  features: string[];
+  route: string;
+  status: "available" | "planned" | "pending-approval";
+  displayOnHomepage: boolean;
+  sortOrder: number;
+}
+```
+
+For health packages:
+
+```ts
+interface HealthPackage {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  icon: string;
+  price: number | null;
+  investigations: string[];
+  status: "available" | "planned";
+  sortOrder: number;
+}
+```
+
+Do not automatically mark services as available.
+
+Set availability based on confirmed clinic information.
+
+Support future administrator functionality for adding, editing, removing and reordering services and packages.
+
+Do not develop an entirely new admin panel as part of this page task.
+
+---
+
+# 16. Multilingual support
+
+Integrate all page content with the existing language-switching system.
+
+Support:
+
+- English.
+- Marathi.
+- Hindi.
+
+Translate:
+
+- Page headings.
+- Service titles.
+- Service descriptions.
+- Feature labels.
+- Health package descriptions.
+- Patient journey steps.
+- Buttons.
+- Breadcrumbs.
+
+Do not translate or modify the original logo.
+
+Allow sufficient layout flexibility for longer Marathi and Hindi text.
+
+Medical translations should be professionally reviewed before publishing.
+
+---
+
+# 17. SEO requirements
+
+Page title:
+
+Our Medical & Diagnostic Services | Upchar PLUS, Nashik
+
+Meta description:
+
+Explore medical consultation and diagnostic services at Upchar PLUS Polyclinic & Diagnostic Centre in Mhasrul, Nashik, including USG, laboratory investigations, digital X-ray, ECG, 2D Echo and PFT, subject to service availability and applicable approvals.
+
+Implement:
+
+- One primary H1.
+- Proper H2 and H3 hierarchy.
+- Semantic service descriptions.
+- Breadcrumb navigation.
+- Descriptive image alternative text.
+- Open Graph metadata.
+- Appropriate canonical URL.
+- Internal links to approved service details.
+- Local SEO-friendly content.
+
+Do not artificially repeat SEO keywords.
+
+Do not create fabricated ratings or reviews.
+
+---
+
+# 18. Medical content and publication restrictions
+
+The official Upchar PLUS document is the content source of truth.
+
+Do not publish:
+
+- CT or MRI services.
+- Emergency department claims.
+- ICU or critical care claims.
+- Inpatient admission claims.
+- Unconfirmed 24-hour services.
+- Unverified insurance support.
+- Unconfirmed online consultations.
+- Placeholder doctor profiles.
+- Unverified qualifications or registrations.
+- Guaranteed diagnostic accuracy.
+- Guaranteed treatment outcomes.
+- Guaranteed report turnaround times.
+- Unconfirmed package prices.
+- Invented test inclusions.
+
+Regulated diagnostic services must only be advertised as operational after applicable registrations and approvals are obtained.
+
+Clearly distinguish operational and planned facilities.
+
+Maintain patient confidentiality and data security.
+
+---
+
+# 19. Accessibility and performance
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Accessible buttons.
+- Visible focus indicators.
+- Proper heading hierarchy.
+- Suitable text contrast.
+- Accessible expandable service details.
+- Reduced-motion support.
+
+Optimize:
+
+- Large medical photographs.
+- Glass effects.
+- SVG icons.
+- ScrollTrigger instances.
+- Font loading.
+- Rendering performance.
+- Responsive layouts.
+
+Aim for smooth 60 FPS animations on capable devices.
+
+Do not animate expensive blur or layout properties continuously.
+
+Ensure the complete page remains readable and usable even if animations fail to initialize.
+
+---
+
+# 20. Final visual verification
+
+Before completing development, compare the actual implementation against the attached reference image.
+
+Verify:
+
+- Original website header is reused.
+- Original logo is used.
+- Hero heading and photograph match the reference composition.
+- Curved image framing is correct.
+- Floating nine-item glass services strip is present.
+- Exactly nine service cards are displayed.
+- Three-column desktop service grid is correct.
+- Service card images are relevant.
+- Floating glass icons match the reference.
+- Glass card styling is premium.
+- View Details buttons are aligned.
+- All eleven General Medicine areas are represented.
+- Six official Why Choose Us features are present.
+- All six health packages are represented.
+- Patient journey contains four connected steps.
+- Dark teal appointment banner matches the design.
+- Existing footer is reused.
+- Scroll animations are smooth.
+- Card reveals occur row by row.
+- Tablet and mobile layouts work.
+- No unsupported clinic claims are displayed.
+- No broken links exist.
+- Home and About Us pages remain unchanged.
+
+Capture and inspect the page at:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1280px desktop.
+- 1024px tablet.
+- 390px mobile.
+
+Correct visual inconsistencies before finishing.
+
+If original fonts, images or SVG assets are unavailable, clearly identify substitutions rather than claiming exact visual reproduction.
+
+---
+
+# FINAL NON-NEGOTIABLE INSTRUCTION
+
+Develop the complete working Our Medical & Diagnostic Services page inside the existing Upchar PLUS website.
+
+Do not return only a plan, design explanation or static wireframe.
+
+Use the attached page image as the primary visual reference.
+
+Preserve its premium glassmorphism, medical photography, organic curved shapes, service-card arrangement, typography, brand colours, spacing and overall composition.
+
+Use the official website document for accurate medical and diagnostic content.
+
+Implement smooth and coordinated scroll animations, especially row-by-row service card reveals and the connected patient care journey.
+
+Maintain the same design system as the existing Home and About Us pages.
+
+Do not redesign unrelated pages.
+
+The completed result should look like a premium, custom-developed healthcare website rather than a generic AI-generated template.

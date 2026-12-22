@@ -1,0 +1,1567 @@
+# UPCHAR PLUS — ABOUT US PAGE DEVELOPMENT
+
+## 1. Role and objective
+
+Act as a senior UI/UX designer, frontend architect and creative frontend developer with over 10 years of experience developing premium healthcare websites.
+
+I already have an existing Upchar PLUS healthcare website with a completed homepage, navigation, branding, responsive components and animations.
+
+Now I want to develop the next dedicated page:
+
+**About Us — Upchar PLUS Polyclinic & Diagnostic Centre**
+
+I have attached the complete About Us page design image.
+
+Use this image as the primary visual reference and reproduce it as closely as possible.
+
+This is a reference-based implementation task, not a new design exploration.
+
+Match the attached image's:
+
+- Section order.
+- Content placement.
+- Image composition.
+- Typography.
+- Font sizes and weights.
+- Colours.
+- Glassmorphism.
+- Background shapes.
+- Organic image curves.
+- Card designs.
+- Section spacing.
+- Icons.
+- Button styles.
+- Overall visual proportions.
+
+Maintain consistency with the existing homepage.
+
+Do not redesign the homepage or modify unrelated sections and functionality.
+
+---
+
+# 2. Existing project integration
+
+Before starting development, inspect the existing project.
+
+Identify:
+
+- Existing framework and project architecture.
+- Routing configuration.
+- Header component.
+- Footer component.
+- Global typography.
+- Existing colour variables.
+- Shared button components.
+- Existing animation libraries.
+- Smooth scrolling implementation.
+- Responsive breakpoints.
+- Language switching functionality.
+- Existing appointment booking flow.
+
+Reuse the existing components and design tokens.
+
+Do not create a separate application.
+
+Create a dedicated About Us route:
+
+`/about-us`
+
+If the project already uses `/about`, retain that route and avoid duplicate pages.
+
+Update the About Us navigation link to open this page.
+
+Ensure About Us is highlighted as the active navigation item.
+
+When navigating from the homepage to About Us, scroll to the top of the new page.
+
+Maintain existing browser back and forward navigation.
+
+---
+
+# 3. Global design direction
+
+The About Us page must look like part of the same premium healthcare website.
+
+Maintain:
+
+- White and soft mint-green backgrounds.
+- Deep navy typography.
+- Original brand green and teal accents.
+- Small red-orange heart accents where appropriate.
+- Premium translucent glass surfaces.
+- Soft shadows.
+- Organic flowing shapes.
+- Professional medical and architectural photographs.
+- Comfortable spacing.
+- Minimal decorative elements.
+- Smooth scroll-triggered animations.
+
+Avoid:
+
+- Generic corporate templates.
+- Excessive card shadows.
+- Large empty spaces.
+- Heavy glass effects.
+- Unnecessary gradients.
+- Excessively bold typography.
+- Repeated photographs.
+- Artificial-looking medical photography.
+- Unverified medical statistics.
+- Placeholder doctor profiles.
+
+The page should communicate professionalism, trust, compassion and modern healthcare.
+
+---
+
+# 4. Branding and typography
+
+## Official brand identity
+
+Brand name:
+
+उपचार PLUS
+
+English name:
+
+UPCHAR PLUS POLYCLINIC & DIAGNOSTIC CENTRE
+
+Tagline:
+
+Your Health. Our Priority.
+
+Use the original approved logo and icon already available in the project.
+
+IMPORTANT:
+
+The attached About Us design contains a generated variation of the logo.
+
+Do not reproduce that incorrect logo.
+
+Always use the original supplied teal human-shaped medical emblem, red heart and navy Marathi-English wordmark.
+
+Do not recolour, redraw, distort or regenerate the logo.
+
+## Colour palette
+
+Reuse the existing homepage colour variables.
+
+If necessary, use these approximate starting values:
+
+```css
+:root {
+  --brand-navy: #09264A;
+  --brand-teal: #008477;
+  --brand-green: #009447;
+  --brand-dark-green: #006F48;
+  --brand-heart: #FF4935;
+
+  --background-white: #FFFFFF;
+  --background-mint: #E8F6EF;
+  --background-light: #F5FBF8;
+
+  --text-primary: #09264A;
+  --text-secondary: #405765;
+  --text-muted: #677982;
+
+  --border-light: #DCECE5;
+  --footer-dark: #043238;
+}
+```
+
+Use the actual existing website palette if it differs slightly.
+
+## Typography
+
+Use the same fonts currently implemented on the homepage.
+
+If fonts are not centralized, use:
+
+- Headings: Manrope or Plus Jakarta Sans.
+- Body text: Inter or the existing body font.
+- Marathi and Hindi: Noto Sans Devanagari.
+
+Maintain a modern, premium sans-serif typography style throughout the About Us page.
+
+Recommended desktop sizes:
+
+| Element | Font size | Weight |
+|---|---|---|
+| Page banner heading | 48–56px | 700 |
+| Main section headings | 36–44px | 650–700 |
+| Card headings | 24–28px | 650 |
+| Feature headings | 16–19px | 600–650 |
+| Body paragraphs | 15–17px | 400 |
+| Small supporting text | 13–15px | 400 |
+| Section labels | 11–13px | 600 |
+| Button text | 14–15px | 600 |
+
+Use responsive clamp() typography.
+
+Do not introduce a different font style from the homepage.
+
+---
+
+# 5. Page structure
+
+Implement the complete About Us page in the following order:
+
+1. Existing Header.
+2. About Us Page Banner.
+3. Who We Are.
+4. Our Vision & Mission.
+5. Our Healthcare Philosophy.
+6. Our Key Focus Areas.
+7. Our Core Values.
+8. The Upchar PLUS Difference.
+9. Appointment CTA Banner.
+10. Existing Footer.
+
+The first five content areas cover the official About Us requirements.
+
+The Core Values, Focus Areas and Upchar PLUS Difference sections are supporting presentations derived from the official clinic philosophy, mission and objectives.
+
+Do not add unsupported claims.
+
+---
+
+# SECTION 01 — HEADER AND NAVIGATION
+
+Reuse the existing website header exactly.
+
+Do not create a different header for this page.
+
+Preserve:
+
+- Original logo.
+- Existing navigation menu.
+- Existing header height.
+- Existing typography.
+- Existing navigation spacing.
+- Language selector.
+- Book Appointment button.
+- Sticky navigation behaviour.
+- Mobile navigation.
+
+Highlight About Us as the active page.
+
+Use the existing green active-state underline or selected navigation styling.
+
+Ensure the appointment button opens the existing appointment request functionality.
+
+---
+
+# SECTION 02 — ABOUT US PAGE BANNER
+
+## Layout
+
+Create a compact internal-page hero banner matching the attached image.
+
+Unlike the homepage hero, this banner should not occupy the entire viewport.
+
+Desktop composition:
+
+- Left content area: approximately 40%.
+- Right photograph: approximately 60%.
+- Approximate banner height: 300–360px at a 1440px viewport.
+
+Maintain proportions according to the attached reference.
+
+## Left-side content
+
+Breadcrumb:
+
+Home > About Us
+
+Heading:
+
+**About Upchar PLUS**
+
+Use navy for About.
+
+Use brand green for Upchar PLUS.
+
+Supporting description:
+
+Comprehensive healthcare, advanced diagnostics and personalized care under one roof.
+
+Add a small green horizontal accent line below the description.
+
+## Right-side photograph
+
+Use a premium architectural photograph of a modern healthcare centre.
+
+The photograph should depict:
+
+- Clean clinic reception.
+- Modern interior architecture.
+- White walls.
+- Warm wooden materials.
+- Glass partitions.
+- Comfortable waiting area.
+- Subtle indoor plants.
+- Natural professional lighting.
+
+Use actual clinic photography when available.
+
+Do not repeat the exact homepage hero image.
+
+If original clinic photography is unavailable, use an illustrative prototype image and replace it before publication.
+
+Do not generate inaccurate Upchar PLUS wall branding.
+
+## Image shape
+
+Reproduce the large flowing curve between the content and the photograph.
+
+Use:
+
+- Soft organic SVG clipping shape.
+- Pale mint curved layer.
+- Subtle green accent behind the photograph.
+- Smooth transition between photograph and white background.
+
+Avoid awkward image cropping and unnecessarily complicated shapes.
+
+## Banner animation
+
+On page entry:
+
+1. Breadcrumb fades in.
+2. Heading reveals upward through a clipping mask.
+3. Supporting paragraph fades upward.
+4. Green horizontal accent line animates from left to right.
+5. Photograph reveals through its mask.
+6. Inner photograph gently scales from 1.06 to 1.
+
+Use overlapping animations to keep the experience smooth.
+
+Complete the main banner reveal within approximately 1.2 seconds.
+
+---
+
+# SECTION 03 — WHO WE ARE
+
+## Layout
+
+Create a spacious two-column editorial section.
+
+Desktop proportions:
+
+- Left photograph: 43%.
+- Right content: 57%.
+- Column gap: approximately 40–48px.
+
+Maintain vertical alignment and generous but controlled spacing.
+
+## Left photograph
+
+Use a realistic, modern medical consultation room.
+
+Include:
+
+- Physician desk.
+- Consultation chairs.
+- Examination couch.
+- Basic clinical equipment.
+- Clean white walls.
+- Natural daylight.
+- Minimal plants or decoration.
+
+Do not use another reception photograph.
+
+Do not show CT or MRI equipment.
+
+Use a rounded image container with soft organic framing and a subtle mint backing shape.
+
+## Right-side content
+
+Small eyebrow label:
+
+WHO WE ARE
+
+Main heading:
+
+**Comprehensive Healthcare with Diagnostic Support.**
+
+Use navy for Comprehensive Healthcare with.
+
+Use green for Diagnostic Support.
+
+Small supporting line:
+
+Professional. Ethical. Patient-friendly.
+
+## Exact official content
+
+Use the following four paragraphs without changing their meaning or removing information.
+
+Upchar PLUS Polyclinic & Diagnostic Centre is established with the objective of providing comprehensive healthcare services in a professional, ethical and patient-friendly environment.
+
+Our focus is on integrating medical consultation with diagnostic support to facilitate appropriate evaluation and management of various health conditions.
+
+We emphasize clinical assessment, evidence-based medical practice, diagnostic support, preventive healthcare and continuity of patient care.
+
+Our goal is to become a trusted healthcare destination for individuals and families in Nashik.
+
+## Styling
+
+- White background.
+- Readable paragraph spacing.
+- Comfortable body line height.
+- Left-aligned text.
+- Subtle decorative healthcare cross near the right background.
+- Soft mint background curves where appropriate.
+
+Do not add unnecessary statistics or buttons.
+
+Do not add a separate clinic history unless the clinic supplies it.
+
+## Animation
+
+When this section enters the viewport:
+
+- Photograph reveals from left to right.
+- Inner photograph scales from 1.07 to 1.
+- Eyebrow fades upward.
+- Heading reveals line by line.
+- Supporting line appears.
+- Four paragraphs reveal with an approximately 80ms stagger.
+
+Maintain smooth, subtle motion.
+
+---
+
+# SECTION 04 — OUR VISION & MISSION
+
+Create two premium glass-effect panels side by side, matching the attached reference.
+
+## Desktop layout
+
+- Vision panel: approximately 43%.
+- Mission panel: approximately 57%.
+- Both panels should align vertically and maintain balanced heights.
+- Gap: approximately 24–28px.
+
+Do not make the Vision panel excessively empty.
+
+## Vision panel
+
+Use a small green eye or vision-related outline icon inside a frosted glass icon container.
+
+Heading:
+
+**Our Vision**
+
+Official content:
+
+To become a trusted healthcare destination in Nashik, recognized for clinical excellence, reliable diagnostics, compassionate patient care and professional medical services.
+
+## Mission panel
+
+Use a small target or mission-related outline icon.
+
+Heading:
+
+**Our Mission**
+
+Display all six official mission statements:
+
+- To provide accessible and quality healthcare under one roof.
+- To promote early diagnosis and preventive healthcare.
+- To provide reliable diagnostic investigations.
+- To offer personalized medical consultation and treatment.
+- To maintain high standards of hygiene, safety and patient care.
+- To create awareness about healthy lifestyles and disease prevention.
+
+Use small green check icons beside each statement.
+
+## Card design
+
+Follow the attached reference composition while maintaining brand consistency.
+
+Use:
+
+- White translucent glass surfaces.
+- Soft mint backgrounds.
+- A very subtle cool-white tint for differentiation if necessary.
+- Thin translucent borders.
+- Rounded corners around 24px.
+- Very soft shadows.
+- Elegant outline icons.
+- Subtle organic decorative shapes in the corners.
+
+Do not introduce a strong blue colour that conflicts with the existing website theme.
+
+Suggested CSS:
+
+```css
+.about-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.90),
+    rgba(232, 246, 239, 0.72)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 100, 75, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+```
+
+Ensure strong text contrast and readability.
+
+## Animation
+
+Create a coordinated glass-card reveal.
+
+Initial state:
+
+- Opacity: 0.
+- Translate Y: 40px.
+- Scale: 0.97.
+
+Final state:
+
+- Opacity: 1.
+- Translate Y: 0.
+- Scale: 1.
+
+Reveal the Vision panel first.
+
+Reveal the Mission panel approximately 120ms later.
+
+After the Mission panel starts appearing, reveal its six statements sequentially with an approximately 60–80ms stagger.
+
+Duration: approximately 800–900ms.
+
+Do not animate the blur continuously.
+
+---
+
+# SECTION 05 — OUR HEALTHCARE PHILOSOPHY
+
+This should be one of the most distinctive sections on the About Us page.
+
+Reproduce the five-step healthcare process from the reference image.
+
+## Heading
+
+**Our Healthcare Philosophy**
+
+Use navy for Our Healthcare.
+
+Use green for Philosophy.
+
+Add short green decorative lines on either side of the heading if consistent with the reference.
+
+## Official supporting text
+
+We believe healthcare is not limited to treating an illness. It involves understanding the patient as a whole.
+
+## Five-step healthcare journey
+
+Create exactly five connected healthcare steps.
+
+### Step 01 — Listen
+
+Icon: Ear or listening icon.
+
+Description:
+
+Understand the patient’s symptoms, history and concerns.
+
+### Step 02 — Evaluate
+
+Icon: Clinical clipboard or assessment icon.
+
+Description:
+
+Perform appropriate clinical assessments and investigations.
+
+### Step 03 — Diagnose
+
+Icon: Search, diagnostic or magnifying-glass icon.
+
+Description:
+
+Establish a diagnosis using clinical expertise and diagnostic support.
+
+### Step 04 — Treat
+
+Icon: Medical care or treatment icon.
+
+Description:
+
+Provide individualized treatment according to the patient’s needs.
+
+### Step 05 — Follow Up
+
+Icon: Calendar check or follow-up icon.
+
+Description:
+
+Support patients through monitoring, follow-up and preventive guidance.
+
+## Desktop layout
+
+Display all five steps horizontally.
+
+Maintain:
+
+- Five equal-width cards.
+- Equal card heights.
+- Consistent spacing.
+- Small connecting arrows between cards.
+- Center-aligned icons and content.
+- Compact step labels.
+- Readable descriptions.
+
+## Card design
+
+Follow the attached reference.
+
+Each card contains:
+
+1. Premium glass icon tile.
+2. Step number.
+3. Step title.
+4. Short description.
+5. Soft mint-white glass surface.
+
+Use small green pill-shaped step title containers if matching the reference.
+
+Do not make the cards excessively tall.
+
+Use approximately 16–22px corner radius.
+
+## Connected journey animation — very important
+
+Do not simply fade all five cards into view simultaneously.
+
+Create a connected sequential reveal.
+
+Animation sequence:
+
+1. Section heading reveals through a mask.
+2. Supporting description fades in.
+3. Listen card reveals.
+4. Connecting arrow or line animates toward Evaluate.
+5. Evaluate card reveals.
+6. Connecting arrow animates toward Diagnose.
+7. Diagnose card reveals.
+8. Connecting arrow animates toward Treat.
+9. Treat card reveals.
+10. Final arrow animates toward Follow Up.
+11. Follow Up card reveals.
+
+Use an overlapping timeline so the sequence does not feel slow.
+
+Recommended settings:
+
+- Card duration: 650–800ms.
+- Step stagger: 130–160ms.
+- Connector duration: approximately 250ms.
+- Translate Y: 25px to 0.
+- Scale: 0.96 to 1.
+- Opacity: 0 to 1.
+- Easing: power3.out.
+
+The overall animation should feel like the healthcare journey is unfolding naturally.
+
+Do not use bouncing or continuous pulsing.
+
+On mobile, transform this section into a vertical connected timeline.
+
+---
+
+# SECTION 06 — OUR KEY FOCUS AREAS
+
+Create a compact horizontal healthcare values strip.
+
+## Heading
+
+**Our Key Focus Areas**
+
+Use navy for Our Key.
+
+Use green for Focus Areas.
+
+## Supporting text
+
+An organized, patient-centred approach to comprehensive healthcare and diagnostics.
+
+## Four focus areas
+
+### Patient-Centred Care
+
+Individual attention and compassionate healthcare.
+
+Icon: Patient or people icon.
+
+### Diagnostic Support
+
+Technology-supported clinical evaluation.
+
+Icon: Microscope.
+
+### Safety & Hygiene
+
+A commitment to professional standards of patient care.
+
+Icon: Shield check.
+
+### Preventive Healthcare
+
+Early assessment, health awareness and continuity of care.
+
+Icon: Leaf or preventive health icon.
+
+## Layout
+
+- Four equally distributed items.
+- One horizontal glass container.
+- Soft mint-white background.
+- Thin vertical separators.
+- Green outline icons.
+- Navy titles.
+- Compact supporting descriptions.
+
+Do not use four large separate cards.
+
+Keep this section lightweight and elegant.
+
+## Animation
+
+- Heading mask reveal.
+- Main glass strip fades upward.
+- Four feature icons and text groups reveal sequentially.
+- Stagger approximately 90ms.
+- Duration approximately 650ms.
+
+---
+
+# SECTION 07 — OUR CORE VALUES
+
+Create a two-column section.
+
+This section should have a different visual composition from Who We Are.
+
+## Desktop layout
+
+- Left content: approximately 53%.
+- Right photograph: approximately 47%.
+- Align content and photograph vertically.
+
+## Left content
+
+Heading:
+
+**Our Core Values**
+
+Use navy for Our Core.
+
+Use green for Values.
+
+Supporting text:
+
+The principles that guide our care, services and patient experience.
+
+## Four values
+
+### Care & Respect
+
+We value every patient and aim to treat them with empathy and dignity.
+
+Icon: Handshake or heart-handshake.
+
+### Integrity & Ethics
+
+We emphasize professional and ethical medical practice.
+
+Icon: Shield check.
+
+### Reliability & Trust
+
+We strive to provide dependable healthcare services and diagnostic support.
+
+Icon: People or trust-related icon.
+
+### Health Awareness
+
+We encourage preventive care and healthy lifestyle practices.
+
+Icon: Leaf or sprout.
+
+These are supporting brand statements derived from the official mission and healthcare philosophy.
+
+## Value row design
+
+Each value should appear in a compact horizontal glass row.
+
+Include:
+
+- Small green outline icon on the left.
+- Navy title.
+- One short supporting sentence.
+- Soft mint-white background.
+- Thin border.
+- Rounded corners.
+- Consistent row spacing.
+
+Avoid making each value into a large separate card.
+
+## Right photograph
+
+Use a natural, compassionate healthcare photograph.
+
+Preferred composition:
+
+A close-up of a clinician's hands offering reassurance to a patient during a consultation.
+
+The photograph should communicate empathy, care and professionalism.
+
+Do not use a posed group photograph of doctors.
+
+Do not imply that a stock-image model is an actual Upchar PLUS doctor.
+
+Use:
+
+- Natural light.
+- Professional editorial photography.
+- Neutral clinical colours.
+- Soft background depth.
+- Realistic hands and anatomy.
+
+## Image framing
+
+Match the attached design.
+
+Use:
+
+- Organic rounded upper-left boundary.
+- Smooth lower-right corner.
+- Soft mint decorative layer behind the image.
+- Subtle green accent.
+- No heavy borders.
+
+## Animation
+
+- Heading reveals line by line.
+- Four value rows reveal sequentially from the left.
+- Photograph reveals through an organic mask.
+- Inner photograph scales from 1.06 to 1.
+- Outer photograph container uses a subtle scroll-linked rotation from approximately 3 degrees to 0.
+
+Do not rotate the text.
+
+---
+
+# SECTION 08 — THE UPCHAR PLUS DIFFERENCE
+
+Create an alternating two-column section.
+
+## Desktop layout
+
+- Left photograph: approximately 44%.
+- Right content: approximately 56%.
+
+Use a different photograph from all preceding sections.
+
+## Left photograph
+
+Show a comfortable, organized healthcare environment.
+
+Suggested image:
+
+Modern clinic corridor and waiting area with glass consultation rooms, natural daylight, seating and subtle greenery.
+
+Avoid luxury hospital imagery that misrepresents the actual clinic.
+
+Use approved photographs when available.
+
+Use a large rounded container with a subtle mint border or backing layer.
+
+## Right content
+
+Heading:
+
+**The Upchar PLUS Difference**
+
+Use navy for The Upchar PLUS.
+
+Use green for Difference.
+
+Supporting text:
+
+A healthcare experience designed around your needs.
+
+## Four differentiating features
+
+### Healthcare Under One Roof
+
+Medical consultation and multiple diagnostic services at one location.
+
+### Organized & Patient-Friendly
+
+A comfortable and organized healthcare environment.
+
+### Integrated Care Approach
+
+Clinical consultation, diagnostic support and follow-up guidance.
+
+### For Individuals & Families
+
+Patient-centred medical services supporting individual and family healthcare needs.
+
+Use icons relevant to each feature.
+
+## Feature styling
+
+- Vertical arrangement of four features.
+- Small glass icon tiles on the left.
+- Navy headings.
+- Short supporting text.
+- Thin horizontal separators.
+- No large feature cards.
+- No unnecessary buttons.
+
+Maintain compact spacing and clear hierarchy.
+
+Do not include claims about medical specialties or services that have not been approved.
+
+## Animation
+
+- Photograph reveals from left to right.
+- Photograph scale transitions smoothly from 1.07 to 1.
+- Heading reveals through a vertical mask.
+- Supporting paragraph fades in.
+- Four feature rows appear one after another.
+
+Use a stagger of approximately 100ms.
+
+---
+
+# SECTION 09 — APPOINTMENT CTA BANNER
+
+Create a premium full-width CTA banner immediately before the existing footer.
+
+Match the dark teal appointment banner in the attached image.
+
+## Layout
+
+- Left content: approximately 55%.
+- Right photograph: approximately 45%.
+- Rounded outer container.
+- Compact height.
+- Organic curved transition between content and photograph.
+
+## Left content
+
+Heading:
+
+**Your Health. Our Priority.**
+
+Use white for Your Health.
+
+Use a light brand-green accent for Our Priority.
+
+Include a small red heart accent.
+
+Supporting text:
+
+Take the next step towards better health with Upchar PLUS.
+
+## Buttons
+
+Primary button:
+
+Book an Appointment
+
+- Green background.
+- White text.
+- Calendar icon.
+- Small right arrow.
+- Rounded pill shape.
+
+Secondary button:
+
+Contact Us
+
+- Transparent background.
+- Thin white border.
+- White text.
+- Small phone icon.
+- Rounded pill shape.
+
+## Right photograph
+
+Use a professional medical still-life photograph featuring:
+
+- Stethoscope.
+- Medical clipboard.
+- Neutral desk.
+- Natural daylight.
+- Subtle green background elements.
+
+Do not repeat the photographs used in previous sections.
+
+## Background styling
+
+- Deep teal.
+- Subtle layered green curves.
+- Soft organic transition into the photograph.
+- Minimal shadow.
+- Strong contrast.
+
+## Functionality
+
+Book an Appointment must open the existing appointment request form or navigate to the homepage appointment section.
+
+Contact Us must open the existing Contact Us route.
+
+Do not create a separate appointment form inside this banner.
+
+## Animation
+
+- Banner reveals with subtle upward movement.
+- Heading reveals through a mask.
+- Supporting text fades upward.
+- Buttons appear sequentially.
+- Photograph reveals through its curved mask.
+
+Keep this animation calm and professional.
+
+---
+
+# SECTION 10 — FOOTER
+
+Reuse the existing homepage footer component.
+
+Do not create a new footer based on the generated reference.
+
+Maintain:
+
+- Original logo.
+- Existing footer background.
+- Existing quick links.
+- Existing service links.
+- Official contact information.
+- Existing social links.
+- Privacy Policy.
+- Terms & Conditions.
+- Medical Disclaimer.
+- Dynamic copyright year.
+
+Use the confirmed official address:
+
+Shop No. 1, 2 & 3, Ground Floor, Shri Sai Krupa Residency, Mhasrul–Peth Link Road, Mhasrul, Nashik – 422003, Maharashtra, India.
+
+Phone number: Pending confirmation.
+
+WhatsApp number: Pending confirmation.
+
+Working hours: To be announced.
+
+Do not generate placeholder phone numbers, email addresses or working hours.
+
+Preserve the existing footer animation behaviour.
+
+---
+
+# 6. Premium animation system
+
+The About Us page must use the same animation quality and motion design as the existing homepage.
+
+Use the previously shared CareNova reference video as inspiration for animation behaviour.
+
+First inspect the existing animation implementation.
+
+If the project already uses GSAP, ScrollTrigger, Lenis or Framer Motion, reuse the existing solution.
+
+Do not introduce multiple animation libraries to perform the same task.
+
+## Required animation styles
+
+Implement:
+
+- Smooth page entry.
+- Masked typography reveals.
+- Line-by-line heading animation.
+- Staggered paragraph reveals.
+- Organic image-mask reveals.
+- Subtle image zoom-out.
+- Scroll-linked image rotation.
+- Glass card staggered reveal.
+- Sequential healthcare journey animation.
+- Animated connecting arrows.
+- Subtle hover interactions.
+- Smooth section transitions.
+
+Avoid applying the same generic fade-up animation to every section.
+
+## Global animation settings
+
+Use the following initial settings:
+
+```ts
+const aboutMotionConfig = {
+  headingDuration: 0.95,
+  textDuration: 0.7,
+  imageDuration: 1.2,
+  cardDuration: 0.85,
+  featureDuration: 0.65,
+  stagger: 0.1,
+  cardStagger: 0.14,
+  hoverDuration: 0.3,
+
+  headingEase: "power4.out",
+  standardEase: "power3.out",
+  imageEase: "power2.out",
+
+  scrollTrigger: {
+    start: "top 88%",
+    once: true
+  }
+};
+```
+
+Adjust these values to integrate smoothly with the existing website.
+
+## Masked heading reveal
+
+For every major heading:
+
+- Create an overflow-hidden wrapper.
+- Animate each visible text line from translateY(105%) to translateY(0).
+- Use power4.out easing.
+- Stagger lines by approximately 100ms.
+- Preserve natural mobile wrapping.
+
+Do not animate each character individually.
+
+## Scroll-triggered card reveal
+
+For Vision, Mission and healthcare philosophy cards:
+
+Initial state:
+
+```ts
+{
+  opacity: 0,
+  y: 40,
+  scale: 0.97
+}
+```
+
+Final state:
+
+```ts
+{
+  opacity: 1,
+  y: 0,
+  scale: 1,
+  duration: 0.85,
+  stagger: 0.12,
+  ease: "power3.out"
+}
+```
+
+Trigger the animation when the section first enters the viewport.
+
+Do not repeatedly hide cards when the user scrolls back upward.
+
+## Image reveal
+
+Separate image animation into independent wrappers:
+
+1. Scroll-transform wrapper.
+2. Reveal-mask wrapper.
+3. Permanent organic image mask.
+4. Inner photograph.
+
+This prevents conflicts between clipping, scaling and rotation.
+
+Use a subtle reveal such as:
+
+```ts
+gsap.fromTo(
+  imageRevealWrapper,
+  {
+    clipPath: "inset(0 100% 0 0)"
+  },
+  {
+    clipPath: "inset(0 0% 0 0)",
+    duration: 1.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: imageRevealWrapper,
+      start: "top 88%",
+      once: true
+    }
+  }
+);
+```
+
+Animate the photograph separately from scale 1.07 to scale 1.
+
+Preserve the permanent organic mask.
+
+## Scroll-linked image transformation
+
+Use subtle scale and rotation transformations in the Core Values and Upchar PLUS Difference sections.
+
+Recommended values:
+
+- Initial scale: 0.95.
+- Final scale: 1.
+- Initial rotation: approximately 3 degrees or -3 degrees.
+- Final rotation: 0 degrees.
+- Initial vertical offset: 20px.
+- Final vertical offset: 0.
+- ScrollTrigger scrub: approximately 0.8.
+- Easing: none for scrub-controlled movement.
+
+The image should settle naturally into its final design.
+
+Do not use scroll-jacking or forced section pinning.
+
+## Hover interactions
+
+Glass cards:
+
+- Maximum lift: 3px.
+- Slight shadow enhancement.
+- Subtle border-colour transition.
+
+Photographs:
+
+- Maximum hover scale: 1.025.
+
+Buttons:
+
+- Maximum lift: 2px.
+- Arrow movement: 3–4px.
+- Smooth colour transition.
+
+Icons:
+
+- Very subtle background transition.
+- No continuous bouncing or spinning.
+
+---
+
+# 7. Section-wise animation choreography
+
+| Section | Animation |
+|---|---|
+| Page Banner | Breadcrumb fade, masked heading, photograph reveal |
+| Who We Are | Image-mask reveal, heading reveal, staggered paragraphs |
+| Vision & Mission | Two glass cards reveal sequentially |
+| Healthcare Philosophy | Five-step connected sequential reveal |
+| Key Focus Areas | Glass strip entrance and icon stagger |
+| Core Values | Staggered value rows and scroll-linked photograph transformation |
+| Upchar PLUS Difference | Image reveal and sequential feature rows |
+| Appointment CTA | Masked text, buttons and curved photograph reveal |
+| Footer | Existing footer animation |
+
+All animations must finish in the exact resting position shown in the design reference.
+
+Do not use animation as a reason to change the approved layout.
+
+---
+
+# 8. Responsive design
+
+## Desktop — 1280px and above
+
+Preserve the reference compositions.
+
+- Full existing navigation.
+- Two-column page banner.
+- Two-column Who We Are section.
+- Side-by-side Vision and Mission cards.
+- Five-step horizontal healthcare journey.
+- Four-item focus strip.
+- Two-column Core Values section.
+- Alternating photograph and content section.
+- Horizontal CTA banner.
+- Existing footer.
+
+Use a consistent maximum content width and side padding.
+
+## Tablet — 768px to 1279px
+
+- Reduce section spacing proportionally.
+- Maintain two-column layouts where readable.
+- Reduce heading sizes.
+- Adapt Vision and Mission panels as necessary.
+- Allow healthcare journey cards to wrap or use a connected vertical presentation.
+- Prevent image and text overlap.
+- Maintain consistent glass styling.
+
+## Mobile — below 768px
+
+- Reuse existing mobile navigation.
+- Stack the banner content and photograph.
+- Place Who We Are photograph above the content.
+- Stack Vision and Mission cards.
+- Convert healthcare philosophy into a vertical connected timeline.
+- Display Key Focus Areas in a two-column grid.
+- Stack Core Values content and photograph.
+- Stack the Upchar PLUS Difference section.
+- Display CTA content above the photograph.
+- Stack buttons when necessary.
+- Reuse the responsive footer.
+
+Mobile requirements:
+
+- No horizontal page overflow.
+- Readable text.
+- Accessible touch targets.
+- Properly scaled photographs.
+- Reduced motion intensity.
+- Natural native touch scrolling.
+
+Do not simply shrink the desktop page.
+
+---
+
+# 9. Image requirements
+
+Use separate, section-specific photographic assets.
+
+| Section | Image |
+|---|---|
+| Page Banner | Modern clinic interior or reception |
+| Who We Are | Physician consultation room |
+| Core Values | Compassionate healthcare interaction |
+| Upchar PLUS Difference | Clinic waiting area or corridor |
+| Appointment CTA | Stethoscope and medical clipboard |
+
+Do not reuse the same image in multiple sections.
+
+Use actual Upchar PLUS photographs when supplied.
+
+Until then, use appropriate illustrative photographs for the prototype.
+
+Do not present generated photographs as verified images of the actual clinic.
+
+Use WebP or AVIF formats where appropriate.
+
+Implement:
+
+- Responsive image source sizes.
+- Object-fit: cover.
+- Carefully selected object-position.
+- Reserved image dimensions.
+- Lazy loading below the page banner.
+- Meaningful alt text.
+
+Do not use entire screenshots as image backgrounds.
+
+All text, cards, buttons, icons and content must be implemented independently.
+
+---
+
+# 10. Multilingual support
+
+Integrate the About Us content with the existing language switching functionality.
+
+Support:
+
+- English.
+- Marathi.
+- Hindi.
+
+Store translated content in the existing localization system.
+
+All headings, paragraphs, mission statements, healthcare philosophy steps, values and buttons must support translation.
+
+Do not translate or modify the original logo.
+
+Ensure translated content does not break card dimensions or responsive layouts.
+
+Use professionally reviewed Marathi and Hindi medical terminology before publication.
+
+---
+
+# 11. SEO and accessibility
+
+## SEO
+
+Page title:
+
+About Us | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik
+
+Meta description:
+
+Learn about Upchar PLUS Polyclinic & Diagnostic Centre in Mhasrul, Nashik, our vision, mission, patient-centred healthcare philosophy and commitment to medical consultation and diagnostic support.
+
+Use:
+
+- One H1 heading.
+- Correct H2 and H3 hierarchy.
+- Semantic HTML.
+- Breadcrumb navigation.
+- Open Graph metadata.
+- Descriptive image alt attributes.
+- Canonical URL using the confirmed website domain.
+
+## Accessibility
+
+- Accessible navigation.
+- Proper button labels.
+- Visible keyboard focus.
+- Readable text contrast.
+- Semantic lists.
+- Accessible breadcrumb links.
+- Reduced-motion support.
+
+When prefers-reduced-motion is enabled:
+
+- Disable image rotations.
+- Disable unnecessary parallax.
+- Disable delayed entrance animations.
+- Keep all content immediately visible.
+
+---
+
+# 12. Performance and code quality
+
+Maintain the existing project architecture.
+
+Create reusable components where appropriate:
+
+- AboutPage
+- AboutBanner
+- WhoWeAre
+- VisionMission
+- HealthcarePhilosophy
+- FocusAreas
+- CoreValues
+- UpcharDifference
+- AppointmentCTA
+
+Keep page content separate from visual components.
+
+Reuse shared:
+
+- Header.
+- Footer.
+- Buttons.
+- Section heading components.
+- Animation utilities.
+- Glass card styling.
+- Container components.
+- Language files.
+
+Avoid unnecessary dependencies.
+
+Ensure:
+
+- Smooth scrolling.
+- Optimized images.
+- No unnecessary re-renders.
+- Proper animation cleanup.
+- No duplicate ScrollTrigger instances.
+- No conflicting transforms.
+- No visible development markers.
+- No layout shifts.
+- No permanently hidden content.
+
+Do not display Start or End debug markers.
+
+---
+
+# 13. Content restrictions
+
+Do not add:
+
+- Dummy doctor profiles.
+- Unverified doctor qualifications.
+- Doctor photographs presented as actual clinic staff.
+- Number of patients treated.
+- Years of establishment.
+- Awards.
+- Certifications.
+- Fake testimonials.
+- Unverified success rates.
+- Unconfirmed 24/7 services.
+- CT or MRI facilities.
+- Emergency or inpatient claims.
+- Fake contact numbers.
+- Unconfirmed working hours.
+
+The official About Us document is the source of truth for clinic information.
+
+Supporting marketing sections must remain consistent with the official clinic vision, mission and philosophy.
+
+---
+
+# 14. Final visual verification
+
+Before completing the implementation, compare the rendered About Us page against the attached full-page reference.
+
+Verify:
+
+- Header matches the existing website.
+- Original logo is used.
+- Page banner matches the reference layout.
+- Breadcrumb is correctly positioned.
+- Organic photograph curves are reproduced.
+- Who We Are contains all four official paragraphs.
+- Vision statement is complete.
+- All six mission statements are present.
+- All five healthcare philosophy steps are present.
+- Healthcare journey connecting lines work.
+- All four focus areas are included.
+- All four core values are included.
+- All four Upchar PLUS Difference features are included.
+- Photographs are distinct and relevant.
+- Glass effects are premium and subtle.
+- CTA banner matches the attached design.
+- Footer is reused from the existing website.
+- Typography matches the homepage.
+- Section spacing is balanced.
+- Responsive layouts work correctly.
+- Scroll animations are smooth.
+- Existing website functionality remains unchanged.
+
+Capture screenshots at:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1024px tablet.
+- 390px mobile.
+
+Correct visible layout and typography differences before finishing.
+
+If an exact font, photograph or image shape is unavailable, identify the substitution rather than claiming pixel-perfect matching.
+
+---
+
+# FINAL INSTRUCTION
+
+Develop the complete functional About Us page in the existing Upchar PLUS website.
+
+Do not return only a plan, explanation, wireframe or static mockup.
+
+Use the attached About Us image as the primary visual source of truth.
+
+Preserve the existing homepage theme, original brand assets, header, footer, typography, glass effects, responsiveness and motion design.
+
+Reproduce every approved section from the reference, including all content, photographs, cards, icons, organic curves and spacing.
+
+Make the animations smooth, premium and coordinated, especially the five-step healthcare philosophy animation.
+
+The completed About Us page should look like a professionally developed extension of the existing Upchar PLUS homepage, not a different website.
+
+Only develop the About Us page and its necessary routing integration.
+
+Leave all other website pages unchanged.

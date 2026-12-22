@@ -1,0 +1,2605 @@
+# UPCHAR PLUS — Pixel-Perfect Website Development With Premium Scroll Animations
+
+## 1. Role and objective
+
+Act as a senior UI/UX designer, frontend architect, creative web developer and motion design specialist with over 10 years of experience developing premium, animated, responsive healthcare websites.
+
+Develop a complete, functional homepage for:
+
+**उपचार PLUS — Polyclinic & Diagnostic Center**
+
+I have attached the final full-page website design image. This image is the primary visual source of truth for the entire homepage.
+
+I have also provided a reference video of the CareNova healthcare website, which demonstrates the desired scroll animations, image transitions, typography reveals and interactive behaviour.
+
+Your task is to convert the attached Upchar PLUS homepage image into an actual functional website with the highest possible visual accuracy.
+
+**This is a design reproduction task, not a redesign task.**
+
+Do not generate a new website inspired by the image. Reproduce the attached design as closely as technically possible.
+
+---
+
+# PART 1 — NON-NEGOTIABLE DESIGN REQUIREMENTS
+
+## 2. Exact reference matching
+
+Carefully inspect the entire attached homepage image from top to bottom before starting development.
+
+Divide the reference into individual sections and analyze every visual element.
+
+Match all of the following:
+
+- Section order.
+- Section heights.
+- Content widths.
+- Background colours.
+- Background gradients.
+- Organic background waves.
+- Curved decorative shapes.
+- Photograph composition.
+- Photograph crop.
+- Photograph aspect ratio.
+- Photograph positioning.
+- Organic image masks.
+- Heading content.
+- Heading line breaks.
+- Font family.
+- Font weight.
+- Font size.
+- Letter spacing.
+- Line height.
+- Text alignment.
+- Text colours.
+- Button styles.
+- Button dimensions.
+- Button placement.
+- Medical icons.
+- Icon sizes.
+- Icon backgrounds.
+- Card dimensions.
+- Card arrangement.
+- Card borders.
+- Card shadows.
+- Border radius.
+- Horizontal spacing.
+- Vertical spacing.
+- Container margins.
+- Navigation alignment.
+- Carousel controls.
+- Form fields.
+- FAQ accordion.
+- Footer layout.
+- Logo placement.
+
+Do not add, remove or reposition visual components unnecessarily.
+
+Do not replace existing designs with generic UI library components.
+
+Do not introduce your own design style.
+
+Do not change the visual hierarchy.
+
+Do not randomly replace photographs with unrelated stock photographs.
+
+Do not add extra whitespace.
+
+Do not make the website crowded.
+
+Preserve the relative proportions and vertical rhythm of the latest attached homepage.
+
+## 3. Reference priority
+
+Follow this priority order:
+
+1. Latest attached full-page homepage image for layout and composition.
+2. Matching individual section images, if attached, for visual details.
+3. Original supplied logo and icon files for brand accuracy.
+4. Reference video for animation behaviour.
+5. This prompt for technical implementation.
+
+If older section images differ from the latest full-page image, follow the latest full-page image for the visual prototype.
+
+Do not silently substitute older layouts.
+
+If any image, font or icon cannot be reproduced exactly because the original asset is unavailable, identify that limitation and use the closest matching asset.
+
+## 4. Prototype versus production content
+
+The attached image is the source of truth for visual reproduction.
+
+However, some generated mockup content may contain unconfirmed services, contact information, opening hours and medical claims.
+
+Preserve the mockup's composition for the design preview.
+
+Before publishing the production website:
+
+- Use the original approved Upchar PLUS logo.
+- Replace incorrect or fictional clinic information.
+- Remove unsupported CT/MRI services.
+- Remove unconfirmed 24/7, critical care, inpatient, insurance or online consultation claims.
+- Use the clinic-approved appointment form fields.
+- Use only confirmed medical services and facilities.
+- Use verified clinic contact details.
+
+Make these content values configurable without changing the approved visual design.
+
+Do not publish fictional information as actual clinic information.
+
+## 5. Do not use screenshots as website sections
+
+Do not implement the website by displaying the full reference image.
+
+Do not use individual section screenshots as complete background images.
+
+Build every section using independent HTML, CSS, SVG and React components.
+
+All text must be:
+
+- Selectable.
+- Responsive.
+- Editable.
+- Accessible.
+- Search-engine friendly.
+- Translatable.
+
+All buttons, menus, forms, carousels and accordions must be functional.
+
+The finished website must look like the reference image but behave like a professionally developed website.
+
+---
+
+# PART 2 — TECHNOLOGY STACK
+
+## 6. Frontend technologies
+
+Use:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS or modular CSS.
+- GSAP.
+- GSAP ScrollTrigger.
+- Lenis for smooth scrolling.
+- Swiper.js for carousels.
+- Lucide React or equivalent medical SVG icons.
+
+If working inside an existing project, preserve its current architecture and working functionality.
+
+Do not introduce unnecessary libraries.
+
+## 7. Component architecture
+
+Create reusable components for:
+
+- Header
+- MobileMenu
+- HeroSection
+- QuickServicesStrip
+- AboutSection
+- ServicesCarousel
+- ServiceCard
+- AnimatedMarquee
+- WhyChooseUs
+- FeatureItem
+- FacilitiesSection
+- FacilitiesGallery
+- HealthPackages
+- PackageCard
+- AppointmentSection
+- AppointmentForm
+- FAQSection
+- FAQItem
+- HealthAwareness
+- ArticleCard
+- Footer
+
+Create reusable motion utilities:
+
+- AnimatedHeading
+- MaskedText
+- RevealImage
+- RevealOnScroll
+- StaggerContainer
+- ScrollTransform
+- ParallaxImage
+- InfiniteMarquee
+
+Keep website content in structured configuration files.
+
+Keep animation logic separate from content and visual styling.
+
+---
+
+# PART 3 — GLOBAL DESIGN SYSTEM
+
+## 8. Brand identity
+
+Use the original supplied Upchar PLUS logo and standalone icon.
+
+The original identity consists of:
+
+- Teal human-shaped medical cross.
+- Red-orange heart.
+- White heart outline.
+- Navy Marathi lettering उपचार.
+- Green plus symbol.
+- Navy PLUS wordmark.
+- POLYCLINIC & DIAGNOSTIC CENTER subtitle.
+
+Do not redraw or regenerate the brand logo.
+
+Do not stretch it.
+
+Do not change the proportions of the icon.
+
+Do not modify the Marathi text.
+
+Do not add trademark symbols.
+
+Do not introduce a different medical cross.
+
+Use the original icon for:
+
+- Favicon.
+- Approved brand placements.
+- Appropriate decorative branding.
+
+For photographs containing wall signage, use the original logo as a composited asset where necessary instead of asking an image generator to recreate the lettering.
+
+## 9. Colour palette
+
+Extract actual colours from the supplied reference image and original logo.
+
+Use the following initial CSS design tokens and refine them against the image:
+
+```css
+:root {
+  --color-navy: #09254A;
+  --color-deep-navy: #071C3D;
+  --color-brand-teal: #008477;
+  --color-green: #009747;
+  --color-button-green: #009653;
+  --color-dark-green: #006D48;
+  --color-mint: #E3F5EE;
+  --color-soft-mint: #F0FAF7;
+  --color-background: #F7FBFA;
+  --color-white: #FFFFFF;
+  --color-text: #405463;
+  --color-muted: #677982;
+  --color-border: #DCEAE5;
+  --color-heart: #FF4935;
+  --color-footer: #043B40;
+}
+```
+
+These are approximate starting colours. The attached image determines the final values.
+
+Use navy and green heading combinations exactly where shown in the reference.
+
+Preserve the small red-orange heart or punctuation accent.
+
+Do not introduce unrelated purple, gold, blue or neon colours.
+
+## 10. Font style and typography
+
+Analyze the reference typography carefully.
+
+The latest homepage primarily uses a modern geometric sans-serif font, with editorial serif styling in the appointment section.
+
+Use Manrope as the starting heading font.
+
+Use Inter for paragraphs, navigation, cards, form controls and supporting content.
+
+If a different font matches the attached image more closely, use that font.
+
+For the appointment section, use a refined serif font such as Playfair Display or a closely matching alternative.
+
+Do not apply serif typography to every heading. Follow the latest image section by section.
+
+### Desktop typography starting values
+
+| Element | Size | Weight |
+|---|---:|---:|
+| Hero heading | 76–88px | 750–800 |
+| Main section headings | 42–48px | 700–800 |
+| Smaller section headings | 34–42px | 700 |
+| Appointment heading | 52–64px | 600–700 |
+| Card headings | 20–24px | 650–750 |
+| Feature headings | 14–17px | 600–700 |
+| Main paragraph | 16–18px | 400–500 |
+| Card paragraph | 14–15px | 400 |
+| Small supporting text | 12–14px | 400 |
+| Navigation | 14–15px | 500–600 |
+| Eyebrow labels | 11–13px | 650–700 |
+| Button labels | 14–16px | 600 |
+| Footer links | 13–15px | 400 |
+
+These values must be adjusted to match the actual reference proportions.
+
+### Typography rules
+
+- Preserve the exact heading line breaks where desktop space permits.
+- Use tight heading line heights around 1.05–1.15.
+- Use comfortable paragraph line heights.
+- Keep section labels uppercase.
+- Match the increased letter spacing of eyebrow labels.
+- Include short green horizontal lines beside labels wherever shown.
+- Preserve green emphasized words.
+- Preserve red punctuation or heart details.
+- Do not create unnecessarily oversized headings.
+- Do not make body text excessively light or bold.
+
+## 11. Layout and spacing
+
+Use a consistent desktop content container.
+
+Suggested starting values:
+
+```css
+--container-max-width: 1440px;
+--desktop-gutter: 64px;
+--tablet-gutter: 32px;
+--mobile-gutter: 20px;
+
+--section-padding: 64px;
+--section-padding-compact: 44px;
+
+--card-gap: 24px;
+--card-radius: 18px;
+--image-radius: 24px;
+--button-radius: 999px;
+```
+
+Adjust these values against the latest reference.
+
+The website must not contain excessive vertical whitespace.
+
+The final homepage should feel continuous, balanced and spacious without becoming unnecessarily long.
+
+Do not apply the same fixed height to every section.
+
+Use the individual content requirements and image proportions to determine section heights.
+
+## 12. Organic backgrounds and shapes
+
+The attached homepage uses flowing healthcare-inspired organic shapes.
+
+Reproduce these precisely using responsive SVG graphics and CSS.
+
+Include:
+
+- Pale mint background waves.
+- Flowing curves between sections.
+- Asymmetric image boundaries.
+- Green decorative corner accents.
+- Low-opacity medical cross patterns.
+- Layered mint shapes.
+- Subtle curved footer boundary.
+
+Do not replace these with generic gradients or rectangular background sections.
+
+Do not add random floating circles, glass cards or animated particles.
+
+All decorative elements must remain behind content and must not interfere with interaction.
+
+---
+
+# PART 4 — EXACT SECTION-BY-SECTION DEVELOPMENT
+
+## 13. Header and navigation
+
+Reproduce the compact white header visible at the top of the latest reference.
+
+### Left side
+
+Display the original Upchar PLUS logo.
+
+Keep the logo horizontally aligned and proportional.
+
+### Center navigation
+
+Use the navigation structure displayed in the latest image:
+
+- Home
+- About
+- Services
+- Diagnostics
+- Facilities
+- Health Checkup
+- FAQs
+- Contact
+
+### Right side
+
+Display the green pill-shaped button:
+
+Book Appointment
+
+Include the small calendar icon shown in the reference.
+
+### Visual requirements
+
+- White header background.
+- Compact header height.
+- Original logo positioned left.
+- Navigation links aligned horizontally.
+- Active Home link in green.
+- Thin green active underline.
+- Small, medium-weight navigation typography.
+- Green rounded appointment button.
+- No additional top bar.
+- No large header shadows.
+- No unnecessary buttons.
+
+### Functional requirements
+
+- Sticky header.
+- Smooth anchor navigation.
+- Active section highlighting.
+- Working appointment CTA.
+- Mobile menu.
+- Automatic menu closure after selecting a mobile link.
+
+### Animation
+
+On page load:
+
+- Logo fades in with subtle upward movement.
+- Navigation links appear sequentially.
+- Appointment button reveals last.
+- Total animation duration approximately 600–800ms.
+
+On scroll:
+
+- Keep header visible.
+- Use a subtle background or border transition.
+- Avoid dramatic resizing.
+
+---
+
+## 14. Hero section
+
+The hero is one of the most important sections.
+
+Reproduce its exact composition from the reference.
+
+### Layout
+
+Two-column asymmetric layout.
+
+- Left text area: approximately 43%.
+- Right image area: approximately 57%.
+
+The photograph should extend to the right edge.
+
+The left background should be pale mint with soft white gradients.
+
+### Exact visible content
+
+Eyebrow:
+
+WELCOME TO
+
+Main heading:
+
+Your Health.
+
+Our Priority.
+
+Display the first line in deep navy.
+
+Display the second line in strong healthcare green.
+
+Preserve the small red heart accent at the end of the second line.
+
+Supporting text:
+
+Comprehensive, patient-focused healthcare with advanced facilities, expert doctors and a caring team.
+
+Primary button:
+
+Book Appointment
+
+Secondary button:
+
+Meet Our Doctors
+
+Preserve the exact button positioning and visual proportions.
+
+The secondary button uses a white or transparent background, subtle border and navy text.
+
+Only activate the secondary destination when approved doctor information is available.
+
+### Hero photograph
+
+Reproduce the reception composition from the reference.
+
+The photograph contains:
+
+- A modern clinic reception desk.
+- White and warm-neutral interior walls.
+- Glass partition.
+- Ceiling lighting.
+- Green indoor plant.
+- Upchar PLUS wall branding.
+- Wood-finish reception counter.
+
+Use the same image if the original photograph is provided.
+
+If only the screenshot is available, recreate the photographic composition as closely as possible using an approved equivalent or extract a clean photo-only region when suitable.
+
+Do not reuse screenshot text as part of the photo.
+
+Do not use an unrelated hospital building or a doctor portrait.
+
+### Hero image mask
+
+Recreate the sweeping curved boundary between the left text area and right reception image.
+
+Include:
+
+- Large organic mint curve.
+- Smooth curved image edge.
+- Green decorative lower-right shape.
+- Natural transition between photograph and background.
+
+The image must not become a simple rectangular card.
+
+### Hero quick-services strip
+
+At the bottom of the hero, reproduce the long floating white rounded strip.
+
+The latest image contains six quick-service items:
+
+- OPD Consultation
+- Diagnostic Tests
+- Health Check-ups
+- 24x7 Care
+- Insurance Support
+- Online Consultation
+
+Use these labels for the exact visual prototype.
+
+For production, replace unconfirmed items with the approved quick services:
+
+- General Medicine
+- Ultrasonography (USG)
+- Laboratory Tests
+- Digital X-ray
+- ECG & 2D Echo
+- PFT (Lung Test)
+
+Preserve the six-item layout.
+
+Each item must contain:
+
+- Small green medical outline icon.
+- Compact navy text.
+- Consistent icon and text alignment.
+- Thin vertical divider.
+
+The strip must overlap the lower hero area exactly as presented.
+
+Use a very subtle glass-like effect and light shadow.
+
+### Hero animation choreography
+
+Use a coordinated GSAP timeline.
+
+1. Header reveal.
+2. Eyebrow reveal.
+3. First heading line reveals upward through a mask.
+4. Second heading line reveals upward through a mask.
+5. Red heart appears subtly.
+6. Supporting paragraph fades upward.
+7. Primary and secondary buttons appear sequentially.
+8. Reception photograph reveals through its organic mask.
+9. Photograph scales gently from 1.07 to 1.
+10. Decorative background curves reveal.
+11. Quick-services strip moves upward into position.
+12. Six service items appear with a short stagger.
+
+Use overlapping animations.
+
+Do not wait for one animation to finish completely before the next begins.
+
+Complete the main hero entrance within approximately 1.5–1.8 seconds.
+
+---
+
+## 15. About section
+
+Reproduce the asymmetric About layout exactly.
+
+### Composition
+
+- Left photograph approximately 38%.
+- Right content approximately 62%.
+
+The photograph should be large and fill the left portion naturally.
+
+### Photograph
+
+Use the ultrasound-room visual shown in the reference.
+
+It contains:
+
+- Ultrasound machine.
+- Diagnostic monitor.
+- Examination bed.
+- Neutral clinical walls.
+- Green plant in the foreground.
+
+Use an approved photograph of the actual ultrasound facility when available.
+
+### Image styling
+
+Reproduce the irregular organic rounded image mask.
+
+Include:
+
+- Broad curved upper-left boundary.
+- Rounded top-right corner.
+- Curved lower-right boundary.
+- Green decorative backing shape.
+- Pale mint background.
+
+Do not use a standard rectangular photo container.
+
+### Exact visible text
+
+Eyebrow:
+
+A TRUSTED NAME IN CARE
+
+Heading:
+
+Comprehensive Healthcare
+
+Under One Roof.
+
+Use navy for the first line and green for the second line.
+
+Supporting paragraph:
+
+Upchar PLUS brings together medical expertise, modern technology and a patient-first approach to deliver complete and compassionate care for you and your family, all under one roof.
+
+### Three features
+
+Experienced Doctors
+
+A skilled and caring medical team.
+
+Advanced Facilities
+
+Modern technology for accurate care.
+
+Patient-Centric Approach
+
+Compassionate, safe and reliable care.
+
+### Feature design
+
+Display the three features horizontally.
+
+Each feature contains:
+
+- Small green outline icon.
+- Pale mint icon background.
+- Compact navy title.
+- Small supporting description.
+- Subtle vertical separator.
+
+Do not use large individual feature cards.
+
+Include the faint decorative medical cross on the right side of the section.
+
+### Animation
+
+- Image reveals from left to right.
+- Inner photograph starts at scale 1.08.
+- Photograph gently scales to 1.
+- Heading reveals line by line.
+- Supporting paragraph moves upward by approximately 30px.
+- Three feature groups appear sequentially.
+- Decorative backing shape moves subtly with scroll.
+- Use restrained photographic parallax.
+
+---
+
+## 16. Medical and Diagnostic Services
+
+Reproduce the centered heading and three-card services carousel.
+
+### Heading
+
+Our Medical & Diagnostic Services.
+
+Apply navy and green exactly as shown.
+
+Supporting text:
+
+Complete care across consultation, diagnostics, treatment and preventive health services.
+
+### Card arrangement
+
+Display exactly three cards per desktop carousel view.
+
+Keep:
+
+- Identical card widths.
+- Identical card heights.
+- Consistent image aspect ratios.
+- Equal horizontal spacing.
+- Rounded corners.
+- White content surfaces.
+- Subtle mint-green shadow.
+- Small curved green corner accents.
+
+### Card 01 — Clinical Consultation
+
+Photograph:
+
+Doctor discussing healthcare with a patient at a desk.
+
+Crop the photograph similarly to the reference, emphasizing hands, white coat and consultation.
+
+Title:
+
+Clinical Consultation
+
+Description:
+
+Expert medical consultation for a wide range of health concerns.
+
+Supporting features:
+
+- General Medicine
+- Specialist Consultation
+- Follow-up Care
+
+### Card 02 — Radiology & Imaging
+
+Photograph:
+
+Ultrasound diagnostic equipment and monitor.
+
+Title:
+
+Radiology & Imaging
+
+Description:
+
+Advanced imaging services for accurate and timely diagnosis.
+
+Supporting features shown in the latest mockup:
+
+- X-ray
+- Ultrasound (USG)
+- CT Scan & More
+
+Preserve the visual arrangement but replace the unsupported CT label with an approved service before production.
+
+### Card 03 — Pathology & Lab Tests
+
+Photograph:
+
+Professionally arranged laboratory sample tubes.
+
+Title:
+
+Pathology & Lab Tests
+
+Description:
+
+Reliable and precise laboratory testing with quick reports.
+
+Supporting features:
+
+- Routine Tests
+- Specialized Tests
+- Health Packages
+
+### Exact card structure
+
+Each service card must contain:
+
+1. Landscape photograph at the top.
+2. Small rounded mint medical icon tile overlapping the photograph.
+3. Navy service title.
+4. Short supporting paragraph.
+5. Thin divider where appropriate.
+6. Three compact medical feature groups.
+7. Small green decorative corner shape.
+
+Match the image-to-content proportions from the reference.
+
+The image should occupy approximately 45–50% of the card height.
+
+Do not add Know More buttons.
+
+Do not add Learn More buttons.
+
+Do not add extra text or badges.
+
+### Carousel controls
+
+- Small circular previous button on the left.
+- Small circular next button on the right.
+- Green active next button.
+- Three small pagination dots below.
+- Active pagination dot in green.
+- Inactive dots in pale grey or mint.
+
+Carousel functionality must be real.
+
+Desktop shows three cards, tablet two, mobile one.
+
+### Animation
+
+- Main heading uses masked text reveal.
+- Supporting paragraph fades upward.
+- Cards appear progressively from left to right.
+- Each card starts at y: 40px and opacity: 0.
+- Cards settle into their original positions.
+- Image masks reveal smoothly.
+- Carousel controls appear after the cards.
+- Carousel slide movement uses controlled easing.
+- Image zoom on hover is limited to 1.04.
+
+Do not repeatedly animate entire cards when changing carousel slides.
+
+---
+
+## 17. Inclined infinite marquee
+
+Reproduce the slim inclined strip located between Services and Why Choose Us.
+
+### Text shown in the latest reference
+
+EXPERT DOCTORS • MODERN FACILITIES • ACCURATE DIAGNOSIS • COMPASSIONATE CARE • PATIENT-FIRST APPROACH •
+
+Repeat this phrase continuously.
+
+Make the marquee text configurable so the previously approved wording can also be used:
+
+YOUR HEALTH. OUR PRIORITY. • BOOK AN APPOINTMENT •
+
+### Design
+
+- Pale mint-green strip.
+- Full viewport width.
+- Slight upward inclination from left to right.
+- Small navy uppercase lettering.
+- Green separator dots.
+- Increased letter spacing.
+- Compact height.
+- No rounded outer container.
+- No heavy shadow.
+
+Use approximately -2 to -3 degrees rotation, adjusted against the image.
+
+### Animation
+
+- Text moves continuously from right to left.
+- Constant linear speed.
+- Seamless infinite repetition.
+- No visible jump at the end of a cycle.
+- No empty gaps.
+- No sudden acceleration.
+- No horizontal page scrollbar.
+
+Animate the inner content track independently of the rotated outer strip.
+
+Use a movement speed of approximately 45–60 pixels per second.
+
+Duplicate the content track sufficiently to cover wide screens.
+
+Provide a pause mechanism and reduced-motion support.
+
+---
+
+## 18. Why Choose Us
+
+Reproduce the three-part composition.
+
+### Left text area
+
+Eyebrow:
+
+WHY UPCHAR PLUS
+
+Heading:
+
+A Patient-Centered
+
+Approach to
+
+Better Health.
+
+Use navy for the first two lines.
+
+Use green for Better Health.
+
+Supporting text:
+
+Beyond treatment, we focus on your comfort, safety and long-term well-being.
+
+Buttons shown in the latest image:
+
+- Book Appointment
+- Learn More
+
+Match the primary green pill and smaller outlined secondary button.
+
+Do not introduce additional CTAs.
+
+### Center photograph
+
+Use the ultrasound-room image composition displayed in the reference.
+
+Reproduce its curved organic shape and mint decorative backing.
+
+The photograph should remain visually distinct from the larger About photograph through its crop and proportions.
+
+For the live website, use an approved alternate photograph if the same image would otherwise be repeated unnecessarily.
+
+### Right feature grid
+
+Create six compact feature cards in three columns and two rows.
+
+Use the exact feature structure visible in the latest image:
+
+- Experienced & Compassionate Doctors
+- Advanced Diagnostic Technology
+- Safe, Hygienic & Modern Facilities
+- Personalized & Holistic Treatment Plans
+- Wide & Reliable Range of Services
+- Convenient & Patient-Friendly Care
+
+### Card appearance
+
+Each feature card contains:
+
+- Small centered green line icon.
+- Centered navy title.
+- White or pale-mint background.
+- Rounded corners.
+- Subtle border.
+- Very light shadow.
+
+Match the grid size and spacing precisely.
+
+Do not enlarge the cards unnecessarily.
+
+All healthcare claims must be verified for production use.
+
+### Animation
+
+Use the premium scroll-linked transformation from the reference video.
+
+- Heading reveals line by line.
+- Supporting text fades upward.
+- Buttons enter sequentially.
+- Center image starts at scale 0.92.
+- Center image starts with approximately -5 degrees rotation.
+- As scrolling progresses, it straightens to 0 degrees.
+- Scale smoothly reaches 1.
+- Six feature cards reveal sequentially.
+
+Use separate transform wrappers for image rotation, image scaling and image masking.
+
+The final resting state must look exactly like the attached homepage.
+
+---
+
+## 19. Our Facilities
+
+Reproduce the asymmetric three-image gallery.
+
+### Left content
+
+Eyebrow:
+
+OUR FACILITIES
+
+Heading:
+
+Modern Facilities for
+
+Complete Care
+
+The first line is navy.
+
+The second line is green.
+
+Supporting text:
+
+A comfortable, safe and technology-enabled environment designed to support accurate diagnosis, effective treatment and faster recovery.
+
+### Right-side gallery
+
+Use exactly three photographs.
+
+- One large photograph on the left.
+- Two smaller photographs stacked on the right.
+
+The large photograph occupies the full combined gallery height.
+
+Use a narrow and consistent gap.
+
+### Photograph composition
+
+Large photograph:
+
+Modern patient-care or daycare room with bed, clean walls, curtains and neutral clinical interiors.
+
+Upper-right photograph:
+
+The reference contains diagnostic equipment with a CT-style scanner.
+
+Preserve the image dimensions and crop style but use an approved ultrasound or digital X-ray room photograph for the production website.
+
+Lower-right photograph:
+
+Pathology laboratory with microscope and diagnostic equipment.
+
+Do not introduce unsupported CT/MRI infrastructure.
+
+### Image styling
+
+- Large curved upper-left corner.
+- Rounded image boundaries.
+- Soft mint decorative background.
+- No heavy shadows.
+- Natural photographic appearance.
+
+Preserve the asymmetric gallery arrangement.
+
+### Six facility items
+
+The latest image displays these feature labels:
+
+- OPD Consultation
+- Diagnostic & Imaging
+- In-Patient Rooms
+- Critical Care & Monitoring
+- Laboratory Services
+- Pharmacy & In-house Support
+
+Reproduce the six-card visual arrangement.
+
+Use only verified facility names before production publication.
+
+Replace unsupported inpatient or critical care labels without changing card dimensions or styling.
+
+### Facility feature card design
+
+- Six cards in one desktop row.
+- Small centered green medical icons.
+- Compact navy labels.
+- White or pale-mint surfaces.
+- Thin borders.
+- Rounded corners.
+- Consistent spacing.
+
+### Scroll-linked gallery animation
+
+This section must receive one of the most visually polished animations.
+
+Initial appearance:
+
+- Large image scale: 0.90.
+- Upper-right image scale: 0.92.
+- Lower-right image scale: 0.92.
+- Upper-right rotation: -5 degrees.
+- Lower-right rotation: +5 degrees.
+- Vertical offsets: approximately 30px.
+
+As the user scrolls:
+
+- All photographs scale to 1.
+- Rotations gradually reach 0.
+- Vertical offsets reach 0.
+- Photographs settle into the exact gallery arrangement.
+
+Use GSAP ScrollTrigger with smooth scrub behaviour.
+
+Reveal the six facility feature cards with a short stagger after the gallery becomes visible.
+
+Avoid excessive movement.
+
+---
+
+## 20. Health Check-up Packages
+
+Reproduce the four-card package section from the latest reference.
+
+### Heading area
+
+Use the small UPCHAR PLUS section label as visible in the image.
+
+Heading:
+
+Preventive Care for a Healthier You
+
+Use navy for the first part and green for Healthier You.
+
+Supporting text:
+
+Comprehensive health check-up packages designed for early detection and long-term wellness.
+
+Do not add a separate large logo or standalone brand icon inside this section.
+
+### Four-card arrangement
+
+Display exactly four cards across the desktop.
+
+No carousel.
+
+### Card 01
+
+Title:
+
+Basic Check-up
+
+Description:
+
+Essential tests for overall health monitoring.
+
+Photograph:
+
+Stethoscope and medical clipboard.
+
+### Card 02
+
+Title:
+
+Cardiac Check-up
+
+Description:
+
+Heart health assessment for a stronger and healthier you.
+
+Photograph:
+
+Heart-themed medical visual with stethoscope.
+
+### Card 03
+
+Title:
+
+Diabetes Check-up
+
+Description:
+
+Blood sugar, HbA1c and related tests for better control.
+
+Photograph:
+
+Blood glucose monitoring device.
+
+### Card 04
+
+Title:
+
+Full Body Check-up
+
+Description:
+
+A complete health check for overall well-being.
+
+Photograph:
+
+Anatomical heart-themed healthcare visual.
+
+For production, use the previously approved package names, if those remain final:
+
+- Basic Health Check-up
+- Comprehensive Health Check-up
+- Diabetes Health Check-up
+- Cardiac Risk Assessment
+
+Do not publish specific test inclusions until approved.
+
+### Exact card design
+
+Reproduce:
+
+- Compact card heights.
+- Rounded image corners.
+- Landscape photograph on top.
+- White content area.
+- Small overlapping medical icon tile.
+- Curved mint transition below the photograph.
+- Navy package heading.
+- Short description.
+- Small circular arrow in the lower-right corner.
+- Subtle card border.
+- Very light mint shadow.
+
+Do not make these cards excessively tall.
+
+Do not add pricing, discount badges or large action buttons.
+
+### Background
+
+Reproduce the flowing pale mint and white background layers shown in the reference.
+
+### Animation
+
+- Heading reveals upward through a clipping mask.
+- Cards appear left to right with a 100ms stagger.
+- Each card starts at opacity 0, y: 30px and scale: 0.98.
+- All cards finish at opacity 1, y: 0 and scale: 1.
+- Photographs have a restrained hover zoom.
+- Arrow icons move approximately 3px on hover.
+
+---
+
+## 21. Appointment booking section
+
+Reproduce the compact two-column appointment section.
+
+### Left side
+
+Eyebrow:
+
+SCHEDULE YOUR VISIT
+
+Heading:
+
+Book Your
+
+Appointment
+
+Use navy for Book Your and green for Appointment.
+
+Match the exact typeface, weight, italic styling and line breaks shown in the attached image.
+
+Supporting text:
+
+Quick, easy and convenient booking with Upchar PLUS.
+
+### Right side
+
+Use a white rounded form container.
+
+The form should be compact, clean and premium.
+
+Use two columns and two rows.
+
+The latest mockup contains:
+
+- Full Name
+- Phone Number
+- Preferred Date
+- Preferred Time
+
+However, the previously approved operational form contains:
+
+- Full Name
+- Phone Number
+- Select Service
+- Preferred Date
+
+Use the approved operational fields for the live form while preserving the exact four-field layout.
+
+### Form placeholders
+
+Full Name:
+
+Enter your full name
+
+Phone Number:
+
+Enter your phone number
+
+Select Service:
+
+Choose a service
+
+Preferred Date:
+
+Choose a date
+
+### Button
+
+Book Appointment
+
+Use the compact green pill-shaped button shown in the reference.
+
+For the actual appointment-request workflow, the button may use the approved label Request Appointment.
+
+### Confirmation note
+
+Our reception team will contact you to confirm your appointment.
+
+### Form appearance
+
+- White background.
+- Rounded corners.
+- Thin mint border.
+- Very subtle shadow.
+- Compact padding.
+- Navy labels.
+- Small red required indicators.
+- Light grey field borders.
+- Rounded input boxes.
+- Consistent input heights.
+- Clean alignment.
+
+Do not add a logo.
+
+Do not add decorative medical icons.
+
+Do not add extra form fields.
+
+### Background
+
+Use soft mint curves and a subtle blurred plant near the lower-left area.
+
+Do not add a large medical photograph.
+
+### Functionality
+
+Implement:
+
+- Required field validation.
+- Indian mobile number validation.
+- Service selection.
+- Date selection.
+- Prevention of past-date selection.
+- Inline validation messages.
+- Loading state.
+- Prevention of duplicate submissions.
+- Backend integration.
+- Genuine success or failure states.
+
+An appointment request must not be displayed as a confirmed booking until the clinic confirms it.
+
+Do not simulate a successful submission if no backend is connected.
+
+### Animation
+
+- Eyebrow fades upward.
+- Heading reveals line by line.
+- Green emphasized word reveals slightly after the first line.
+- Supporting paragraph fades in.
+- Form container rises into position.
+- Form fields appear with a subtle two-row stagger.
+- Button appears last.
+- Input focus borders transition smoothly to teal.
+
+Keep the form immediately usable.
+
+---
+
+## 22. FAQ section
+
+Reproduce the compact split-layout FAQ section.
+
+### Left side
+
+Eyebrow:
+
+FAQ
+
+Heading:
+
+Frequently
+
+Asked
+
+Questions
+
+Use the exact typography visible in the reference.
+
+The first two lines are navy.
+
+Questions is green.
+
+Supporting text:
+
+Find quick answers to common questions about our services, appointments and facilities.
+
+### Right side
+
+Create the white rounded accordion container.
+
+Use five questions as shown in the latest reference:
+
+1. How can I book an appointment?
+2. What services does Upchar PLUS provide?
+3. Do you offer health check-up packages?
+4. Are diagnostic tests available on-site?
+5. What are the consultation timings?
+
+Use approved factual answers.
+
+Do not invent working hours or services.
+
+### Accordion design
+
+- Compact question rows.
+- Small navy question text.
+- Pale mint active question background.
+- White inactive question background.
+- Thin horizontal dividers.
+- Small right-aligned chevron.
+- Consistent spacing.
+- Subtle outer shadow.
+- Rounded outer container.
+
+Do not add icons to the left of every question.
+
+Do not add large question cards.
+
+### Functionality
+
+- Clicking a question expands its answer.
+- One question remains expanded at a time.
+- Clicking the expanded question closes it.
+- Chevron rotates smoothly.
+- Answer appears through a smooth height and opacity transition.
+- Accordion is keyboard accessible.
+
+### Animation
+
+On scroll:
+
+- Heading reveals through a vertical mask.
+- Accordion container fades upward.
+- Question rows appear sequentially.
+- Stagger delay approximately 80ms.
+
+On interaction:
+
+- Expand/collapse duration approximately 350ms.
+- Answer opacity transitions smoothly.
+- No sudden page jumps.
+
+---
+
+## 23. Health Awareness section
+
+Reproduce the three-card editorial article carousel near the bottom of the homepage.
+
+### Heading layout
+
+Left:
+
+Stay Informed, Stay Healthy
+
+Use navy for Stay Informed, Stay.
+
+Use green for Healthy.
+
+Match the font and emphasis from the latest reference.
+
+Right supporting text:
+
+Health tips, updates and wellness advice to help you and your family live healthier.
+
+Use the thin vertical divider between the heading and supporting text.
+
+### Article 01
+
+Title:
+
+How to Keep Your Blood Pressure in Check
+
+Description:
+
+Simple lifestyle tips to maintain healthy blood pressure levels.
+
+Photograph:
+
+Digital blood pressure monitoring device on a neutral wooden surface.
+
+### Article 02
+
+Title:
+
+Healthy Eating for a Stronger You
+
+Description:
+
+Nutrition tips, balanced diet ideas and healthy habits for better well-being.
+
+Photograph:
+
+Fresh balanced food bowl with vegetables and other nutritious ingredients.
+
+### Article 03
+
+Title:
+
+The Importance of Regular Check-ups
+
+Description:
+
+Why preventive check-ups matter for early detection and long-term health.
+
+Photograph:
+
+Person stretching outdoors in warm natural sunlight.
+
+### Card design
+
+- Three cards per desktop view.
+- Landscape photograph at the top.
+- Rounded photo corners.
+- Compact white content area.
+- Navy article title.
+- Two or three lines of supporting text.
+- Small green Read More link.
+- Light card shadow.
+- Equal card heights.
+- Consistent spacing.
+
+Do not add unnecessary categories, dates, author profiles or icons if they are not present in the reference.
+
+Article content must be medically reviewed before publication.
+
+### Carousel
+
+- Small circular left and right arrow controls.
+- Three pagination dots.
+- Active dot in green.
+- Inactive dots in light grey.
+
+Only enable additional slides when actual article content exists.
+
+### Animation
+
+- Heading reveals through a mask.
+- Supporting text fades in.
+- Three article images reveal progressively.
+- Cards rise into position with short stagger.
+- Carousel slides smoothly.
+- Photographs zoom subtly on hover.
+
+---
+
+## 24. Footer
+
+Reproduce the dark teal footer exactly.
+
+### Background
+
+- Deep teal or dark green.
+- Soft organic wave at the top.
+- Subtle mint transition above the wave.
+- Dark decorative curved shapes in the lower-right corner.
+
+Do not use a simple straight-edged rectangular footer.
+
+### Four-column layout
+
+Column 1:
+
+Brand information.
+
+Column 2:
+
+Quick Links.
+
+Column 3:
+
+Our Services.
+
+Column 4:
+
+Get in Touch.
+
+Keep the same relative widths, spacing and alignment as the reference.
+
+### Brand column
+
+Use the original Upchar PLUS logo in an approved dark-background treatment.
+
+If a reversed logo asset is unavailable, place the unchanged original logo on an appropriate light surface.
+
+Supporting brand description:
+
+Compassionate, reliable and patient-focused healthcare for you and your family.
+
+Preserve the compact CTA arrangement displayed in the latest mockup where approved.
+
+### Quick Links
+
+- Home
+- About Us
+- Services
+- Health Check-up Packages
+- Facilities
+- Contact Us
+
+### Our Services
+
+Use the service list shown in the reference for the visual prototype.
+
+Use only approved services for production, such as:
+
+- OPD Consultation
+- Diagnostic Tests
+- Radiology & Imaging
+- Pathology & Lab Tests
+- Preventive Health Checkups
+
+Do not publish unconfirmed online consultation services.
+
+### Get in Touch
+
+Use the original layout with:
+
+- Location icon and clinic address.
+- Email icon and email address.
+- Clock icon and clinic timings.
+- Contact number where approved.
+
+Do not use the fictional New Delhi address or other placeholder contact details visible in the generated reference.
+
+Use the confirmed Mhasrul, Nashik clinic information.
+
+### Bottom bar
+
+Include:
+
+- Copyright.
+- Privacy Policy.
+- Terms & Conditions.
+- Approved social media links, if available.
+
+Use a thin subtle divider.
+
+Keep the footer compact, aligned and readable.
+
+### Footer animation
+
+- Footer background remains stable.
+- Brand information reveals first.
+- Quick Links follows.
+- Our Services follows.
+- Get in Touch follows.
+- Bottom copyright bar appears last.
+
+Use a small stagger with smooth opacity and translateY transitions.
+
+---
+
+# PART 5 — PREMIUM ANIMATION SYSTEM
+
+## 25. Animation objective
+
+The attached CareNova reference video demonstrates the required motion direction.
+
+Reproduce the visible animation effects from that video and improve their smoothness.
+
+The website should feel fluid, cinematic, premium and professionally developed.
+
+Do not use generic fade-up animations alone.
+
+Use a coordinated combination of:
+
+- Smooth scrolling.
+- Masked text reveals.
+- Line-by-line heading animation.
+- Scroll-triggered entrance animation.
+- Staggered cards.
+- Image mask reveals.
+- Image scaling.
+- Scroll-linked rotation.
+- Subtle parallax.
+- Infinite marquee.
+- Horizontal carousels.
+- Accordion height transitions.
+- Micro-interactions.
+- Smooth background transitions.
+
+Every animation must end in the exact layout shown in the reference image.
+
+Animations must not change the approved resting design.
+
+## 26. Motion design tokens
+
+Use centralized animation configuration.
+
+```ts
+export const motionConfig = {
+  duration: {
+    heading: 1.0,
+    paragraph: 0.75,
+    image: 1.2,
+    card: 0.85,
+    feature: 0.65,
+    button: 0.55,
+    carousel: 0.7,
+    accordion: 0.35,
+    hover: 0.25,
+  },
+  stagger: {
+    headingLines: 0.1,
+    cards: 0.12,
+    features: 0.09,
+    navigation: 0.045,
+  },
+  easing: {
+    heading: "power4.out",
+    standard: "power3.out",
+    image: "power2.out",
+    subtle: "sine.inOut",
+    scroll: "none",
+  },
+  scroll: {
+    revealStart: "top 88%",
+    transformStart: "top 95%",
+    transformEnd: "top 40%",
+    scrub: 0.8,
+  },
+};
+```
+
+These are recommended starting settings for smooth animation, not exact measured values from the reference video.
+
+Adjust them through visual testing.
+
+Avoid:
+
+- Bounce easing.
+- Elastic movement.
+- Sudden stops.
+- Excessive rotations.
+- Long delays.
+- Flashing.
+- Jerky scrolling.
+- Forced scroll snapping.
+
+## 27. Smooth scrolling using Lenis
+
+Integrate Lenis with GSAP ScrollTrigger.
+
+Use one synchronized animation loop.
+
+Example integration:
+
+```ts
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function initializeSmoothScroll() {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) {
+    return () => {};
+  }
+
+  const lenis = new Lenis({
+    lerp: 0.085,
+    smoothWheel: true,
+    syncTouch: false,
+  });
+
+  const onScroll = () => ScrollTrigger.update();
+
+  lenis.on("scroll", onScroll);
+
+  const update = (time: number) => {
+    lenis.raf(time * 1000);
+  };
+
+  gsap.ticker.add(update);
+
+  return () => {
+    gsap.ticker.remove(update);
+    lenis.off("scroll", onScroll);
+    lenis.destroy();
+  };
+}
+```
+
+Ensure compatibility with the installed library versions.
+
+Requirements:
+
+- Smooth mouse-wheel movement.
+- Responsive scrolling.
+- Natural touch scrolling.
+- Working keyboard scrolling.
+- Correct anchor navigation.
+- Sticky header compatibility.
+- No excessive inertia.
+- No scroll-jacking.
+- No forced section snapping.
+
+The user should always remain in control of scrolling.
+
+## 28. Masked heading animation
+
+Create a reusable masked heading component.
+
+Each heading line should be wrapped inside an overflow-hidden container.
+
+Example structure:
+
+```html
+<h2 class="animated-heading">
+  <span class="heading-mask">
+    <span class="heading-line">
+      Comprehensive Healthcare
+    </span>
+  </span>
+
+  <span class="heading-mask">
+    <span class="heading-line text-green">
+      Under One Roof.
+    </span>
+  </span>
+</h2>
+```
+
+CSS:
+
+```css
+.heading-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.heading-line {
+  display: block;
+}
+```
+
+GSAP animation:
+
+```ts
+gsap.fromTo(
+  headingLines,
+  {
+    yPercent: 110,
+  },
+  {
+    yPercent: 0,
+    duration: 1,
+    stagger: 0.1,
+    ease: "power4.out",
+    scrollTrigger: {
+      trigger: heading,
+      start: "top 88%",
+      once: true,
+    },
+  }
+);
+```
+
+Use this for all major section headings.
+
+The animation should resemble text emerging naturally from behind an invisible boundary.
+
+Do not randomly animate individual letters.
+
+Preserve responsive line wrapping.
+
+## 29. Staggered card reveal
+
+Apply a staggered entrance to:
+
+- Service cards.
+- Why Choose Us feature cards.
+- Facility cards.
+- Health check-up cards.
+- FAQ rows.
+- Health awareness cards.
+- Footer columns.
+
+Example:
+
+```ts
+gsap.fromTo(
+  cards,
+  {
+    opacity: 0,
+    y: 42,
+    scale: 0.985,
+  },
+  {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 0.85,
+    stagger: 0.12,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: section,
+      start: "top 86%",
+      once: true,
+    },
+  }
+);
+```
+
+Cards must reveal in their natural layout order.
+
+Avoid strong bounce or oversized movement.
+
+Entrance animations should play once per page visit.
+
+Do not hide completed sections again when scrolling upward.
+
+## 30. Image clipping-mask reveal
+
+The image reveals are especially important.
+
+Use a dedicated outer reveal wrapper and inner image layer.
+
+Example structure:
+
+```html
+<div class="image-transform-wrapper">
+  <div class="image-reveal-wrapper">
+    <div class="organic-image-mask">
+      <img src="image.webp" alt="..." />
+    </div>
+  </div>
+</div>
+```
+
+Use:
+
+- Outer wrapper for scroll-linked scale and rotation.
+- Reveal wrapper for clip-path animation.
+- Organic mask for the permanent reference image shape.
+- Inner image for subtle scaling and parallax.
+
+Example:
+
+```ts
+gsap.fromTo(
+  revealWrapper,
+  {
+    clipPath: "inset(0 100% 0 0)",
+  },
+  {
+    clipPath: "inset(0 0% 0 0)",
+    duration: 1.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: revealWrapper,
+      start: "top 88%",
+      once: true,
+    },
+  }
+);
+
+gsap.fromTo(
+  image,
+  {
+    scale: 1.08,
+  },
+  {
+    scale: 1,
+    duration: 1.4,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: revealWrapper,
+      start: "top 88%",
+      once: true,
+    },
+  }
+);
+```
+
+Do not overwrite the permanent organic clipping mask while performing the entrance reveal.
+
+The photograph's final shape must match the reference.
+
+## 31. Scroll-linked scale and rotation
+
+Recreate the image transformation effect from the reference video.
+
+Apply primarily to:
+
+- Why Choose Us photograph.
+- Our Facilities gallery.
+
+Example:
+
+```ts
+gsap.fromTo(
+  imageWrapper,
+  {
+    scale: 0.92,
+    rotation: -5,
+    y: 30,
+  },
+  {
+    scale: 1,
+    rotation: 0,
+    y: 0,
+    ease: "none",
+    scrollTrigger: {
+      trigger: section,
+      start: "top 95%",
+      end: "top 40%",
+      scrub: 0.8,
+      invalidateOnRefresh: true,
+    },
+  }
+);
+```
+
+As the user scrolls:
+
+- Image motion follows scroll progress.
+- The image gradually becomes larger.
+- The slight rotation straightens.
+- The image settles into its exact original position.
+
+Do not rotate text or form elements.
+
+Do not introduce layout shifts.
+
+Use separate wrappers to prevent transform conflicts.
+
+## 32. Subtle photograph parallax
+
+Use restrained parallax for:
+
+- Hero reception photograph.
+- About ultrasound photograph.
+- Why Choose Us photograph.
+
+Total image movement should generally stay within 15–30px.
+
+Use an inner image layer with sufficient cropping to avoid exposing blank edges.
+
+Do not use excessive parallax.
+
+Disable or significantly reduce parallax on mobile devices.
+
+## 33. Seamless infinite marquee implementation
+
+Use a dedicated outer wrapper and duplicated text track.
+
+Example:
+
+```css
+.marquee-wrapper {
+  overflow: hidden;
+  padding-block: 24px;
+}
+
+.marquee-strip {
+  width: 112%;
+  margin-left: -6%;
+  transform: rotate(-3deg);
+  background: #d9f3e6;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+```
+
+Create two identical content groups for seamless repetition.
+
+Ensure both groups are wide enough to cover the viewport.
+
+Adjust duration according to track width to maintain consistent visual speed.
+
+The strip's inclination must remain fixed while the text moves continuously.
+
+Do not rotate the text track separately.
+
+Provide pause functionality.
+
+## 34. Carousel animation
+
+Use Swiper.js or an equivalent implementation.
+
+Suggested behaviour:
+
+- Desktop: three slides per view.
+- Tablet: two slides per view.
+- Mobile: one slide per view.
+- Transition duration: approximately 700ms.
+- Consistent card spacing.
+- Working arrow controls.
+- Clickable pagination indicators.
+- Touch dragging.
+- Accessible keyboard interaction.
+
+Do not create unnecessary blank slides.
+
+Do not introduce rapid autoplay.
+
+If autoplay is used, pause it when users interact with or focus on the carousel.
+
+Carousel transitions should feel smooth and natural.
+
+## 35. FAQ accordion animation
+
+Use a smooth content-height transition.
+
+Animate:
+
+- Answer height.
+- Answer opacity.
+- Chevron rotation.
+- Active background colour.
+
+Suggested duration:
+
+- Height: 350ms.
+- Opacity: 200–250ms.
+- Chevron: 250ms.
+
+Avoid animating large unrelated page areas.
+
+Do not abruptly remove content while it is collapsing.
+
+## 36. Micro-interactions
+
+### Primary buttons
+
+- Slight green background-colour transition.
+- Maximum upward movement: 2px.
+- Arrow movement: 3–4px.
+- Transition duration: 250ms.
+
+### Secondary buttons
+
+- Subtle mint hover background.
+- Maintain reference border.
+- Smooth text-colour transition.
+
+### Cards
+
+- Image scale from 1 to 1.04.
+- Maximum card elevation: 3px.
+- Slight border or shadow change.
+- No large scale effect.
+- No hover rotation.
+
+### Navigation
+
+- Animated underline.
+- Smooth active-state colour change.
+
+### Form fields
+
+- Teal focus border.
+- Subtle accessible focus ring.
+- Smooth validation-state transitions.
+
+---
+
+# PART 6 — SECTION-WISE MOTION CHOREOGRAPHY
+
+## 37. Animation sequence by section
+
+| Section | Animation sequence |
+|---|---|
+| Header | Logo fade, staggered navigation, appointment CTA |
+| Hero | Masked heading, image reveal, paragraph, CTA, service strip |
+| About | Organic image reveal, parallax, heading mask, feature stagger |
+| Services | Heading reveal, image masks, staggered cards, carousel controls |
+| Marquee | Continuous inclined text movement |
+| Why Choose Us | Heading reveal, image scale and rotation, six-card stagger |
+| Facilities | Scroll-linked three-image transformation, facility strip reveal |
+| Packages | Heading reveal, four-card stagger |
+| Appointment | Text reveal, form entrance, field-row reveal |
+| FAQ | Heading reveal, accordion container, sequential questions |
+| Health Awareness | Heading reveal, image masks, article-card stagger |
+| Footer | Progressive column reveal, bottom-bar fade |
+
+Use overlapping timelines so the animation experience feels continuous.
+
+Do not animate everything independently with unrelated delays.
+
+---
+
+# PART 7 — RESPONSIVE DEVELOPMENT
+
+## 38. Desktop
+
+At desktop widths between 1280px and 1920px, preserve the reference compositions.
+
+The website must contain:
+
+- Full navigation.
+- Two-column hero.
+- Six-item horizontal quick-services strip.
+- Asymmetric About section.
+- Three service cards.
+- Inclined marquee.
+- Three-part Why Choose Us.
+- Three-image facilities gallery.
+- Six facility items.
+- Four package cards.
+- Two-column appointment form.
+- Split FAQ section.
+- Three article cards.
+- Four-column footer.
+
+Preserve the relative font sizes, image sizes and section proportions.
+
+## 39. Tablet
+
+At approximately 768–1199px:
+
+- Reduce horizontal padding.
+- Reduce heading sizes proportionally.
+- Maintain two-column layouts where readable.
+- Show two carousel cards.
+- Show two package cards per row.
+- Reorganize facility and feature grids.
+- Maintain the organic photographic shapes.
+
+Do not allow text or image overlap.
+
+## 40. Mobile
+
+At approximately 320–767px:
+
+- Use a compact sticky header.
+- Show the original logo.
+- Provide an accessible mobile navigation menu.
+- Stack hero text and photograph naturally.
+- Preserve hero heading emphasis.
+- Reorganize the six quick services into a readable grid.
+- Stack the About photograph and content.
+- Display one service carousel card.
+- Keep the inclined full-width marquee.
+- Stack Why Choose Us content.
+- Display its feature grid in two columns.
+- Adapt the facilities gallery without losing its asymmetric design.
+- Display one or two health package cards per row according to available width.
+- Use single-column appointment fields.
+- Place FAQ heading above accordion.
+- Display one health awareness article per carousel view.
+- Stack footer columns.
+
+Do not shrink the entire desktop design proportionally into an unreadable mobile website.
+
+Reduce animation intensity on mobile.
+
+Maintain natural native touch scrolling.
+
+---
+
+# PART 8 — IMAGE AND ASSET ACCURACY
+
+## 41. Image sourcing
+
+Images are extremely important for matching this reference.
+
+Use the exact individual photographs when original assets are available.
+
+If the original photographs are unavailable:
+
+- Analyze the reference crop.
+- Analyze subject positioning.
+- Match camera angle.
+- Match lighting.
+- Match colour temperature.
+- Match background.
+- Match visual proportions.
+- Match the photographic subject.
+- Match the object positioning.
+
+If a suitable clean photo region can be extracted from a high-resolution section reference, use it as a prototype asset.
+
+Do not extract text, icons, buttons or other UI into a photograph.
+
+Do not use the entire section screenshot.
+
+Use replacement photographs only when exact assets are unavailable, and report those replacements.
+
+Avoid artificial-looking photography, exaggerated lighting and unrelated medical equipment.
+
+Replace prototype photographs with approved real clinic photographs before publication.
+
+## 42. Image optimization
+
+Use:
+
+- WebP or AVIF.
+- Responsive image sources.
+- Proper aspect-ratio containers.
+- Object-fit: cover.
+- Reserved image dimensions.
+- Meaningful alternative text.
+- Lazy loading below the hero.
+- Eager loading for the main hero photograph.
+
+Maintain photographic quality.
+
+Do not visibly compress or stretch photographs.
+
+---
+
+# PART 9 — FUNCTIONAL AND TECHNICAL REQUIREMENTS
+
+## 43. Required working functionality
+
+Implement:
+
+- Sticky navigation.
+- Smooth section anchors.
+- Active navigation states.
+- Mobile menu.
+- Service carousel.
+- Health awareness carousel when enough articles are available.
+- Appointment marquee.
+- Appointment request form.
+- Input validation.
+- Date picker.
+- FAQ accordion.
+- Footer links.
+- Functional CTA buttons.
+- Valid contact links.
+
+Do not leave buttons with empty destinations.
+
+Do not simulate backend functionality.
+
+Do not show fabricated success messages.
+
+Use structured configuration for content that is awaiting confirmation.
+
+## 44. Accessibility
+
+Include:
+
+- Semantic HTML.
+- One primary H1.
+- Correct heading hierarchy.
+- Keyboard navigation.
+- Visible keyboard focus.
+- Properly labelled form fields.
+- Accessible accordion controls.
+- Accessible carousel controls.
+- Suitable colour contrast.
+- Descriptive image alternative text.
+- Reduced-motion support.
+
+When reduced motion is requested:
+
+- Disable smooth-scroll interpolation.
+- Disable scrubbed rotation and scaling.
+- Disable parallax.
+- Pause the infinite marquee or provide a static equivalent.
+- Make all content immediately visible.
+
+Ensure content remains available if JavaScript or the animation library fails.
+
+## 45. Performance
+
+Aim for consistently smooth animation at 60 FPS on capable devices.
+
+Use:
+
+- Transform and opacity animations.
+- Lightweight responsive SVG shapes.
+- Optimized image assets.
+- Scoped GSAP timelines.
+- Efficient ScrollTrigger usage.
+- Lazy loading.
+- Optimized font loading.
+- Proper event cleanup.
+- React component cleanup.
+
+Do not use multiple competing animation loops.
+
+Avoid unnecessary DOM updates on every scroll event.
+
+Do not animate expensive layout properties continuously.
+
+Refresh ScrollTrigger after fonts and layout-critical images finish loading.
+
+Remove all development markers.
+
+Do not display the Start and End debug labels from the CareNova reference video.
+
+## 46. SEO
+
+Use the appropriate production metadata:
+
+Page title:
+
+Upchar PLUS | Polyclinic & Diagnostic Center in Mhasrul, Nashik
+
+Meta description:
+
+Upchar PLUS Polyclinic & Diagnostic Center in Mhasrul, Nashik offers medical consultations, diagnostic services and preventive healthcare.
+
+Include:
+
+- Original favicon.
+- Open Graph metadata.
+- Semantic content structure.
+- Proper heading hierarchy.
+- Descriptive alt text.
+- Canonical URL when confirmed.
+- Appropriate healthcare business structured data using verified information.
+
+Do not invent reviews, ratings, credentials or business information.
+
+---
+
+# PART 10 — PIXEL-PERFECT VISUAL VERIFICATION
+
+## 47. Mandatory visual comparison
+
+After development, capture a complete desktop screenshot of the actual website at a viewport width matching the reference proportions.
+
+Compare the generated website against the attached reference section by section.
+
+Do not stop after the first implementation.
+
+Perform a visual refinement pass.
+
+Where practical, place the reference screenshot over the implemented screenshot using approximately 50% opacity to identify differences.
+
+Check:
+
+- Header dimensions.
+- Logo dimensions.
+- Navigation placement.
+- Hero heading size.
+- Hero line breaks.
+- Hero image crop.
+- Hero organic shape.
+- Service strip positioning.
+- About image dimensions.
+- About feature alignment.
+- Service carousel dimensions.
+- Card image heights.
+- Card content spacing.
+- Card corner accents.
+- Marquee inclination.
+- Why Choose Us image shape.
+- Six-feature grid.
+- Three-image facilities gallery.
+- Facility feature cards.
+- Four package cards.
+- Appointment heading.
+- Appointment form proportions.
+- FAQ accordion.
+- Health awareness cards.
+- Footer wave.
+- Footer columns.
+- Background curves.
+- Font weights.
+- Colour values.
+- Section heights.
+- Horizontal alignment.
+- Vertical spacing.
+
+Correct every visible mismatch that can reasonably be corrected.
+
+Do not add elements simply because they are common in healthcare website templates.
+
+## 48. Animation testing
+
+Test the complete website using slow, medium and fast scrolling.
+
+Verify:
+
+- No flickering.
+- No image jumps.
+- No disappearing content.
+- No delayed navigation.
+- No blank sections.
+- No jerky marquee resets.
+- No horizontal overflow.
+- No broken clipping masks.
+- No conflicting transforms.
+- No abrupt carousel transitions.
+- No accordion layout jumps.
+- No unnecessary scroll delays.
+
+Compare the motion behaviour with the attached CareNova reference video.
+
+Adjust the easing, duration, scrub values and stagger delays until the animations feel polished.
+
+## 49. Responsive verification
+
+Capture and inspect the website at:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1280px desktop.
+- 1024px tablet.
+- 768px tablet.
+- 390px mobile.
+- 360px mobile.
+
+Ensure that the desktop version closely reproduces the reference and that smaller screens preserve the same design identity.
+
+## 50. Final deliverables
+
+Provide the actual implemented website with:
+
+- Complete React components.
+- All styling.
+- All section layouts.
+- Responsive behaviour.
+- Image assets.
+- Original brand assets.
+- SVG decorative shapes.
+- GSAP animations.
+- ScrollTrigger animations.
+- Lenis smooth scrolling.
+- Carousel functionality.
+- Appointment form.
+- FAQ accordion.
+- Functional navigation.
+
+Also provide a short implementation report identifying:
+
+- Any unavailable original assets.
+- Any substituted photographs.
+- Any font substitutions.
+- Any pending backend integrations.
+- Any mockup content requiring clinic approval.
+
+---
+
+# FINAL NON-NEGOTIABLE INSTRUCTION
+
+Do not return only a plan.
+
+Do not return only a wireframe.
+
+Do not return only explanations.
+
+Do not create a different homepage inspired by the reference.
+
+Build the complete working website.
+
+Every section must visually match the latest attached homepage image.
+
+Preserve the exact design language, text hierarchy, photographic compositions, organic curves, colours, cards, icons, buttons, spacing, alignment and brand identity.
+
+Use the CareNova reference video only to reproduce and refine the motion behaviour.
+
+All animations must be premium, smooth, natural and coordinated.
+
+The final website should look as though the supplied Upchar PLUS homepage design has been converted directly into a professionally developed, interactive website.
+
+Prioritize reference accuracy over creative freedom.
+
+Do not redesign the website.
+
+Reproduce it.
