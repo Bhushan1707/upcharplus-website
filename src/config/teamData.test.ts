@@ -32,8 +32,8 @@ test('homepage leadership section copy is complete across EN, MR, and HI', () =>
   assert.equal(HOMEPAGE_LEADERSHIP_COPY_BY_LANG.en.viewProfileLabel, 'View Profile');
 });
 
-test('contains exactly 10 official leadership members across 3 categories in strict order', () => {
-  assert.equal(TEAM_MEMBERS.length, 10);
+test('contains 11 official leadership members across 3 categories', () => {
+  assert.equal(TEAM_MEMBERS.length, 11);
 
   const founders = getTeamMembersByCategory('founders-board');
   const executives = getTeamMembersByCategory('executive-administration');
@@ -42,8 +42,8 @@ test('contains exactly 10 official leadership members across 3 categories in str
   assert.deepEqual(
     founders.map((m) => [m.displayName, m.designation, m.slug]),
     [
-      ['Dr. Vinit Malgave', 'Founder, CEO & Medical Director', 'vinit-malgave'],
-      ['Dr. Sapana Malgave (Mahale)', 'Co-Founder & Director', 'sapana-malgave'],
+      ['Dr. Vinit Malgave', 'Co-Founder & Medical Director', 'vinit-malgave'],
+      ['Dr. Sapana Malgave (Mahale)', 'CEO & Director', 'sapana-malgave'],
       ['Dr. Lalit Mahale', 'Associate Director', 'lalit-mahale'],
     ]
   );
@@ -64,6 +64,7 @@ test('contains exactly 10 official leadership members across 3 categories in str
       ['Mrs. Pooja', 'Front Office & Patient Experience Manager', 'pooja'],
       ['Mr. Rahul', 'Head Technician', 'rahul'],
       ['Mr. Bhushan', 'Head – Digital Operations', 'bhushan'],
+      ['Kaveri Bodake', 'Chief Pharmacist', 'kaveri-bodake'],
     ]
   );
 });
@@ -84,14 +85,14 @@ test('homepage and About Us previews display only the 3 founder/director members
   );
 });
 
-test('the leadership directory displays four doctors and six administrators in order', () => {
+test('the leadership directory displays four doctors and seven administrators in order', () => {
   assert.deepEqual(
     getLeadershipDirectoryMembers('our-doctors').map((member) => member.slug),
     ['vinit-malgave', 'sapana-malgave', 'lalit-mahale', 'gayatri']
   );
   assert.deepEqual(
     getLeadershipDirectoryMembers('executive-administration').map((member) => member.slug),
-    ['jayesh', 'machindra-bodake', 'pramod-chaudhari', 'pooja', 'rahul', 'bhushan']
+    ['jayesh', 'pooja', 'machindra-bodake', 'kaveri-bodake', 'pramod-chaudhari', 'rahul', 'bhushan']
   );
 });
 
@@ -100,8 +101,8 @@ test('directory draft status excludes members from public queries and slug looku
     member.slug === 'bhushan' ? { ...member, status: 'draft' } : member
   );
 
-  assert.equal(getPublishedTeamMembers(withDraft).length, 9);
-  assert.equal(getLeadershipDirectoryMembers('executive-administration', withDraft).length, 5);
+  assert.equal(getPublishedTeamMembers(withDraft).length, 10);
+  assert.equal(getLeadershipDirectoryMembers('executive-administration', withDraft).length, 6);
   assert.equal(getTeamMemberBySlug('bhushan', withDraft), null);
   assert.equal(getTeamMemberBySlug('vinit-malgave', withDraft)?.displayName, 'Dr. Vinit Malgave');
 });
@@ -150,7 +151,7 @@ test('Dr. Vinit Malgave is the only published profile with complete verified cli
   assert.equal(vinit.publishedContent.vision?.objectives.length, 7);
 });
 
-test('featured founding leadership members expose exact qualifications, icons, empty photo placeholders, and order', () => {
+test('featured founding leadership members expose exact qualifications, icons, photos, and order', () => {
   const founders = getHomepageLeadershipMembers();
   assert.deepEqual(
     founders.map((m) => ({
@@ -170,9 +171,9 @@ test('featured founding leadership members expose exact qualifications, icons, e
         name: 'Dr. Vinit Malgave',
         qualification: 'MBBS, MD (Medicine)',
         qualificationSummary: 'MBBS, MD (General Medicine)',
-        designation: 'Founder, CEO & Medical Director',
+        designation: 'Co-Founder & Medical Director',
         specialtyIcon: 'stethoscope',
-        profileImage: null,
+        profileImage: '/teamphotos/vinit-malgave.webp',
         isFeatured: true,
         displayOrder: 1,
       },
@@ -181,9 +182,9 @@ test('featured founding leadership members expose exact qualifications, icons, e
         name: 'Dr. Sapana Malgave (Mahale)',
         qualification: 'MBBS, MD (Radiology)',
         qualificationSummary: 'MBBS, MD (Radiology)',
-        designation: 'Co-Founder & Director',
+        designation: 'CEO & Director',
         specialtyIcon: 'imaging-monitor',
-        profileImage: null,
+        profileImage: '/teamphotos/sapana-malgave.webp',
         isFeatured: true,
         displayOrder: 2,
       },
@@ -194,7 +195,7 @@ test('featured founding leadership members expose exact qualifications, icons, e
         qualificationSummary: 'BAMS',
         designation: 'Associate Director',
         specialtyIcon: 'ayurveda-mortar',
-        profileImage: null,
+        profileImage: '/teamphotos/lalit-mahale.webp',
         isFeatured: true,
         displayOrder: 3,
       },
@@ -202,31 +203,24 @@ test('featured founding leadership members expose exact qualifications, icons, e
   );
 });
 
-test('all 9 other team members remain draft without fabricated public profile content', () => {
+test('other team members have draft profiles without public biography content', () => {
   const others = TEAM_MEMBERS.filter((m) => m.slug !== 'vinit-malgave');
-  assert.equal(others.length, 9);
+  assert.equal(others.length, 10);
 
   const nonFoundingDrafts = others.filter(
     (m) => m.slug !== 'sapana-malgave' && m.slug !== 'lalit-mahale'
   );
-  assert.equal(nonFoundingDrafts.length, 7);
+  assert.equal(nonFoundingDrafts.length, 8);
 
   for (const member of others) {
     assert.equal(member.isPublished, false, `${member.slug} must be unpublished`);
     assert.equal(member.profileStatus, 'draft', `${member.slug} must be draft`);
     assert.equal(member.publishedContent, null, `${member.slug} must not have publishedContent`);
     assert.equal(member.shortBio, null, `${member.slug} must not have public shortBio`);
-    assert.ok(member.sampleDraftContent, `${member.slug} should have dev-only sampleDraftContent`);
-    assert.equal(
-      member.sampleDraftContent.qualifications.length,
-      0,
-      `${member.slug} sample must not fabricate degrees`
-    );
-    assert.equal(
-      member.sampleDraftContent.professionalAppointments.length,
-      0,
-      `${member.slug} sample must not fabricate hospital appointments`
-    );
+    if (member.sampleDraftContent) {
+      assert.equal(member.sampleDraftContent.qualifications.length, 0);
+      assert.equal(member.sampleDraftContent.professionalAppointments.length, 0);
+    }
   }
 
   for (const member of nonFoundingDrafts) {
@@ -240,16 +234,17 @@ test('buildPersonJsonLd outputs Physician for Dr. Vinit and minimal Person for d
   const vinitLd = buildPersonJsonLd(vinit, 'https://upcharplus.com');
   assert.equal(vinitLd['@type'], 'Physician');
   assert.equal(vinitLd.name, 'Dr. Vinit Chandrakant Malgave');
-  assert.equal(vinitLd.jobTitle, 'Founder, CEO & Medical Director');
+  assert.equal(vinitLd.jobTitle, 'Co-Founder & Medical Director');
   assert.equal(vinitLd.url, 'https://upcharplus.com/our-team/vinit-malgave');
   assert.equal(typeof vinitLd.description, 'string');
-  assert.equal('image' in vinitLd, false);
+  assert.equal(vinitLd.image, 'https://upcharplus.com/teamphotos/vinit-malgave.webp');
 
   const sapana = getTeamMemberBySlug('sapana-malgave');
   assert.ok(sapana);
   const sapanaLd = buildPersonJsonLd(sapana, 'https://upcharplus.com');
   assert.equal(sapanaLd['@type'], 'Person');
+  assert.equal(sapanaLd.jobTitle, 'CEO & Director');
   assert.equal('description' in sapanaLd, false);
-  assert.equal('image' in sapanaLd, false);
+  assert.equal(sapanaLd.image, 'https://upcharplus.com/teamphotos/sapana-malgave.webp');
   assert.equal('award' in sapanaLd, false);
 });

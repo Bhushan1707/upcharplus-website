@@ -89,6 +89,9 @@ export interface HomeLocaleContent {
   appointmentForm: {
     fullNameLabel: string;
     fullNamePlaceholder: string;
+    ageLabel: string;
+    agePlaceholder: string;
+    ageHint: string;
     phoneLabel: string;
     phonePlaceholder: string;
     appointmentTypeLabel: string;
@@ -260,6 +263,9 @@ export const HOME_CONTENT_BY_LANG: Record<SiteLanguage, HomeLocaleContent> = {
     appointmentForm: {
       fullNameLabel: 'Full Name',
       fullNamePlaceholder: 'Enter your full name',
+      ageLabel: 'Age (years)',
+      agePlaceholder: 'e.g. 35',
+      ageHint: 'Enter 0 for patients under 1 year old.',
       phoneLabel: 'Phone Number',
       phonePlaceholder: '+91 XXXXX XXXXX',
       appointmentTypeLabel: 'Appointment Type',
@@ -533,6 +539,9 @@ export const HOME_CONTENT_BY_LANG: Record<SiteLanguage, HomeLocaleContent> = {
     appointmentForm: {
       fullNameLabel: 'पूर्ण नाव',
       fullNamePlaceholder: 'तुमचे पूर्ण नाव लिहा',
+      ageLabel: 'वय (वर्षे)',
+      agePlaceholder: 'उदा. ३५',
+      ageHint: '१ वर्षापेक्षा कमी वय असल्यास ० लिहा.',
       phoneLabel: 'मोबाईल क्रमांक',
       phonePlaceholder: '+91 XXXXX XXXXX',
       appointmentTypeLabel: 'अपॉइंटमेंटचा प्रकार',
@@ -932,6 +941,9 @@ export const HOME_CONTENT_BY_LANG: Record<SiteLanguage, HomeLocaleContent> = {
     appointmentForm: {
       fullNameLabel: 'पूरा नाम',
       fullNamePlaceholder: 'अपना पूरा नाम लिखें',
+      ageLabel: 'आयु (वर्षों में)',
+      agePlaceholder: 'जैसे ३५',
+      ageHint: '१ वर्ष से कम आयु होने पर ० लिखें।',
       phoneLabel: 'मोबाइल नंबर',
       phonePlaceholder: '+91 XXXXX XXXXX',
       appointmentTypeLabel: 'अपॉइंटमेंट का प्रकार',

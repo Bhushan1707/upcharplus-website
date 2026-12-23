@@ -1,6 +1,5 @@
 import {
   NAVIGATION_ITEMS,
-  type NavChildItem,
   type NavMenuItem,
 } from '../config/navigationConfig';
 import type { AppRoute } from './routing';
@@ -52,79 +51,37 @@ export function matchesRoutePattern(pathname: string, patterns?: string[]): bool
   return false;
 }
 
-function doesChildMatch(
-  child: NavChildItem,
-  pathname: string,
-  route: AppRoute,
-  activeSection: string
-): boolean {
-  if (route !== 'home') {
-    if (child.activeRoutes?.includes(route)) return true;
-    if (matchesRoutePattern(pathname, child.activeRoutePatterns)) return true;
-    return false;
-  }
-
-  // On the homepage, match only via active homepage scroll-spy section
-  return Boolean(child.activeHomeSections?.includes(activeSection));
-}
-
-function doesParentMatch(
-  item: NavMenuItem,
-  pathname: string,
-  route: AppRoute,
-  activeSection: string
-): boolean {
-  if (route !== 'home') {
-    if (item.activeRoutes?.includes(route)) return true;
-    if (matchesRoutePattern(pathname, item.activeRoutePatterns)) return true;
-    return false;
-  }
-
-  return Boolean(item.activeHomeSections?.includes(activeSection));
-}
-
 /**
- * Resolves both the active top-level navigation item and active child item
- * for any route, nested detail page, or homepage scroll-spy section.
+ * Resolves the current navigation item from the page route.
  */
 export function getActiveNavigationState(
-  params: {
-    pathname: string;
-    route: AppRoute;
-    activeSection?: string;
-  },
+  { pathname, route }: { pathname: string; route: AppRoute },
   items: NavMenuItem[] = NAVIGATION_ITEMS
 ): ActiveNavigationState {
-  const { pathname, route, activeSection = 'home' } = params;
+  if (route === 'home') {
+    return { activeParentId: 'home', activeChildId: null };
+  }
+
   const visible = getVisibleNavigationItems(items);
 
   // First check child items so nested routes accurately highlight both parent & child
   for (const item of visible) {
-    if (item.children && item.children.length > 0) {
-      const matchedChild = item.children.find((child) =>
-        doesChildMatch(child, pathname, route, activeSection)
-      );
-      if (matchedChild) {
-        return {
-          activeParentId: item.id,
-          activeChildId: matchedChild.id,
-        };
-      }
-    }
-  }
-
-  // Then check top-level items directly
-  for (const item of visible) {
-    if (doesParentMatch(item, pathname, route, activeSection)) {
+    const matchedChild = item.children?.find(
+      (child) => child.activeRoutes?.includes(route) || matchesRoutePattern(pathname, child.activeRoutePatterns)
+    );
+    if (matchedChild) {
       return {
         activeParentId: item.id,
-        activeChildId: null,
+        activeChildId: matchedChild.id,
       };
     }
   }
 
+  const parent = visible.find(
+    (item) => item.activeRoutes?.includes(route) || matchesRoutePattern(pathname, item.activeRoutePatterns)
+  );
   return {
-    activeParentId: 'home',
+    activeParentId: parent?.id ?? 'home',
     activeChildId: null,
   };
 }
@@ -134,11 +91,7 @@ export function getActiveNavigationState(
  * when opening the mobile navigation drawer.
  */
 export function getDefaultExpandedMobileGroup(
-  params: {
-    pathname: string;
-    route: AppRoute;
-    activeSection?: string;
-  },
+  params: { pathname: string; route: AppRoute },
   items: NavMenuItem[] = NAVIGATION_ITEMS
 ): string | null {
   const { activeParentId } = getActiveNavigationState(params, items);

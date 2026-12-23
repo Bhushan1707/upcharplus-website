@@ -1,10 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ChevronRight, Globe } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import {
   ABOUT_IMAGES,
   ABOUT_MOTION_CONFIG,
-  type AboutLanguage,
   type AboutLocaleContent,
 } from '../../config/aboutContent';
 import { ClinicImage } from '../MedicalVisuals';
@@ -12,21 +11,11 @@ import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
 interface AboutBannerProps {
   content: AboutLocaleContent['banner'];
-  language: AboutLanguage;
-  onChangeLanguage: (lang: AboutLanguage) => void;
   onNavigateHome: () => void;
 }
 
-const LANGUAGES: { code: AboutLanguage; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'mr', label: 'मराठी' },
-  { code: 'hi', label: 'हिन्दी' },
-];
-
 export const AboutBanner: React.FC<AboutBannerProps> = ({
   content,
-  language,
-  onChangeLanguage,
   onNavigateHome,
 }) => {
   const bannerRef = useRef<HTMLElement | null>(null);
@@ -145,7 +134,7 @@ export const AboutBanner: React.FC<AboutBannerProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[330px] xl:min-h-[348px] items-stretch">
           {/* Left Content Column (~42% on desktop -> 5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-center py-9 sm:py-11 lg:py-10 pl-[var(--container-gutter)] pr-[var(--container-gutter)] lg:pr-8 relative z-20">
-            {/* Breadcrumb + Language Switcher Row */}
+            {/* Breadcrumb */}
             <div
               data-banner-breadcrumb
               className="flex flex-wrap items-center justify-between gap-3 mb-4"
@@ -172,33 +161,6 @@ export const AboutBanner: React.FC<AboutBannerProps> = ({
                   </li>
                 </ol>
               </nav>
-
-              {/* Compact Trilingual Language Switcher (EN | मराठी | हिन्दी) */}
-              <div
-                role="group"
-                aria-label="Page language selector"
-                className="inline-flex items-center gap-1 rounded-full bg-white/95 border border-[#D4E8DF] px-2 py-0.5 shadow-[0_2px_8px_rgba(9,37,74,0.04)]"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#008477] ml-0.5 mr-0.5 shrink-0" aria-hidden="true" />
-                {LANGUAGES.map((item) => {
-                  const isActive = language === item.code;
-                  return (
-                    <button
-                      key={item.code}
-                      type="button"
-                      onClick={() => onChangeLanguage(item.code)}
-                      aria-pressed={isActive}
-                      className={`px-2 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'bg-[#009747] text-white shadow-xs'
-                          : 'text-[#395567] hover:text-[#009747]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
             {/* Masked Main H1 Heading */}

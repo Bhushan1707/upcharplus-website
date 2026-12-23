@@ -24,7 +24,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigateHome,
   onContactUs,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [activeServiceId, setActiveServiceId] = useState<string | null>(initialServiceId);
   const [modalItem, setModalItem] = useState<ServicesModalItem>(null);
   const content = SERVICES_CONTENT_BY_LANG[language];
@@ -73,8 +73,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       {/* Section 02: Medical & Diagnostic Services Hero */}
       <ServicesHero
         content={content.hero}
-        language={language}
-        onChangeLanguage={setLanguage}
         onNavigateHome={onNavigateHome}
         onContactUs={onContactUs}
       />

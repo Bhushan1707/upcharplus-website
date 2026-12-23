@@ -1,29 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowRight, ChevronRight, Globe, Home } from 'lucide-react';
-import type { FaqLanguage, FaqLocaleContent } from '../../config/faqData';
+import { ArrowRight, ChevronRight, Home } from 'lucide-react';
+import type { FaqLocaleContent } from '../../config/faqData';
 import { FAQ_IMAGES } from '../../config/faqAssets';
 import { ClinicImage } from '../MedicalVisuals';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
 interface FaqHeroProps {
   content: FaqLocaleContent;
-  language: FaqLanguage;
-  onChangeLanguage: (lang: FaqLanguage) => void;
   onNavigateHome: () => void;
   onContactUs: () => void;
 }
 
-const LANGUAGES: Array<{ code: FaqLanguage; label: string }> = [
-  { code: 'en', label: 'EN' },
-  { code: 'mr', label: 'मराठी' },
-  { code: 'hi', label: 'हिन्दी' },
-];
-
 export const FaqHero: React.FC<FaqHeroProps> = ({
   content,
-  language,
-  onChangeLanguage,
   onNavigateHome,
   onContactUs,
 }) => {
@@ -175,7 +165,7 @@ export const FaqHero: React.FC<FaqHeroProps> = ({
       </svg>
 
       <div className="upchar-container relative z-10 pt-5 sm:pt-7 lg:pt-8">
-        {/* Top Row: Minimal Breadcrumb + EN / MR / HI Language Switcher */}
+        {/* Breadcrumb */}
         <div
           data-fh-breadcrumb
           className="flex flex-wrap items-center justify-between gap-3 mb-6 lg:mb-7"
@@ -203,32 +193,6 @@ export const FaqHero: React.FC<FaqHeroProps> = ({
               </li>
             </ol>
           </nav>
-
-          <div
-            role="group"
-            aria-label="FAQ page language selector"
-            className="inline-flex items-center gap-1 rounded-full bg-white/92 backdrop-blur-md border border-[#D4E8DF] px-2 py-0.5 shadow-[0_2px_10px_rgba(16,43,80,0.05)]"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#006B52] ml-0.5 mr-0.5 shrink-0" aria-hidden="true" />
-            {LANGUAGES.map((item) => {
-              const isActive = language === item.code;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => onChangeLanguage(item.code)}
-                  aria-pressed={isActive}
-                  className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#079B50] text-white shadow-xs'
-                      : 'text-[#395567] hover:text-[#079B50]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Two-Column Hero Composition */}

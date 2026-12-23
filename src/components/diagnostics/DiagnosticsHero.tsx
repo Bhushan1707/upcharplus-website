@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, ChevronRight, Globe } from 'lucide-react';
+import { ArrowDown, ChevronRight } from 'lucide-react';
 import {
   diagnosticMotion,
-  type DiagnosticsLanguage,
   type DiagnosticsLocaleContent,
 } from '../../config/diagnosticsData';
 import { DIAGNOSTIC_IMAGES } from '../../config/diagnosticsAssets';
@@ -12,22 +11,12 @@ import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
 interface DiagnosticsHeroProps {
   content: DiagnosticsLocaleContent['hero'];
-  language: DiagnosticsLanguage;
-  onChangeLanguage: (lang: DiagnosticsLanguage) => void;
   onNavigateHome: () => void;
   onExploreDiagnostics: () => void;
 }
 
-const LANGUAGES: { code: DiagnosticsLanguage; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'mr', label: 'मराठी' },
-  { code: 'hi', label: 'हिन्दी' },
-];
-
 export const DiagnosticsHero: React.FC<DiagnosticsHeroProps> = ({
   content,
-  language,
-  onChangeLanguage,
   onNavigateHome,
   onExploreDiagnostics,
 }) => {
@@ -185,7 +174,7 @@ export const DiagnosticsHero: React.FC<DiagnosticsHeroProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center lg:min-h-[370px] xl:min-h-[400px]">
           {/* Left Content Column (6 cols so 2-line H1 never wraps to 3 lines on desktop) */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            {/* Breadcrumb + Language Switcher Row */}
+            {/* Breadcrumb */}
             <div
               data-dh-breadcrumb
               className="flex flex-wrap items-center justify-between gap-3 mb-4 max-w-[560px]"
@@ -212,32 +201,6 @@ export const DiagnosticsHero: React.FC<DiagnosticsHeroProps> = ({
                   </li>
                 </ol>
               </nav>
-
-              <div
-                role="group"
-                aria-label="Page language selector"
-                className="inline-flex items-center gap-1 rounded-full bg-white/92 border border-[#D4E8DF] px-2 py-0.5 shadow-[0_2px_8px_rgba(9,37,74,0.04)]"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#008477] ml-0.5 mr-0.5 shrink-0" aria-hidden="true" />
-                {LANGUAGES.map((item) => {
-                  const isActive = language === item.code;
-                  return (
-                    <button
-                      key={item.code}
-                      type="button"
-                      onClick={() => onChangeLanguage(item.code)}
-                      aria-pressed={isActive}
-                      className={`px-2 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'bg-[#009747] text-white shadow-xs'
-                          : 'text-[#395567] hover:text-[#009747]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
             {/* Masked 2-Line Hero Heading */}

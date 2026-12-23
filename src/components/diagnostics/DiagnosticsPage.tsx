@@ -36,7 +36,7 @@ export const DiagnosticsPage: React.FC<DiagnosticsPageProps> = ({
   onNavigateHome,
   onContactUs,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [activeServiceId, setActiveServiceId] = useState<string | null>(
     initialSectionAnchor || 'ultrasonography'
   );
@@ -131,8 +131,6 @@ export const DiagnosticsPage: React.FC<DiagnosticsPageProps> = ({
       {/* Section 02: Diagnostic Centre Hero Banner */}
       <DiagnosticsHero
         content={content.hero}
-        language={language}
-        onChangeLanguage={setLanguage}
         onNavigateHome={onNavigateHome}
         onExploreDiagnostics={() => handleSelectShortcut('ultrasonography')}
       />

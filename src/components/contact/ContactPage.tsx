@@ -17,7 +17,7 @@ interface ContactPageProps {
 export const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [availabilityNotice, setAvailabilityNotice] = useState<string | null>(null);
   const content = getContactContentByLang(language);
 
@@ -43,8 +43,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     >
       <ContactHero
         content={content}
-        language={language}
-        onChangeLanguage={setLanguage}
         onNavigateHome={onNavigateHome}
         onCallUsFallback={() => handleScrollToEnquiry(true)}
       />

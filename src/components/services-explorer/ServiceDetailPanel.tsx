@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CalendarCheck2, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import type { HomeServiceItem } from '../../config/homeServicesData';
 import type { HomeServicesSectionCopy } from '../../config/homeServicesByLang';
 import { splitServiceTitleLines } from '../../utils/homeServicesUtils';
@@ -15,7 +15,6 @@ interface ServiceDetailPanelProps {
   incomingImageWrapRef: React.RefObject<HTMLDivElement | null>;
   incomingImageInnerRef: React.RefObject<HTMLDivElement | null>;
   sweepBeamRef: React.RefObject<HTMLDivElement | null>;
-  onBookAppointment: (serviceValue: string) => void;
   onViewDetails: (route: string) => void;
 }
 
@@ -28,7 +27,6 @@ export const ServiceDetailPanel: React.FC<ServiceDetailPanelProps> = ({
   incomingImageWrapRef,
   incomingImageInnerRef,
   sweepBeamRef,
-  onBookAppointment,
   onViewDetails,
 }) => {
   const headingLines = splitServiceTitleLines(service.name);
@@ -199,19 +197,7 @@ export const ServiceDetailPanel: React.FC<ServiceDetailPanelProps> = ({
             </ul>
           </div>
 
-          {/* 7 & 8. Action Buttons: Book Appointment + View Details */}
           <div className="mt-5 pt-1 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              data-detail-cta
-              onClick={() => onBookAppointment(service.appointmentServiceId)}
-              className="btn-primary-green px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
-            >
-              <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{copy.bookCta}</span>
-              <ArrowRight className="w-4 h-4 btn-arrow shrink-0" aria-hidden="true" />
-            </button>
-
             <a
               href={service.detailsRoute}
               data-detail-cta

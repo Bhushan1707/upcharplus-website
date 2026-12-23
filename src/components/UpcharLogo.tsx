@@ -1,5 +1,5 @@
-import logo from '../assets/branding/upchar-plus.png';
-import darkLogo from '../assets/branding/upchar-plus-dark.png';
+import logo from '../assets/branding/upchar-plus.webp';
+import darkLogo from '../assets/branding/upchar-plus-dark.webp';
 
 interface UpcharLogoProps {
   variant?: 'header' | 'wall' | 'footer';
@@ -16,8 +16,8 @@ export function UpcharLogo({ variant = 'header' }: UpcharLogoProps) {
     <img
       src={variant === 'footer' ? darkLogo : logo}
       alt={variant === 'wall' ? '' : 'Upchar PLUS Polyclinic & Diagnostic Centre'}
-      width={2110}
-      height={512}
+      width={750}
+      height={182}
       className={`block h-auto max-w-full select-none ${logoWidths[variant]}`}
     />
   );

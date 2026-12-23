@@ -5,7 +5,7 @@ import { UPCHAR_SHORT_ADDRESS } from '../config/contactConfig';
 import { NAVIGATION_TRANSLATIONS } from '../config/navigationConfig';
 import { HOME_CONTENT_BY_LANG } from '../config/homeContentByLang';
 import { useLanguage } from '../context/LanguageContext';
-import { AppointmentForm } from './AppointmentForm';
+import { AppointmentForm, type AppointmentServiceSelection } from './AppointmentForm';
 import { ClinicImage } from './MedicalVisuals';
 
 export const APPOINTMENT_DIALOG_ID = 'appointment-booking-dialog';
@@ -15,9 +15,10 @@ const closeLabel = { en: 'Close booking form', mr: 'बुकिंग फॉर
 interface AppointmentDialogProps {
   open: boolean;
   onClose: () => void;
+  serviceSelection?: AppointmentServiceSelection;
 }
 
-export function AppointmentDialog({ open, onClose }: AppointmentDialogProps) {
+export function AppointmentDialog({ open, onClose, serviceSelection }: AppointmentDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const { language } = useLanguage();
@@ -103,7 +104,7 @@ export function AppointmentDialog({ open, onClose }: AppointmentDialogProps) {
             {appointmentForm.dialogDescription}
           </p>
 
-          <AppointmentForm variant="dialog" />
+          <AppointmentForm serviceSelection={serviceSelection} />
         </div>
       </div>
     </dialog>

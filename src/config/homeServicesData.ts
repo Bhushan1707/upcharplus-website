@@ -87,7 +87,6 @@ export const HOME_SERVICES_SECTION_COPY = {
   headingGreen: 'Diagnostic Services.',
   description:
     'Comprehensive medical consultation and advanced diagnostic services under one roof.',
-  bookCta: 'Book Appointment',
   viewDetailsCta: 'View Details',
   selectorAriaLabel: 'Select a medical or diagnostic service',
 } as const;
@@ -100,7 +99,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'General Medicine',
     category: 'Medical Consultation',
     icon: 'consultation',
-    image: '/src/assets/images/clinical_consultation_desk_1797111189078.jpg',
+    image: '/src/assets/images/clinical_consultation_desk_1797111189078.webp',
     imageAlt: 'Physician conducting a calm medical consultation with a patient at Upchar PLUS',
     imagePosition: 'center 22%',
     description:
@@ -127,7 +126,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'Ultrasonography (USG)',
     category: 'Diagnostic Imaging',
     icon: 'usg',
-    image: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.jpg',
+    image: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.webp',
     imageAlt: 'Modern ultrasonography machine and clean diagnostic imaging examination room',
     imagePosition: 'center center',
     description:
@@ -154,7 +153,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'Laboratory Services',
     category: 'Clinical Diagnostics',
     icon: 'pathology',
-    image: '/src/assets/images/service_pathology_lab_1797145655215.jpg',
+    image: '/src/assets/images/service_pathology_lab_1797145655215.webp',
     imageAlt: 'Clinical pathology laboratory with blood sample tubes and medical microscope',
     imagePosition: 'center center',
     description:
@@ -181,7 +180,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'X-ray',
     category: 'Diagnostic Imaging',
     icon: 'xray',
-    image: '/src/assets/images/service_digital_xray_1797147378440.jpg',
+    image: '/src/assets/images/service_digital_xray_1797147378440.webp',
     imageAlt: 'Modern X-ray examination room at Upchar PLUS',
     imagePosition: 'center center',
     description:
@@ -208,7 +207,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'ECG',
     category: 'Cardiac Diagnostics',
     icon: 'ecg',
-    image: '/src/assets/images/services_ecg_machine_1797152013773.jpg',
+    image: '/src/assets/images/services_ecg_machine_1797152013773.webp',
     imageAlt: 'Clinical ECG electrocardiography machine in a bright cardiac diagnostic room',
     imagePosition: 'center center',
     description:
@@ -235,7 +234,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: '2D Echocardiography',
     category: 'Cardiac Imaging',
     icon: 'echo',
-    image: '/src/assets/images/service_2d_echo_1797147382385.jpg',
+    image: '/src/assets/images/service_2d_echo_1797147382385.webp',
     imageAlt: '2D Echocardiography cardiac ultrasound machine and color Doppler imaging screen',
     imagePosition: 'center center',
     description:
@@ -262,7 +261,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'PFT (Lung Test)',
     category: 'Respiratory Diagnostics',
     icon: 'pft',
-    image: '/src/assets/images/service_pft_spirometry_1797147381668.jpg',
+    image: '/src/assets/images/service_pft_spirometry_1797147381668.webp',
     imageAlt: 'Pulmonary Function Test spirometry equipment in a clean respiratory assessment room',
     imagePosition: 'center center',
     description:
@@ -289,7 +288,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'Pharmacy',
     category: 'Patient Services',
     icon: 'pharmacy',
-    image: '/src/assets/images/service_modern_pharmacy_1797147383028.jpg',
+    image: '/src/assets/images/service_modern_pharmacy_1797147383028.webp',
     imageAlt: 'Clean and organized clinic pharmacy interior with medicine shelves and counter',
     imagePosition: 'center center',
     description:
@@ -316,7 +315,7 @@ export const HOME_SERVICES_LIST: HomeServiceItem[] = [
     shortName: 'Day-care Facilities',
     category: 'Patient Care',
     icon: 'daycare',
-    image: '/src/assets/images/modern_patient_care_room_1797111190535.jpg',
+    image: '/src/assets/images/modern_patient_care_room_1797111190535.webp',
     imageAlt: 'Clean bright day-care medical observation and treatment room at Upchar PLUS',
     imagePosition: 'center center',
     description:

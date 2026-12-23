@@ -283,7 +283,6 @@ export const LeadershipCategories: React.FC<LeadershipCategoriesProps> = ({
                 <div className="rounded-[14px] overflow-hidden border border-white/90 shadow-[0_5px_14px_rgba(9,37,74,0.05)]">
                   <MemberPortrait
                     member={member}
-                    aspectClass="aspect-[4/3.1]"
                     pendingLabel={portraitPendingLabel}
                     compact
                   />
@@ -320,7 +319,7 @@ export const LeadershipCategories: React.FC<LeadershipCategoriesProps> = ({
         </div>
       </section>
 
-      {/* SECTION 05 — EXECUTIVE & MEDICAL ADMINISTRATION (4 in 1st Row, 2 Centered in 2nd Row) */}
+      {/* Executive and medical administration */}
       <section
         ref={executivesRef}
         id="executive-administration"
@@ -360,7 +359,7 @@ export const LeadershipCategories: React.FC<LeadershipCategoriesProps> = ({
             </p>
           </div>
 
-          {/* 4 Cards Per Row (4 in Row 1, 2 Centered in Row 2), Full-Container Width, Equal Size to Our Doctors Cards */}
+          {/* Four cards per row on desktop, with the final row centered. */}
           <div className="w-full flex flex-wrap justify-center gap-5 xl:gap-6">
             {executives.map((member) => (
               <a
@@ -376,7 +375,6 @@ export const LeadershipCategories: React.FC<LeadershipCategoriesProps> = ({
                 <div className="rounded-[14px] overflow-hidden border border-white/90 shadow-[0_5px_14px_rgba(9,37,74,0.05)]">
                   <MemberPortrait
                     member={member}
-                    aspectClass="aspect-[4/3.1]"
                     pendingLabel={portraitPendingLabel}
                     compact
                   />

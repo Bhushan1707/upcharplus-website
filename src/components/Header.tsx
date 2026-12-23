@@ -10,6 +10,7 @@ import {
 } from '../utils/navigationUtils';
 import { UpcharLogo } from './UpcharLogo';
 import { AppointmentDialog } from './AppointmentDialog';
+import type { AppointmentServiceSelection } from './AppointmentForm';
 import { DesktopNavigation } from './navigation/DesktopNavigation';
 import { LanguageSelector } from './navigation/LanguageSelector';
 import { AppointmentButton } from './navigation/AppointmentButton';
@@ -18,17 +19,17 @@ import { prefersReducedMotion } from './motion/MotionPrimitives';
 import { motionConfig } from '../config/motionConfig';
 
 interface HeaderProps {
-  activeSection: string;
   currentRoute: AppRoute;
   currentPath: string;
   onNavigate: (href: string, id: string) => void;
+  appointmentServiceSelection?: AppointmentServiceSelection;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  activeSection,
   currentRoute,
   currentPath,
   onNavigate,
+  appointmentServiceSelection,
 }) => {
   const { language } = useLanguage();
   const locale = NAVIGATION_TRANSLATIONS[language];
@@ -45,11 +46,10 @@ export const Header: React.FC<HeaderProps> = ({
         {
           pathname: currentPath,
           route: currentRoute,
-          activeSection,
         },
         visibleNavItems
       ),
-    [currentPath, currentRoute, activeSection, visibleNavItems]
+    [currentPath, currentRoute, visibleNavItems]
   );
 
   // Smooth sticky scroll state without layout shifts
@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
         }}
       >
         <div
-          className={`mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4 xl:gap-8 transition-[height] duration-300 ${
+          className={`mx-auto w-full max-w-[1680px] px-3 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 transition-[height] duration-300 ${
             scrolled
               ? 'h-[66px] min-[1200px]:h-[72px]'
               : 'h-[70px] min-[1200px]:h-[80px]'
@@ -167,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({
               onNavigate('/', 'home');
             }}
             aria-label="Upchar PLUS Home"
-            className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#079B50] rounded-lg"
+            className="min-w-0 min-[1200px]:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#079B50] rounded-lg"
           >
             <UpcharLogo variant="header" />
           </a>
@@ -182,38 +182,34 @@ export const Header: React.FC<HeaderProps> = ({
             onNavigate={onNavigate}
           />
 
-          {/* RIGHT: Language selector + Book Appointment CTA (Desktop) & Compact CTA + Hamburger (Tablet/Mobile) */}
-          <div data-header-right className="flex items-center gap-2.5 xl:gap-3.5 shrink-0">
-            <div className="hidden min-[1200px]:flex items-center gap-3 xl:gap-3.5">
-              <LanguageSelector variant="desktop" />
-              <AppointmentButton variant="desktop" onClick={handleBookAppointment} />
-            </div>
-
-            <div className="flex min-[1200px]:hidden items-center gap-2">
-              <AppointmentButton variant="compact" onClick={handleBookAppointment} />
-              <button
-                type="button"
-                onClick={() => setMobileOpen(true)}
-                aria-label={locale.openMenuLabel}
-                aria-expanded={mobileOpen}
-                aria-controls="mobile-navigation-drawer"
-                className="w-10 h-10 rounded-full border border-[#D4EADF] bg-[#F5FBF8] text-[#102B50] flex items-center justify-center hover:bg-[#E7F7EE] hover:text-[#079B50] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#079B50]"
-              >
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
+          <div data-header-right className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 xl:gap-3.5">
+            <LanguageSelector />
+            <AppointmentButton onClick={handleBookAppointment} />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label={locale.openMenuLabel}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D4EADF] bg-[#F5FBF8] text-[#102B50] transition-colors hover:bg-[#E7F7EE] hover:text-[#079B50] focus-visible:outline-2 focus-visible:outline-[#079B50] min-[1200px]:hidden"
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>
 
-      <AppointmentDialog open={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
+      <AppointmentDialog
+        open={appointmentOpen}
+        onClose={() => setAppointmentOpen(false)}
+        serviceSelection={appointmentServiceSelection}
+      />
 
       <MobileNavigationDrawer
         isOpen={mobileOpen}
         items={visibleNavItems}
         pathname={currentPath}
         currentRoute={currentRoute}
-        activeSection={activeSection}
         activeParentId={activeParentId}
         activeChildId={activeChildId}
         onClose={() => setMobileOpen(false)}

@@ -201,7 +201,7 @@ export const AboutLeadershipSection: React.FC<AboutLeadershipSectionProps> = ({
                     }`}
                   >
                     <div className="rounded-[14px] overflow-hidden">
-                      <MemberPortrait member={member} aspectClass="aspect-[4/4.6]" compact />
+                      <MemberPortrait member={member} compact />
                     </div>
 
                     <div className="pt-3 pb-1 px-1 flex flex-col flex-1">

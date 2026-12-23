@@ -115,7 +115,7 @@ export const NavigationDropdown: React.FC<NavigationDropdownProps> = ({
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF7F3] text-[#649680]">
                       <NavIcon name={child.icon} className="w-[16px] h-[16px] stroke-[1.85]" />
                     </span>
-                    <span className="text-[14px] font-medium leading-snug truncate">
+                    <span className="min-w-0 text-[14px] font-medium leading-snug">
                       {itemLabel}
                     </span>
                   </span>
@@ -156,7 +156,7 @@ export const NavigationDropdown: React.FC<NavigationDropdownProps> = ({
                   >
                     <NavIcon name={child.icon} className="w-[16px] h-[16px] stroke-[1.9]" />
                   </span>
-                  <span className="text-[14px] font-semibold leading-snug truncate">
+                  <span className="min-w-0 text-[14px] font-semibold leading-snug">
                     {itemLabel}
                   </span>
                 </span>

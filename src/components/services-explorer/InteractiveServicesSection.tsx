@@ -17,14 +17,12 @@ gsap.registerPlugin(ScrollTrigger);
 interface InteractiveServicesSectionProps {
   activeServiceId: string;
   onSelectService: (serviceId: string) => void;
-  onBookAppointment: (serviceValue: string) => void;
   onViewServiceDetails: (route: string) => void;
 }
 
 export const InteractiveServicesSection: React.FC<InteractiveServicesSectionProps> = ({
   activeServiceId,
   onSelectService,
-  onBookAppointment,
   onViewServiceDetails,
 }) => {
   const { language } = useLanguage();
@@ -619,7 +617,6 @@ export const InteractiveServicesSection: React.FC<InteractiveServicesSectionProp
               incomingImageWrapRef={incomingImageWrapRef}
               incomingImageInnerRef={incomingImageInnerRef}
               sweepBeamRef={sweepBeamRef}
-              onBookAppointment={onBookAppointment}
               onViewDetails={onViewServiceDetails}
             />
           </div>

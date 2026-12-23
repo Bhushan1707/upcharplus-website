@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Calendar, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import {
   ABOUT_IMAGES,
   ABOUT_MOTION_CONFIG,
@@ -14,13 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface AppointmentCTAProps {
   content: AboutLocaleContent['cta'];
-  onBookAppointment?: () => void;
   onContactUs: () => void;
 }
 
 export const AppointmentCTA: React.FC<AppointmentCTAProps> = ({
   content,
-  onBookAppointment,
   onContactUs,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -181,19 +179,6 @@ export const AppointmentCTA: React.FC<AppointmentCTAProps> = ({
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                {onBookAppointment && (
-                  <button
-                    type="button"
-                    data-cta-btn
-                    onClick={onBookAppointment}
-                    className="btn-primary-green inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 text-[14.5px] font-semibold cursor-pointer"
-                  >
-                    <Calendar className="w-4 h-4 stroke-[2.15]" aria-hidden="true" />
-                    <span>{content.primaryButton}</span>
-                    <ArrowRight className="btn-arrow w-4 h-4 stroke-[2.2]" aria-hidden="true" />
-                  </button>
-                )}
-
                 <button
                   type="button"
                   data-cta-btn

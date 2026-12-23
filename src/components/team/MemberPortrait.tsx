@@ -6,7 +6,6 @@ import { ClinicImage } from '../MedicalVisuals';
 interface MemberPortraitProps {
   member: TeamMember;
   className?: string;
-  aspectClass?: string;
   compact?: boolean;
   eager?: boolean;
   showMonogram?: boolean;
@@ -16,30 +15,25 @@ interface MemberPortraitProps {
 export const MemberPortrait: React.FC<MemberPortraitProps> = ({
   member,
   className = '',
-  aspectClass = 'aspect-[4/5]',
   compact = false,
   eager = false,
   showMonogram = false,
   pendingLabel,
 }) => {
-  const hasPhoto = Boolean(member.profileImage);
   const initials = getMemberInitials(member.displayName || member.fullName);
 
   return (
     <div
       data-portrait-mask
-      className={`relative overflow-hidden bg-gradient-to-b from-[#EDF9F3] via-[#E2F4EC] to-[#D2EDE1] ${aspectClass} ${className}`}
+      className={`relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-[#EDF9F3] via-[#E2F4EC] to-[#D2EDE1] ${className}`}
     >
-      <div
-        data-portrait-inner
-        className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.025]"
-      >
-        {hasPhoto && member.profileImage ? (
+      <div data-portrait-inner className="w-full h-full">
+        {member.profileImage ? (
           <ClinicImage
+            key={member.profileImage}
             src={member.profileImage}
             alt={member.imageAlt || `${member.fullName}, ${member.designation}`}
-            className="w-full h-full object-cover"
-            objectPosition="center 18%"
+            className="w-full h-full object-contain"
             eager={eager}
           />
         ) : (

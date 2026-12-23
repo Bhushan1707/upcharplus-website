@@ -38,7 +38,6 @@ import { WhyChooseUs } from './components/WhyChooseUs';
 import { LeadershipPreviewSection } from './components/LeadershipPreviewSection';
 import { FacilitiesSection } from './components/FacilitiesSection';
 import { HealthPackages } from './components/HealthPackages';
-import { AppointmentSection } from './components/AppointmentSection';
 import type { AppointmentServiceSelection } from './components/AppointmentForm';
 import { FAQSection } from './components/FAQSection';
 import { HealthAwareness } from './components/HealthAwareness';
@@ -56,32 +55,6 @@ import { TeamMemberProfilePage } from './components/team/TeamMemberProfilePage';
 import { PatientInformationPage } from './components/patient-info/PatientInformationPage';
 import { HealthAwarenessPage } from './components/health-awareness/HealthAwarenessPage';
 import { HealthArticleDetailPage } from './components/health-awareness/HealthArticleDetailPage';
-
-const OBSERVED_SECTION_IDS = [
-  'home',
-  'about',
-  'services',
-  'leadership',
-  'facilities',
-  'packages',
-  'appointment',
-  'faqs',
-  'health-awareness',
-  'contact',
-];
-
-function getInitialActiveSection(route: AppRoute): string {
-  if (route === 'about' || route === 'team' || route === 'team-member') return 'about';
-  if (route === 'services') return 'services';
-  if (route === 'diagnostics') return 'diagnostics';
-  if (route === 'facilities') return 'facilities';
-  if (route === 'packages') return 'packages';
-  if (route === 'patient-info') return 'patient-information';
-  if (route === 'health-awareness' || route === 'health-article') return 'health-awareness';
-  if (route === 'faqs') return 'faqs';
-  if (route === 'contact') return 'contact';
-  return 'home';
-}
 
 function AppShell() {
   const { language } = useLanguage();
@@ -105,11 +78,6 @@ function AppShell() {
   );
   const [healthArticleSlug, setHealthArticleSlug] = useState<string | null>(() =>
     typeof window !== 'undefined' ? resolveHealthArticleSlugFromPath(window.location.pathname) : null
-  );
-  const [activeSection, setActiveSection] = useState<string>(() =>
-    typeof window !== 'undefined'
-      ? getInitialActiveSection(resolveAppRoute(window.location.pathname))
-      : 'home'
   );
   const [initialPackageService, setInitialPackageService] = useState<string>();
   const [homeServiceId, setHomeServiceId] = useState(() => getDefaultHomeService().id);
@@ -195,7 +163,6 @@ function AppShell() {
       setInitialDiagnosticAnchor(nextRoute === 'diagnostics' ? nextDiagAnchor : null);
       setTeamMemberSlug(nextSlug);
       setHealthArticleSlug(nextArticleSlug);
-      setActiveSection(getInitialActiveSection(nextRoute));
       scrollToTopImmediate();
       window.setTimeout(() => ScrollTrigger.refresh(), 80);
     };
@@ -208,21 +175,7 @@ function AppShell() {
   useEffect(() => {
     applyRouteMetadata(route, teamMemberSlug, healthArticleSlug);
 
-    if (
-      route === 'about' ||
-      route === 'services' ||
-      route === 'diagnostics' ||
-      route === 'facilities' ||
-      route === 'packages' ||
-      route === 'patient-info' ||
-      route === 'health-awareness' ||
-      route === 'health-article' ||
-      route === 'faqs' ||
-      route === 'contact' ||
-      route === 'team' ||
-      route === 'team-member'
-    ) {
-      setActiveSection(getInitialActiveSection(route));
+    if (route !== 'home') {
       const timer = window.setTimeout(() => ScrollTrigger.refresh(), 90);
       return () => window.clearTimeout(timer);
     }
@@ -240,58 +193,6 @@ function AppShell() {
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 90);
     return () => window.clearTimeout(timer);
   }, [route, teamMemberSlug, healthArticleSlug]);
-
-  // Homepage scroll-spy (only active while viewing '/')
-  useEffect(() => {
-    if (route !== 'home') {
-      setActiveSection(getInitialActiveSection(route));
-      return;
-    }
-
-    let rafId = 0;
-
-    const updateActiveSection = () => {
-      rafId = 0;
-      if (window.scrollY < 100) {
-        setActiveSection('home');
-        return;
-      }
-
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-        setActiveSection('contact');
-        return;
-      }
-
-      const threshold = Math.max(120, window.innerHeight * 0.35);
-      let current = 'home';
-
-      for (const id of OBSERVED_SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= threshold) {
-          current = id === 'leadership' ? 'about' : id;
-        }
-      }
-
-      setActiveSection(current);
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateActiveSection);
-      }
-    };
-
-    updateActiveSection();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [route]);
 
   const navigateToRoute = useCallback(
     (
@@ -328,7 +229,6 @@ function AppShell() {
       setTeamMemberSlug(nextSlug);
       setHealthArticleSlug(nextArticleSlug);
       setRoute(nextRoute);
-      setActiveSection(getInitialActiveSection(nextRoute));
       scrollToTopImmediate();
     },
     []
@@ -527,7 +427,6 @@ function AppShell() {
         if (route !== 'home') {
           navigateToRoute('home');
         } else {
-          setActiveSection('home');
           scrollToSection('#home');
         }
         return;
@@ -539,7 +438,6 @@ function AppShell() {
         return;
       }
 
-      setActiveSection(id);
       scrollToSection(href);
     },
     [navigateToRoute, route]
@@ -550,11 +448,6 @@ function AppShell() {
     if (serviceId) setHomeServiceId(serviceId);
     setAppointmentServiceSelection({ service: serviceValue });
     scrollToSection('#services');
-  };
-
-  const handleBookHomeService = (serviceValue: string) => {
-    setAppointmentServiceSelection({ service: serviceValue });
-    scrollToSection('#appointment');
   };
 
   return (
@@ -577,10 +470,10 @@ function AppShell() {
       )}
 
       <Header
-        activeSection={activeSection}
         currentRoute={route}
         currentPath={currentPath}
         onNavigate={handleNavigate}
+        appointmentServiceSelection={appointmentServiceSelection}
       />
 
       <main className="flex-1">
@@ -650,7 +543,6 @@ function AppShell() {
             onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
             onNavigateAbout={() => handleNavigate(ABOUT_ROUTE_PATH, 'about-us')}
             onSelectMember={handleNavigateToMember}
-            onBookAppointment={() => handleNavigate('#appointment', 'appointment')}
             onContactUs={() => handleNavigate('#contact', 'contact')}
           />
         ) : route === 'team-member' && teamMemberSlug ? (
@@ -673,7 +565,6 @@ function AppShell() {
             <InteractiveServicesSection
               activeServiceId={homeServiceId}
               onSelectService={setHomeServiceId}
-              onBookAppointment={handleBookHomeService}
               onViewServiceDetails={(href) =>
                 handleNavigate(href, href.startsWith(`${DIAGNOSTICS_ROUTE_PATH}/`) ? 'diagnostics' : 'services')
               }
@@ -691,8 +582,6 @@ function AppShell() {
             <FacilitiesSection />
 
             <HealthPackages onSelectPackage={(packageService) => navigateToRoute('packages', { packageService })} />
-
-            <AppointmentSection serviceSelection={appointmentServiceSelection} />
 
             <FAQSection />
 

@@ -3,10 +3,10 @@ import {
   AlertCircle,
   ArrowRight,
   CalendarDays,
-  CalendarPlus,
   CheckCircle2,
   ChevronDown,
   ClipboardList,
+  Hash,
   Loader2,
   Phone,
   ShieldCheck,
@@ -37,13 +37,13 @@ export interface AppointmentServiceSelection {
 }
 
 interface AppointmentFormProps {
-  variant?: 'embedded' | 'dialog';
   serviceSelection?: AppointmentServiceSelection;
 }
 
 interface SubmissionSuccess {
   referenceCode: string;
   fullName: string;
+  age: number;
   service: string;
   preferredDate: string;
   appointmentType: string;
@@ -74,6 +74,8 @@ const VALIDATION_ERROR_TRANSLATIONS: Record<SiteLanguage, Record<string, string>
     'Please enter your full name.': 'कृपया तुमचे पूर्ण नाव लिहा.',
     'Name must be at least 2 characters.': 'नाव किमान २ अक्षरांचे असावे.',
     'Please enter a valid full name.': 'कृपया वैध पूर्ण नाव लिहा.',
+    'Please enter the patient’s age.': 'कृपया रुग्णाचे वय लिहा.',
+    'Enter an age from 0 to 130 in whole years.': '० ते १३० दरम्यान पूर्ण वर्षांमध्ये वय लिहा.',
     'Please enter your mobile number.': 'कृपया तुमचा मोबाईल क्रमांक लिहा.',
     'Enter a valid 10-digit Indian mobile number.': 'कृपया वैध १० अंकी भारतीय मोबाईल क्रमांक लिहा.',
     'Please select a service.': 'कृपया सेवा निवडा.',
@@ -90,6 +92,8 @@ const VALIDATION_ERROR_TRANSLATIONS: Record<SiteLanguage, Record<string, string>
     'Please enter your full name.': 'कृपया अपना पूरा नाम लिखें।',
     'Name must be at least 2 characters.': 'नाम कम से कम 2 अक्षरों का होना चाहिए।',
     'Please enter a valid full name.': 'कृपया एक मान्य पूरा नाम लिखें।',
+    'Please enter the patient’s age.': 'कृपया रोगी की आयु लिखें।',
+    'Enter an age from 0 to 130 in whole years.': '० से १३० के बीच पूरे वर्षों में आयु लिखें।',
     'Please enter your mobile number.': 'कृपया अपना मोबाइल नंबर लिखें।',
     'Enter a valid 10-digit Indian mobile number.': 'कृपया एक मान्य 10 अंकों का भारतीय मोबाइल नंबर लिखें।',
     'Please select a service.': 'कृपया एक सेवा चुनें।',
@@ -102,6 +106,7 @@ const VALIDATION_ERROR_TRANSLATIONS: Record<SiteLanguage, Record<string, string>
 
 const EMPTY_FORM = {
   fullName: '',
+  age: '',
   phoneNumber: '',
   service: '',
   preferredDate: '',
@@ -120,8 +125,8 @@ function getPrefilledService(value: string) {
   return { service, ...getDepartmentFields(getAppointmentDepartmentForService(service)) };
 }
 
-function getInputClassName(inDialog: boolean, hasError: boolean, extraPadding = 'pl-10 pr-3.5') {
-  return `w-full min-w-0 ${inDialog ? 'h-[52px] text-[16px]' : 'h-[46px] text-[14px]'} ${extraPadding} rounded-[13px] text-[#09254A] placeholder:text-[#7D919D] bg-white/82 backdrop-blur-sm border shadow-[inset_0_1px_2px_rgba(9,37,74,0.03)] transition-all duration-200 focus:outline-none focus:bg-white ${
+function getInputClassName(hasError: boolean, extraPadding = 'pl-10 pr-3.5') {
+  return `w-full min-w-0 h-[52px] text-[16px] ${extraPadding} rounded-[13px] text-[#09254A] placeholder:text-[#7D919D] bg-white/82 backdrop-blur-sm border shadow-[inset_0_1px_2px_rgba(9,37,74,0.03)] transition-all duration-200 focus:outline-none focus:bg-white ${
     hasError
       ? 'border-[#E04436] focus:border-[#E04436] focus:ring-3 focus:ring-[#E04436]/12'
       : 'border-[#CFE7DC] hover:border-[#A7D8C2] focus:border-[#009747] focus:ring-3 focus:ring-[#009747]/14'
@@ -136,7 +141,6 @@ interface AppointmentSelectFieldProps {
   icon: LucideIcon;
   options: readonly { value: string; label: string }[];
   value: string;
-  inDialog: boolean;
   error?: string;
   hint?: string;
   onChange: (value: string) => void;
@@ -150,7 +154,6 @@ function AppointmentSelectField({
   icon: Icon,
   options,
   value,
-  inDialog,
   error,
   hint,
   onChange,
@@ -175,7 +178,7 @@ function AppointmentSelectField({
           aria-required="true"
           aria-invalid={Boolean(error)}
           aria-describedby={description || undefined}
-          className={`appearance-none cursor-pointer ${getInputClassName(inDialog, Boolean(error), 'pl-10 pr-9')} ${
+          className={`appearance-none cursor-pointer ${getInputClassName(Boolean(error), 'pl-10 pr-9')} ${
             value ? 'text-[#09254A]' : 'text-[#7D919D]'
           }`}
         >
@@ -198,11 +201,9 @@ function AppointmentSelectField({
 }
 
 export const AppointmentForm: React.FC<AppointmentFormProps> = ({
-  variant = 'embedded',
   serviceSelection,
 }) => {
   const id = useId();
-  const inDialog = variant === 'dialog';
   const { language } = useLanguage();
   const { appointment, appointmentForm: copy } = HOME_CONTENT_BY_LANG[language];
   const [formData, setFormData] = useState(() => ({
@@ -307,6 +308,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
       setSuccessData({
         referenceCode: payload.referenceCode,
         fullName: payload.request?.fullName ?? request.fullName,
+        age: payload.request?.age ?? request.age,
         service: payload.request?.service ?? request.service,
         preferredDate: payload.request?.preferredDate ?? request.preferredDate,
         appointmentType: request.appointmentType ?? '',
@@ -336,264 +338,275 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
     : undefined;
 
   return (
-    <div className={inDialog ? undefined : 'appointment-glass-card relative rounded-[26px] overflow-hidden'}>
-      {!inDialog && <div className="appointment-glass-header px-6 sm:px-8 pt-6 pb-5 flex items-start gap-4">
+    <div className="pt-6 sm:pt-8">
+      {successData ? (
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#009747]/55 to-transparent"
-        />
-        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#009D52] to-[#007B4A] text-white flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(0,151,71,0.28)]">
-          <CalendarPlus className="w-5 h-5 sm:w-[22px] sm:h-[22px] stroke-[2]" aria-hidden="true" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#008C45]">
-            {appointment.formEyebrow}
-          </p>
-          <h3 className="mt-0.5 font-heading text-[20px] sm:text-[22px] font-extrabold leading-tight text-[#09254A]">
-            {appointment.formTitle}
-          </h3>
-          <p className="mt-1 text-[13px] sm:text-[13.5px] leading-[1.5] text-[#506573]">
-            {appointment.formSubtitle}
-          </p>
-        </div>
-      </div>}
+          role="status"
+          aria-live="polite"
+          data-testid="appointment-success"
+          className="py-1 text-left"
+        >
+          <div className="flex items-start gap-3.5">
+            <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E4F8EE] to-[#CEEFDF] border border-white text-[#009747] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+              <CheckCircle2 className="w-5 h-5" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#008477]">
+                {copy.successEyebrow}
+              </p>
+              <h4 className="mt-1 text-[19px] font-extrabold text-[#09254A]">
+                {copy.successGreetingPrefix}{successData.fullName}
+              </h4>
+              <p className="mt-1.5 text-[14px] leading-[1.55] text-[#455B69]">
+                {(language === 'en' && successData.message) || copy.successDefaultMessage}
+              </p>
 
-      {/* Form Body */}
-      <div className={inDialog ? 'pt-6 sm:pt-8' : 'px-6 sm:px-8 py-6 sm:py-7'}>
-        {successData ? (
-          <div
-            role="status"
-            aria-live="polite"
-            data-testid="appointment-success"
-            className="py-1 text-left"
-          >
-            <div className="flex items-start gap-3.5">
-              <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E4F8EE] to-[#CEEFDF] border border-white text-[#009747] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                <CheckCircle2 className="w-5 h-5" />
-              </span>
-              <div className="flex-1 min-w-0">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#008477]">
-                  {copy.successEyebrow}
-                </p>
-                <h4 className="mt-1 text-[19px] font-extrabold text-[#09254A]">
-                  {copy.successGreetingPrefix}{successData.fullName}
-                </h4>
-                <p className="mt-1.5 text-[14px] leading-[1.55] text-[#455B69]">
-                  {(language === 'en' && successData.message) || copy.successDefaultMessage}
-                </p>
+              <dl className="mt-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#D4ECE1] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
+                {[
+                  [copy.refLabel, successData.referenceCode],
+                  [copy.ageLabel, successData.age.toLocaleString(language)],
+                  [copy.preferredDateLabel, successData.preferredDate],
+                  [copy.appointmentTypeLabel, types.find((type) => type.value === successData.appointmentType)?.label],
+                  [copy.doctorLabel, getDoctorLabel(successData.doctorId, successData.doctorName, language)],
+                  [copy.departmentLabel, [bookedDepartment, bookedService].filter(Boolean).join(' · ')],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-[11px] font-semibold text-[#677982] uppercase">{label}</dt>
+                    <dd className="font-bold text-[#09254A] tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
 
-                <dl className="mt-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#D4ECE1] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
-                  {[
-                    [copy.refLabel, successData.referenceCode],
-                    [copy.preferredDateLabel, successData.preferredDate],
-                    [copy.appointmentTypeLabel, types.find((type) => type.value === successData.appointmentType)?.label],
-                    [copy.doctorLabel, getDoctorLabel(successData.doctorId, successData.doctorName, language)],
-                    [copy.departmentLabel, [bookedDepartment, bookedService].filter(Boolean).join(' · ')],
-                  ].map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="text-[11px] font-semibold text-[#677982] uppercase">{label}</dt>
-                      <dd className="font-bold text-[#09254A] tabular-nums">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="btn-secondary-outline px-5 py-2.5 text-[13.5px] font-semibold cursor-pointer"
-                  >
-                    {copy.submitAnotherLabel}
-                  </button>
-                </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="btn-secondary-outline px-5 py-2.5 text-[13.5px] font-semibold cursor-pointer"
+                >
+                  {copy.submitAnotherLabel}
+                </button>
               </div>
             </div>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate>
-            <fieldset disabled={submitting} className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
-              {/* Field 1: Full Name */}
-              <div data-form-row>
-                <label
-                  htmlFor={`${id}-appt-full-name`}
-                  className="block text-[13px] font-bold text-[#09254A] mb-1.5"
-                >
-                  {copy.fullNameLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
-                </label>
-                <div className="relative">
-                  <User
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id={`${id}-appt-full-name`}
-                    name="fullName"
-                    type="text"
-                    autoComplete="name"
-                    placeholder={copy.fullNamePlaceholder}
-                    value={formData.fullName}
-                    onChange={(e) => handleFieldChange('fullName', e.target.value)}
-                    aria-invalid={Boolean(errors.fullName)}
-                    aria-describedby={errors.fullName ? `${id}-appt-full-name-err` : undefined}
-                    className={getInputClassName(inDialog, Boolean(errors.fullName))}
-                  />
-                </div>
-                {errors.fullName && (
-                  <p id={`${id}-appt-full-name-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
-                    {fieldError('fullName')}
-                  </p>
-                )}
-              </div>
-
-              {/* Field 2: Phone Number */}
-              <div data-form-row>
-                <label
-                  htmlFor={`${id}-appt-phone`}
-                  className="block text-[13px] font-bold text-[#09254A] mb-1.5"
-                >
-                  {copy.phoneLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
-                </label>
-                <div className="relative">
-                  <Phone
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id={`${id}-appt-phone`}
-                    name="phoneNumber"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    placeholder={copy.phonePlaceholder}
-                    value={formData.phoneNumber}
-                    onChange={(e) => handleFieldChange('phoneNumber', e.target.value)}
-                    aria-invalid={Boolean(errors.phoneNumber)}
-                    aria-describedby={errors.phoneNumber ? `${id}-appt-phone-err` : undefined}
-                    className={getInputClassName(inDialog, Boolean(errors.phoneNumber))}
-                  />
-                </div>
-                {errors.phoneNumber && (
-                  <p id={`${id}-appt-phone-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
-                    {fieldError('phoneNumber')}
-                  </p>
-                )}
-              </div>
-
-              <AppointmentSelectField
-                id={`${id}-appt-type`}
-                name="appointmentType"
-                label={copy.appointmentTypeLabel}
-                placeholder={copy.appointmentTypePlaceholder}
-                icon={ClipboardList}
-                options={types}
-                value={formData.appointmentType}
-                error={fieldError('appointmentType')}
-                inDialog={inDialog}
-                onChange={(value) => handleFieldChange('appointmentType', value)}
-              />
-
-              <AppointmentSelectField
-                id={`${id}-appt-department`}
-                name="department"
-                label={copy.departmentLabel}
-                placeholder={copy.departmentPlaceholder}
-                icon={Stethoscope}
-                options={departments}
-                value={formData.department}
-                hint={formData.service ? `${copy.requestedServiceLabel} · ${serviceLabel(formData.service)}` : undefined}
-                error={fieldError('department') ?? fieldError('service')}
-                inDialog={inDialog}
-                onChange={handleDepartmentChange}
-              />
-
-              {formData.department && (
-                <AppointmentSelectField
-                  id={`${id}-appt-doctor`}
-                  name="doctorId"
-                  label={formData.department === 'investigation' ? copy.radiologyDoctorLabel : copy.doctorLabel}
-                  placeholder={copy.doctorPlaceholder}
-                  icon={User}
-                  options={doctors}
-                  value={formData.doctorId}
-                  error={fieldError('doctorId')}
-                  inDialog={inDialog}
-                  onChange={(value) => handleFieldChange('doctorId', value)}
-                />
-              )}
-
-              {/* Preferred Date */}
-              <div data-form-row>
-                <label
-                  htmlFor={`${id}-appt-date`}
-                  className="block text-[13px] font-bold text-[#09254A] mb-1.5"
-                >
-                  {copy.dateLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
-                </label>
-                <div className="relative">
-                  <CalendarDays
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id={`${id}-appt-date`}
-                    name="preferredDate"
-                    type="date"
-                    min={minDate}
-                    value={formData.preferredDate}
-                    onChange={(e) => handleFieldChange('preferredDate', e.target.value)}
-                    aria-invalid={Boolean(errors.preferredDate)}
-                    aria-describedby={errors.preferredDate ? `${id}-appt-date-err` : undefined}
-                    className={`${getInputClassName(inDialog, Boolean(errors.preferredDate))} ${
-                      formData.preferredDate ? 'text-[#09254A]' : 'text-[#7D919D]'
-                    }`}
-                  />
-                </div>
-                {errors.preferredDate && (
-                  <p id={`${id}-appt-date-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
-                    {fieldError('preferredDate')}
-                  </p>
-                )}
-              </div>
-            </fieldset>
-
-            {serverError && (
-              <div
-                role="alert"
-                className="mt-4 rounded-xl bg-[#FFF3F2]/95 border border-[#F5C6C2] px-3.5 py-2.5 flex items-start gap-2 text-[13px] text-[#B92A1E]"
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate>
+          <fieldset disabled={submitting} className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            {/* Field 1: Full Name */}
+            <div data-form-row>
+              <label
+                htmlFor={`${id}-appt-full-name`}
+                className="block text-[13px] font-bold text-[#09254A] mb-1.5"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{(language === 'en' && serverError.message) || copy[serverError.key]}</span>
+                {copy.fullNameLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
+              </label>
+              <div className="relative">
+                <User
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
+                  aria-hidden="true"
+                />
+                <input
+                  id={`${id}-appt-full-name`}
+                  name="fullName"
+                  type="text"
+                  autoComplete="name"
+                  placeholder={copy.fullNamePlaceholder}
+                  value={formData.fullName}
+                  onChange={(e) => handleFieldChange('fullName', e.target.value)}
+                  aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName ? `${id}-appt-full-name-err` : undefined}
+                  className={getInputClassName(Boolean(errors.fullName))}
+                />
               </div>
+              {errors.fullName && (
+                <p id={`${id}-appt-full-name-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
+                  {fieldError('fullName')}
+                </p>
+              )}
+            </div>
+
+            <div data-form-row>
+              <label
+                htmlFor={`${id}-appt-age`}
+                className="block text-[13px] font-bold text-[#09254A] mb-1.5"
+              >
+                {copy.ageLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
+              </label>
+              <div className="relative">
+                <Hash
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
+                  aria-hidden="true"
+                />
+                <input
+                  id={`${id}-appt-age`}
+                  name="age"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder={copy.agePlaceholder}
+                  value={formData.age}
+                  onChange={(event) => handleFieldChange('age', event.currentTarget.value)}
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.age)}
+                  aria-describedby={errors.age ? `${id}-appt-age-err` : `${id}-appt-age-hint`}
+                  className={getInputClassName(Boolean(errors.age))}
+                />
+              </div>
+              {errors.age ? (
+                <p id={`${id}-appt-age-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
+                  {fieldError('age')}
+                </p>
+              ) : (
+                <p id={`${id}-appt-age-hint`} className="mt-1 text-[12px] text-[#526775]">
+                  {copy.ageHint}
+                </p>
+              )}
+            </div>
+
+            {/* Phone Number */}
+            <div data-form-row>
+              <label
+                htmlFor={`${id}-appt-phone`}
+                className="block text-[13px] font-bold text-[#09254A] mb-1.5"
+              >
+                {copy.phoneLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
+              </label>
+              <div className="relative">
+                <Phone
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
+                  aria-hidden="true"
+                />
+                <input
+                  id={`${id}-appt-phone`}
+                  name="phoneNumber"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder={copy.phonePlaceholder}
+                  value={formData.phoneNumber}
+                  onChange={(e) => handleFieldChange('phoneNumber', e.target.value)}
+                  aria-invalid={Boolean(errors.phoneNumber)}
+                  aria-describedby={errors.phoneNumber ? `${id}-appt-phone-err` : undefined}
+                  className={getInputClassName(Boolean(errors.phoneNumber))}
+                />
+              </div>
+              {errors.phoneNumber && (
+                <p id={`${id}-appt-phone-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
+                  {fieldError('phoneNumber')}
+                </p>
+              )}
+            </div>
+
+            <AppointmentSelectField
+              id={`${id}-appt-type`}
+              name="appointmentType"
+              label={copy.appointmentTypeLabel}
+              placeholder={copy.appointmentTypePlaceholder}
+              icon={ClipboardList}
+              options={types}
+              value={formData.appointmentType}
+              error={fieldError('appointmentType')}
+              onChange={(value) => handleFieldChange('appointmentType', value)}
+            />
+
+            <AppointmentSelectField
+              id={`${id}-appt-department`}
+              name="department"
+              label={copy.departmentLabel}
+              placeholder={copy.departmentPlaceholder}
+              icon={Stethoscope}
+              options={departments}
+              value={formData.department}
+              hint={formData.service ? `${copy.requestedServiceLabel} · ${serviceLabel(formData.service)}` : undefined}
+              error={fieldError('department') ?? fieldError('service')}
+              onChange={handleDepartmentChange}
+            />
+
+            {formData.department && (
+              <AppointmentSelectField
+                id={`${id}-appt-doctor`}
+                name="doctorId"
+                label={formData.department === 'investigation' ? copy.radiologyDoctorLabel : copy.doctorLabel}
+                placeholder={copy.doctorPlaceholder}
+                icon={User}
+                options={doctors}
+                value={formData.doctorId}
+                error={fieldError('doctorId')}
+                onChange={(value) => handleFieldChange('doctorId', value)}
+              />
             )}
 
-            {/* Footer Bar: Reassurance + Primary CTA */}
-            <div className="mt-6 pt-5 border-t border-[#D6EDE2]/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-2 text-[12.5px] text-[#526775]">
-                <ShieldCheck className="w-4 h-4 text-[#009747] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-                <span>{appointment.confirmationNote}</span>
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="btn-primary-green w-full sm:w-auto shrink-0 min-w-[220px] px-7 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+            {/* Preferred Date */}
+            <div data-form-row>
+              <label
+                htmlFor={`${id}-appt-date`}
+                className="block text-[13px] font-bold text-[#09254A] mb-1.5"
               >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>{copy.submittingLabel}</span>
-                  </>
-                ) : (
-                  <>
-                    <span>{appointment.submitLabel}</span>
-                    <ArrowRight className="w-4 h-4 btn-arrow" />
-                  </>
-                )}
-              </button>
+                {copy.dateLabel} <span className="text-[#FF4935]" aria-hidden="true">*</span>
+              </label>
+              <div className="relative">
+                <CalendarDays
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-[17px] h-[17px] text-[#009747]"
+                  aria-hidden="true"
+                />
+                <input
+                  id={`${id}-appt-date`}
+                  name="preferredDate"
+                  type="date"
+                  min={minDate}
+                  value={formData.preferredDate}
+                  onChange={(e) => handleFieldChange('preferredDate', e.target.value)}
+                  aria-invalid={Boolean(errors.preferredDate)}
+                  aria-describedby={errors.preferredDate ? `${id}-appt-date-err` : undefined}
+                  className={`${getInputClassName(Boolean(errors.preferredDate))} ${
+                    formData.preferredDate ? 'text-[#09254A]' : 'text-[#7D919D]'
+                  }`}
+                />
+              </div>
+              {errors.preferredDate && (
+                <p id={`${id}-appt-date-err`} role="alert" className="mt-1 text-[12px] text-[#D13426]">
+                  {fieldError('preferredDate')}
+                </p>
+              )}
             </div>
-          </form>
-        )}
-      </div>
+          </fieldset>
+
+          {serverError && (
+            <div
+              role="alert"
+              className="mt-4 rounded-xl bg-[#FFF3F2]/95 border border-[#F5C6C2] px-3.5 py-2.5 flex items-start gap-2 text-[13px] text-[#B92A1E]"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{(language === 'en' && serverError.message) || copy[serverError.key]}</span>
+            </div>
+          )}
+
+          {/* Footer Bar: Reassurance + Primary CTA */}
+          <div className="mt-6 pt-5 border-t border-[#D6EDE2]/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-2 text-[12.5px] text-[#526775]">
+              <ShieldCheck className="w-4 h-4 text-[#009747] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+              <span>{appointment.confirmationNote}</span>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary-green w-full sm:w-auto shrink-0 min-w-[220px] px-7 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>{copy.submittingLabel}</span>
+                </>
+              ) : (
+                <>
+                  <span>{appointment.submitLabel}</span>
+                  <ArrowRight className="w-4 h-4 btn-arrow" />
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      )}
     </div>
   );
 };

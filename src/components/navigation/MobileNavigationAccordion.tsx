@@ -73,7 +73,7 @@ export const MobileNavigationAccordion: React.FC<MobileNavigationAccordionProps>
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <NavIcon name={child.icon} className="w-4 h-4 stroke-[1.85] text-[#72A38C] shrink-0" />
-                      <span className="text-[14px] font-medium truncate">{childLabel}</span>
+                      <span className="min-w-0 text-[14px] font-medium leading-snug">{childLabel}</span>
                     </span>
                     <span className="text-[11px] font-medium text-[#7B92A3] shrink-0">
                       {locale.comingSoon}
@@ -101,7 +101,7 @@ export const MobileNavigationAccordion: React.FC<MobileNavigationAccordionProps>
                     name={child.icon}
                     className="w-4 h-4 stroke-[1.95] text-[#079B50] shrink-0"
                   />
-                  <span className="truncate">{childLabel}</span>
+                  <span className="min-w-0 leading-snug">{childLabel}</span>
                 </a>
               );
             })}

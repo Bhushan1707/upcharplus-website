@@ -89,7 +89,6 @@ export const TeamMemberProfileHero: React.FC<TeamMemberProfileHeroProps> = ({
         >
           <MemberPortrait
             member={member}
-            aspectClass="aspect-[4/4.6]"
             pendingLabel={portraitPendingLabel}
             eager
             showMonogram

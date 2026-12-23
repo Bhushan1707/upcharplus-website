@@ -11,6 +11,7 @@ import { getLocalizedTeamMember } from '../config/teamTranslations';
 import { useLanguage } from '../context/LanguageContext';
 import { TEAM_ROUTE_PATH, getTeamMemberPath } from '../utils/routing';
 import { prefersReducedMotion } from './motion/MotionPrimitives';
+import { MemberPortrait } from './team/MemberPortrait';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -412,20 +413,14 @@ export const LeadershipPreviewSection: React.FC<LeadershipPreviewSectionProps> =
                     />
                   </svg>
 
-                  {/* 1. Circular Photograph Container + 2. Overlapping Specialty Icon */}
-                  <div className="relative z-10 mx-auto mb-4 w-[176px] h-[176px] md:w-[152px] md:h-[152px] lg:w-[164px] lg:h-[164px] xl:w-[190px] xl:h-[190px] 2xl:w-[204px] 2xl:h-[204px] shrink-0">
+                  {/* Portrait with overlapping specialty icon */}
+                  <div className="relative z-10 mx-auto mb-4 w-[164px] md:w-[144px] lg:w-[156px] xl:w-[176px] 2xl:w-[188px] shrink-0">
                     <div
                       data-hl-avatar
-                      className="leadership-avatar-ring w-full h-full rounded-full overflow-hidden"
+                      className="leadership-avatar-ring w-full rounded-[26px] overflow-hidden empty:aspect-[4/5]"
                     >
                       {member.profileImage ? (
-                        <img
-                          src={member.profileImage}
-                          alt={member.imageAlt || member.displayName}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                        />
+                        <MemberPortrait member={member} />
                       ) : null}
                     </div>
 

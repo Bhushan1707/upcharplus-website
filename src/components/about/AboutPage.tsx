@@ -25,7 +25,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onNavigateToMember,
   onContactUs,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const content = ABOUT_CONTENT_BY_LANG[language];
 
   useEffect(() => {
@@ -52,8 +52,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Section 02: About Us Page Banner */}
       <AboutBanner
         content={content.banner}
-        language={language}
-        onChangeLanguage={setLanguage}
         onNavigateHome={onNavigateHome}
       />
 

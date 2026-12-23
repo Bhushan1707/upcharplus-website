@@ -8,7 +8,6 @@ import {
   Clock,
   Eye,
   FlaskConical,
-  Globe,
   Home,
 } from 'lucide-react';
 import {
@@ -16,7 +15,6 @@ import {
   TEAM_CONTENT_BY_LANG,
   getRelatedTeamMembers,
   getTeamMemberBySlug,
-  type TeamLanguage,
 } from '../../config/teamData';
 import { TEAM_PROFILE_UI_EXTRAS_BY_LANG, getLocalizedTeamMember } from '../../config/teamTranslations';
 import { useLanguage } from '../../context/LanguageContext';
@@ -49,12 +47,6 @@ interface TeamMemberProfilePageProps {
   onSelectMember: (slug: string) => void;
 }
 
-const LANGUAGES: { code: TeamLanguage; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'mr', label: 'मराठी' },
-  { code: 'hi', label: 'हिन्दी' },
-];
-
 export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
   slug,
   onNavigateHome,
@@ -62,7 +54,7 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
   onNavigateTeam,
   onSelectMember,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [draftPreviewMode, setDraftPreviewMode] = useState<'sample' | 'public'>('sample');
   const pageRef = useRef<HTMLDivElement | null>(null);
 
@@ -297,36 +289,10 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
               {member.displayName}
             </span>
           </nav>
-
-          {/* Compact language toggle consistent with Leadership page */}
-          <div
-            className="inline-flex items-center gap-1 rounded-full border border-[#079B50]/14 bg-white/80 px-1.5 py-1 shadow-[0_4px_12px_rgba(16,43,80,0.04)] backdrop-blur-md"
-            role="group"
-            aria-label="Profile page language"
-          >
-            <Globe className="ml-1.5 h-3.5 w-3.5 text-[#079B50]" aria-hidden="true" />
-            {LANGUAGES.map((lang) => {
-              const active = language === lang.code;
-              return (
-                <button
-                  key={lang.code}
-                  type="button"
-                  onClick={() => setLanguage(lang.code)}
-                  className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#079B50] text-white'
-                      : 'text-[#4E637A] hover:text-[#102B50]'
-                  }`}
-                >
-                  {lang.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Development-Only Draft Preview Notice for Unpublished Profiles */}
-        {isDevEnvironment && !member.isPublished && (
+        {isDevEnvironment && !member.isPublished && member.sampleDraftContent && (
           <div
             role="status"
             data-draft-preview-banner
@@ -536,7 +502,6 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
                   <div className="w-[74px] shrink-0 overflow-hidden rounded-[14px] border border-white/95 shadow-[0_6px_16px_rgba(16,43,80,0.06)]">
                     <MemberPortrait
                       member={rel}
-                      aspectClass="aspect-[4/4.4]"
                       pendingLabel={uiExtras.portraitPending}
                       compact
                       showMonogram

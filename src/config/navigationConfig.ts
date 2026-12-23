@@ -53,7 +53,6 @@ export interface NavChildItem {
   isEnabled: boolean;
   activeRoutes?: AppRoute[];
   activeRoutePatterns?: string[];
-  activeHomeSections?: string[];
 }
 
 export interface NavMenuItem {
@@ -67,7 +66,6 @@ export interface NavMenuItem {
   dropdownWidthClass?: string;
   activeRoutes?: AppRoute[];
   activeRoutePatterns?: string[];
-  activeHomeSections?: string[];
   children?: NavChildItem[];
 }
 
@@ -87,7 +85,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
     isEnabled: true,
     activeRoutes: ['home'],
     activeRoutePatterns: ['/'],
-    activeHomeSections: ['home'],
   },
   {
     id: 'about',
@@ -96,10 +93,9 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
     displayOrder: 2,
     isVisible: true,
     isEnabled: true,
-    dropdownWidthClass: 'w-[268px]',
+    dropdownWidthClass: 'w-[304px]',
     activeRoutes: ['about', 'team', 'team-member'],
     activeRoutePatterns: ['/about-us', '/about', '/our-team', '/our-team/*', '/team', '/team/*', '/leadership'],
-    activeHomeSections: ['about', 'leadership'],
     children: [
       {
         id: 'about-us',
@@ -112,7 +108,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['about'],
         activeRoutePatterns: ['/about-us', '/about'],
-        activeHomeSections: ['about'],
       },
       {
         id: 'leadership',
@@ -125,7 +120,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['team', 'team-member'],
         activeRoutePatterns: ['/our-team', '/our-team/*', '/team', '/team/*', '/leadership'],
-        activeHomeSections: ['leadership'],
       },
     ],
   },
@@ -148,7 +142,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
       '/facilities',
       '/our-facilities',
     ],
-    activeHomeSections: ['services', 'diagnostics', 'facilities'],
     children: [
       {
         id: 'medical-services',
@@ -161,7 +154,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['services'],
         activeRoutePatterns: ['/services', '/services/*', '/our-services'],
-        activeHomeSections: ['services'],
       },
       {
         id: 'diagnostics',
@@ -174,7 +166,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['diagnostics'],
         activeRoutePatterns: ['/diagnostics', '/diagnostics/*', '/diagnostic-centre'],
-        activeHomeSections: ['diagnostics'],
       },
       {
         id: 'facilities',
@@ -187,7 +178,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['facilities'],
         activeRoutePatterns: ['/facilities', '/our-facilities'],
-        activeHomeSections: ['facilities'],
       },
     ],
   },
@@ -201,7 +191,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
     isEnabled: true,
     activeRoutes: ['packages'],
     activeRoutePatterns: ['/health-checkup-packages', '/health-packages', '/health-checkup', '/packages'],
-    activeHomeSections: ['packages'],
   },
   {
     id: 'patient-guide',
@@ -222,7 +211,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
       '/health-awareness/*',
       '/gallery',
     ],
-    activeHomeSections: ['faqs', 'health-awareness'],
     children: [
       {
         id: 'patient-information',
@@ -247,7 +235,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['faqs'],
         activeRoutePatterns: ['/faqs', '/faq', '/frequently-asked-questions'],
-        activeHomeSections: ['faqs'],
       },
       {
         id: 'health-awareness',
@@ -260,7 +247,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
         isEnabled: true,
         activeRoutes: ['health-awareness', 'health-article'],
         activeRoutePatterns: ['/health-awareness', '/health-awareness/*'],
-        activeHomeSections: ['health-awareness'],
       },
       {
         id: 'gallery',
@@ -285,7 +271,6 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
     isEnabled: true,
     activeRoutes: ['contact'],
     activeRoutePatterns: ['/contact-us', '/contact'],
-    activeHomeSections: ['contact'],
   },
 ];
 

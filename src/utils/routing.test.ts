@@ -116,7 +116,7 @@ test('resolves /contact-us and /contact to contact route', () => {
   assert.equal(resolveAppRoute('/CONTACT-US'), 'contact');
 });
 
-test('resolves /our-team and all 10 individual /our-team/:slug profile routes', () => {
+test('resolves /our-team and all 11 individual /our-team/:slug profile routes', () => {
   assert.equal(resolveAppRoute('/our-team'), 'team');
   assert.equal(resolveAppRoute('/our-team/'), 'team');
   assert.equal(resolveAppRoute('/leadership'), 'team');
@@ -132,6 +132,7 @@ test('resolves /our-team and all 10 individual /our-team/:slug profile routes', 
     'pooja',
     'rahul',
     'bhushan',
+    'kaveri-bodake',
   ];
 
   for (const slug of expectedSlugs) {
@@ -158,6 +159,7 @@ test('resolves /our-team and all 10 individual /our-team/:slug profile routes', 
     ['/team/pooja', 'pooja'],
     ['/team/rahul', 'rahul'],
     ['/team/bhushan', 'bhushan'],
+    ['/team/kaveri-bodake', 'kaveri-bodake'],
   ];
   for (const [aliasPath, canonicalSlug] of aliasPairs) {
     assert.equal(resolveAppRoute(aliasPath), 'team-member');
@@ -289,6 +291,6 @@ test('returns canonical paths and required SEO metadata for all pages', () => {
   assert.equal(teamMeta.canonicalPath, '/our-team');
 
   const profileMeta = getRouteMetadata('team-member', 'vinit-malgave');
-  assert.equal(profileMeta.title, 'Dr. Vinit Malgave | Founder, CEO & Medical Director | Upchar PLUS');
+  assert.equal(profileMeta.title, 'Dr. Vinit Malgave | Co-Founder & Medical Director | Upchar PLUS');
   assert.equal(profileMeta.canonicalPath, '/our-team/vinit-malgave');
 });

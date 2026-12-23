@@ -28,6 +28,7 @@ test('validates Indian mobile numbers strictly', () => {
 test('accepts appointment details entered in Devanagari', () => {
   const result = validateAppointmentInput({
     fullName: ' मुक्ता  देशमुख ',
+    age: '३५',
     phoneNumber: '+९१ ७०००००००००',
     service: 'X-ray',
     preferredDate: '2026-12-15',
@@ -38,6 +39,7 @@ test('accepts appointment details entered in Devanagari', () => {
 
   assert.equal(result.isValid, true);
   assert.equal(result.normalized.fullName, 'मुक्ता देशमुख');
+  assert.equal(result.normalized.age, 35);
   assert.equal(result.normalized.phoneNumber, '7000000000');
   assert.equal(result.normalized.service, 'X-ray');
 });
@@ -46,6 +48,7 @@ test('normalizes legacy X-ray bookings and preserves duplicate detection', () =>
   const now = new Date(2026, 11, 12);
   const booking = {
     fullName: 'Test Patient',
+    age: '48',
     phoneNumber: '9876543210',
     preferredDate: '2026-12-15',
     service: 'Digital X-ray',
@@ -70,6 +73,7 @@ test('returns detailed errors for empty submission', () => {
   const res = validateAppointmentInput(
     {
       fullName: '',
+      age: '',
       phoneNumber: '',
       service: '',
       preferredDate: '',
@@ -78,6 +82,7 @@ test('returns detailed errors for empty submission', () => {
   );
   assert.equal(res.isValid, false);
   assert.ok(res.errors.fullName);
+  assert.ok(res.errors.age);
   assert.ok(res.errors.phoneNumber);
   assert.ok(res.errors.service);
   assert.ok(res.errors.preferredDate);
@@ -88,6 +93,7 @@ test('accepts valid appointment request and produces stable duplicate fingerprin
   const res = validateAppointmentInput(
     {
       fullName: '  Aarav   Kulkarni ',
+      age: 22,
       phoneNumber: '+91 98230 11223',
       service: 'Ultrasonography (USG)',
       preferredDate: '2026-12-15',
@@ -119,6 +125,7 @@ test('preserves appointment type, department, and doctor for consultation and in
   const now = new Date(2026, 11, 12);
   const consultation = validateAppointmentInput({
     fullName: 'Test Patient',
+    age: 52,
     phoneNumber: '9876543210',
     preferredDate: '2026-12-15',
     appointmentType: 'new-patient',
@@ -162,6 +169,7 @@ test('requires a supported appointment type and a doctor from the selected depar
 
   const invalid = validateAppointmentInput({
     fullName: 'Test Patient',
+    age: 32,
     phoneNumber: '9876543210',
     preferredDate: '2026-12-15',
     appointmentType: '',
@@ -174,4 +182,27 @@ test('requires a supported appointment type and a doctor from the selected depar
   assert.ok(invalid.errors.appointmentType);
   assert.ok(invalid.errors.doctorId);
   assert.ok(invalid.errors.service);
+});
+
+test('requires a whole age in years and accepts zero for infants', () => {
+  const now = new Date(2026, 11, 12);
+  const booking = {
+    fullName: 'Test Patient',
+    phoneNumber: '9876543210',
+    service: 'General Medicine',
+    preferredDate: '2026-12-15',
+  };
+
+  for (const age of [0, '०', 130]) {
+    const result = validateAppointmentInput({ ...booking, age }, now);
+    assert.equal(result.isValid, true);
+    assert.equal(result.normalized.age, age === 130 ? 130 : 0);
+    assert.equal(createSubmissionFingerprint(result.normalized), createSubmissionFingerprint(booking));
+  }
+
+  for (const age of ['', '-1', '1.5', '5e1', '131', '1990-01-01']) {
+    const result = validateAppointmentInput({ ...booking, age }, now);
+    assert.equal(result.isValid, false, age);
+    assert.ok(result.errors.age);
+  }
 });

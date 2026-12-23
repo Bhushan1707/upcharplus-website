@@ -7,14 +7,12 @@ import type { AppRoute } from '../../utils/routing';
 import { getDefaultExpandedMobileGroup } from '../../utils/navigationUtils';
 import { UpcharLogo } from '../UpcharLogo';
 import { MobileNavigationAccordion } from './MobileNavigationAccordion';
-import { LanguageSelector } from './LanguageSelector';
 
 interface MobileNavigationDrawerProps {
   isOpen: boolean;
   items: NavMenuItem[];
   pathname: string;
   currentRoute: AppRoute;
-  activeSection: string;
   activeParentId: string;
   activeChildId: string | null;
   onClose: () => void;
@@ -26,7 +24,6 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
   items,
   pathname,
   currentRoute,
-  activeSection,
   activeParentId,
   activeChildId,
   onClose,
@@ -37,7 +34,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
   const [rendered, setRendered] = useState(isOpen);
   const [visible, setVisible] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(() =>
-    getDefaultExpandedMobileGroup({ pathname, route: currentRoute, activeSection }, items)
+    getDefaultExpandedMobileGroup({ pathname, route: currentRoute }, items)
   );
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -45,7 +42,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
   useEffect(() => {
     if (isOpen) {
       setExpandedId(
-        getDefaultExpandedMobileGroup({ pathname, route: currentRoute, activeSection }, items)
+        getDefaultExpandedMobileGroup({ pathname, route: currentRoute }, items)
       );
       setRendered(true);
       const raf = window.requestAnimationFrame(() => {
@@ -58,7 +55,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
     setVisible(false);
     const timer = window.setTimeout(() => setRendered(false), 300);
     return () => window.clearTimeout(timer);
-  }, [isOpen, pathname, currentRoute, activeSection, items]);
+  }, [isOpen, pathname, currentRoute, items]);
 
   // Body scroll lock & Escape close while open
   useEffect(() => {
@@ -189,10 +186,6 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
             })}
           </nav>
 
-          {/* Language Selector Row */}
-          <div className="mt-4 pt-4 border-t border-[#E3F2EA] px-1">
-            <LanguageSelector variant="mobile" />
-          </div>
         </div>
 
       </div>

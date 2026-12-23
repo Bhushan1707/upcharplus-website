@@ -1,8 +1,8 @@
-import bannerInteriorImg from '../assets/images/about_banner_interior_1797148702993.jpg';
-import consultationRoomImg from '../assets/images/about_consultation_room_1797148699557.jpg';
-import compassionateHandsImg from '../assets/images/about_compassionate_hands_1797148702418.jpg';
-import clinicCorridorImg from '../assets/images/about_clinic_corridor_1797148702510.jpg';
-import ctaStethoscopeImg from '../assets/images/about_cta_stethoscope_1797148702454.jpg';
+import bannerInteriorImg from '../assets/images/about_banner_interior_1797148702993.webp';
+import consultationRoomImg from '../assets/images/about_consultation_room_1797148699557.webp';
+import compassionateHandsImg from '../assets/images/about_compassionate_hands_1797148702418.webp';
+import clinicCorridorImg from '../assets/images/about_clinic_corridor_1797148702510.webp';
+import ctaStethoscopeImg from '../assets/images/about_cta_stethoscope_1797148702454.webp';
 
 export type AboutLanguage = 'en' | 'mr' | 'hi';
 

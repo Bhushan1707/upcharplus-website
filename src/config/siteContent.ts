@@ -108,22 +108,22 @@ export interface HealthArticleItem {
 }
 
 export const SITE_IMAGES = {
-  heroReception: '/src/assets/images/hero_modern_reception_1797140277955.jpg',
-  ultrasoundRoom: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.jpg',
-  clinicalConsultation: '/src/assets/images/clinical_consultation_desk_1797111189078.jpg',
-  pathologyLab: '/src/assets/images/pathology_lab_samples_1797111189184.jpg',
-  patientCareRoom: '/src/assets/images/modern_patient_care_room_1797111190535.jpg',
-  basicCheckup: '/src/assets/images/basic_health_checkup_1797111190426.jpg',
-  servicePathologyLab: '/src/assets/images/service_pathology_lab_1797145655215.jpg',
-  serviceCardiacLung: '/src/assets/images/service_cardiac_lung_1797145657705.jpg',
-  serviceFamilyCare: '/src/assets/images/service_family_care_1797145657934.jpg',
-  serviceDigitalXray: '/src/assets/images/service_digital_xray_1797147378440.jpg',
-  service2DEcho: '/src/assets/images/service_2d_echo_1797147382385.jpg',
-  servicePftSpirometry: '/src/assets/images/service_pft_spirometry_1797147381668.jpg',
-  serviceModernPharmacy: '/src/assets/images/service_modern_pharmacy_1797147383028.jpg',
-  packageDiabetesCheckup: '/src/assets/images/package_diabetes_checkup_1797147413469.jpg',
-  packageSeniorCitizen: '/src/assets/images/package_senior_citizen_1797147412774.jpg',
-  packageWomensHealth: '/src/assets/images/package_womens_health_1797147413559.jpg',
+  heroReception: '/src/assets/images/hero_modern_reception_1797140277955.webp',
+  ultrasoundRoom: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.webp',
+  clinicalConsultation: '/src/assets/images/clinical_consultation_desk_1797111189078.webp',
+  pathologyLab: '/src/assets/images/pathology_lab_samples_1797111189184.webp',
+  patientCareRoom: '/src/assets/images/modern_patient_care_room_1797111190535.webp',
+  basicCheckup: '/src/assets/images/basic_health_checkup_1797111190426.webp',
+  servicePathologyLab: '/src/assets/images/service_pathology_lab_1797145655215.webp',
+  serviceCardiacLung: '/src/assets/images/service_cardiac_lung_1797145657705.webp',
+  serviceFamilyCare: '/src/assets/images/service_family_care_1797145657934.webp',
+  serviceDigitalXray: '/src/assets/images/service_digital_xray_1797147378440.webp',
+  service2DEcho: '/src/assets/images/service_2d_echo_1797147382385.webp',
+  servicePftSpirometry: '/src/assets/images/service_pft_spirometry_1797147381668.webp',
+  serviceModernPharmacy: '/src/assets/images/service_modern_pharmacy_1797147383028.webp',
+  packageDiabetesCheckup: '/src/assets/images/package_diabetes_checkup_1797147413469.webp',
+  packageSeniorCitizen: '/src/assets/images/package_senior_citizen_1797147412774.webp',
+  packageWomensHealth: '/src/assets/images/package_womens_health_1797147413559.webp',
 } as const;
 
 export const CLINIC_INFO = {

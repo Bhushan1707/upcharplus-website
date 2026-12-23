@@ -10,7 +10,6 @@ export interface HomeServicesSectionCopy {
   headingNavy: string;
   headingGreen: string;
   description: string;
-  bookCta: string;
   viewDetailsCta: string;
   selectorAriaLabel: string;
   highlightsAriaLabel: string;
@@ -26,7 +25,6 @@ export const HOME_SERVICES_SECTION_COPY_BY_LANG: Record<SiteLanguage, HomeServic
     headingNavy: 'आमच्या वैद्यकीय आणि ',
     headingGreen: 'निदान सेवा.',
     description: 'एकाच छताखाली सर्वसमावेशक वैद्यकीय सल्लामसलत आणि प्रगत निदान सेवा.',
-    bookCta: 'अपॉइंटमेंट बुक करा',
     viewDetailsCta: 'तपशील पहा',
     selectorAriaLabel: 'वैद्यकीय किंवा निदान सेवा निवडा',
     highlightsAriaLabel: 'सेवेची प्रमुख वैशिष्ट्ये',
@@ -36,7 +34,6 @@ export const HOME_SERVICES_SECTION_COPY_BY_LANG: Record<SiteLanguage, HomeServic
     headingNavy: 'हमारी चिकित्सा और ',
     headingGreen: 'निदान सेवाएं.',
     description: 'एक ही छत के नीचे संपूर्ण चिकित्सा परामर्श और उन्नत निदान सेवाएं।',
-    bookCta: 'अपॉइंटमेंट बुक करें',
     viewDetailsCta: 'विवरण देखें',
     selectorAriaLabel: 'चिकित्सा या निदान सेवा चुनें',
     highlightsAriaLabel: 'सेवा की प्रमुख विशेषताएं',

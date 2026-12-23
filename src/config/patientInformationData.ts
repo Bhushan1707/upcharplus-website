@@ -178,16 +178,16 @@ export interface PatientInfoLocaleContent {
 }
 
 export const PATIENT_INFO_ASSETS = {
-  heroConsult: '/src/assets/images/patient_info_hero_consult_1797241033788.jpg',
-  beforeVisitDesk: '/src/assets/images/patient_info_stethoscope_desk_1797241038359.jpg',
-  reportsHandover: '/src/assets/images/patient_info_medical_report_1797241036366.jpg',
+  heroConsult: '/src/assets/images/patient_info_hero_consult_1797241033788.webp',
+  beforeVisitDesk: '/src/assets/images/patient_info_stethoscope_desk_1797241038359.webp',
+  reportsHandover: '/src/assets/images/patient_info_medical_report_1797241036366.webp',
   investigations: {
-    bloodTests: '/src/assets/images/pathology_lab_samples_1797111189184.jpg',
-    ultrasonography: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.jpg',
-    digitalXray: '/src/assets/images/service_digital_xray_1797147378440.jpg',
-    ecg: '/src/assets/images/services_ecg_machine_1797152013773.jpg',
-    echocardiography: '/src/assets/images/service_2d_echo_1797147382385.jpg',
-    pft: '/src/assets/images/service_pft_spirometry_1797147381668.jpg',
+    bloodTests: '/src/assets/images/pathology_lab_samples_1797111189184.webp',
+    ultrasonography: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.webp',
+    digitalXray: '/src/assets/images/service_digital_xray_1797147378440.webp',
+    ecg: '/src/assets/images/services_ecg_machine_1797152013773.webp',
+    echocardiography: '/src/assets/images/service_2d_echo_1797147382385.webp',
+    pft: '/src/assets/images/service_pft_spirometry_1797147381668.webp',
   },
 } as const;
 

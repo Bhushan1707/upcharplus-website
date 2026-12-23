@@ -7,6 +7,7 @@ import {
 
 export interface AppointmentInput {
   fullName: string;
+  age: string | number;
   phoneNumber: string;
   service: string;
   preferredDate: string;
@@ -15,8 +16,11 @@ export interface AppointmentInput {
   doctorId?: string;
 }
 
+export type NormalizedAppointmentInput = Omit<AppointmentInput, 'age'> & { age: number };
+
 export interface AppointmentValidationErrors {
   fullName?: string;
+  age?: string;
   phoneNumber?: string;
   service?: string;
   preferredDate?: string;
@@ -28,7 +32,7 @@ export interface AppointmentValidationErrors {
 export interface AppointmentValidationResult {
   isValid: boolean;
   errors: AppointmentValidationErrors;
-  normalized: AppointmentInput;
+  normalized: NormalizedAppointmentInput;
 }
 
 export const ALLOWED_SERVICES = [
@@ -76,8 +80,12 @@ export function getAppointmentDepartmentForService(value: string): AppointmentDe
   return INVESTIGATION_SERVICES.has(service) ? 'investigation' : 'consultation';
 }
 
+function normalizeDevanagariDigits(value: string): string {
+  return value.replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966));
+}
+
 export function normalizeIndianPhone(raw: string): string {
-  const digitsOnly = raw.replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966)).replace(/\D/g, '');
+  const digitsOnly = normalizeDevanagariDigits(raw).replace(/\D/g, '');
   if (digitsOnly.length === 12 && digitsOnly.startsWith('91')) {
     return digitsOnly.slice(2);
   }
@@ -113,6 +121,8 @@ export function validateAppointmentInput(
 ): AppointmentValidationResult {
   const errors: AppointmentValidationErrors = {};
   const trimmedName = input.fullName.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const enteredAge = normalizeDevanagariDigits(String(input.age ?? '')).trim();
+  const age = /^\d{1,3}$/.test(enteredAge) ? Number(enteredAge) : Number.NaN;
   const normalizedPhone = normalizeIndianPhone(input.phoneNumber.trim());
   const trimmedService = normalizeXrayLabel(input.service);
   const trimmedDate = input.preferredDate.trim();
@@ -131,6 +141,12 @@ export function validateAppointmentInput(
     errors.fullName = 'Name must be at least 2 characters.';
   } else if (!/^[\p{L}\p{M}.\s'’-]{2,80}$/u.test(trimmedName)) {
     errors.fullName = 'Please enter a valid full name.';
+  }
+
+  if (!enteredAge) {
+    errors.age = 'Please enter the patient’s age.';
+  } else if (!Number.isInteger(age) || age > 130) {
+    errors.age = 'Enter an age from 0 to 130 in whole years.';
   }
 
   if (!input.phoneNumber.trim()) {
@@ -175,6 +191,7 @@ export function validateAppointmentInput(
     errors,
     normalized: {
       fullName: trimmedName,
+      age,
       phoneNumber: normalizedPhone,
       service: trimmedService || selectedDepartment?.label || '',
       preferredDate: trimmedDate,
@@ -183,7 +200,7 @@ export function validateAppointmentInput(
   };
 }
 
-export function createSubmissionFingerprint(input: AppointmentInput): string {
+export function createSubmissionFingerprint(input: Omit<AppointmentInput, 'age'>): string {
   const normalizedPhone = normalizeIndianPhone(input.phoneNumber);
   const fields = [
     input.fullName.normalize('NFC').trim().toLowerCase(),

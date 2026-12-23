@@ -23,9 +23,9 @@ test('resolveProfileViewModel always returns publishedContent for Dr. Vinit Malg
   assert.ok(devVm.content);
 });
 
-test('resolveProfileViewModel strips sample draft content in public mode for all 9 draft members', () => {
+test('resolveProfileViewModel only shows available sample content in dev preview', () => {
   const draftMembers = TEAM_MEMBERS.filter((m) => !m.isPublished);
-  assert.equal(draftMembers.length, 9);
+  assert.equal(draftMembers.length, 10);
 
   for (const member of draftMembers) {
     const publicVm = resolveProfileViewModel(member, { allowDraftSamplePreview: false });
@@ -34,9 +34,9 @@ test('resolveProfileViewModel strips sample draft content in public mode for all
     assert.equal(publicVm.showPublicPendingNotice, true);
 
     const devVm = resolveProfileViewModel(member, { allowDraftSamplePreview: true });
-    assert.ok(devVm.content, `${member.slug} should return sample content in dev preview`);
-    assert.equal(devVm.isSamplePreview, true);
-    assert.equal(devVm.showPublicPendingNotice, false);
+    assert.equal(devVm.content, member.sampleDraftContent, member.slug);
+    assert.equal(devVm.isSamplePreview, member.sampleDraftContent !== null, member.slug);
+    assert.equal(devVm.showPublicPendingNotice, member.sampleDraftContent === null, member.slug);
   }
 });
 

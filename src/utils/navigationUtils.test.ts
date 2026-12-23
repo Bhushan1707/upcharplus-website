@@ -52,7 +52,7 @@ test('matchesRoutePattern supports exact paths and nested wildcard patterns', ()
 });
 
 test('getActiveNavigationState maps all routes and nested detail pages to correct parent and child', () => {
-  assert.deepEqual(getActiveNavigationState({ pathname: '/', route: 'home', activeSection: 'home' }), {
+  assert.deepEqual(getActiveNavigationState({ pathname: '/', route: 'home' }), {
     activeParentId: 'home',
     activeChildId: null,
   });
@@ -136,14 +136,6 @@ test('getActiveNavigationState maps all routes and nested detail pages to correc
     }
   );
 
-  assert.deepEqual(
-    getActiveNavigationState({ pathname: '/', route: 'home', activeSection: 'health-awareness' }),
-    {
-      activeParentId: 'patient-guide',
-      activeChildId: 'health-awareness',
-    }
-  );
-
   assert.deepEqual(getActiveNavigationState({ pathname: '/contact-us', route: 'contact' }), {
     activeParentId: 'contact',
     activeChildId: null,
@@ -151,6 +143,7 @@ test('getActiveNavigationState maps all routes and nested detail pages to correc
 });
 
 test('getDefaultExpandedMobileGroup automatically expands the active parent dropdown only', () => {
+  assert.equal(getDefaultExpandedMobileGroup({ pathname: '/', route: 'home' }), null);
   assert.equal(
     getDefaultExpandedMobileGroup({ pathname: '/our-team/vinit-malgave', route: 'team-member' }),
     'about'

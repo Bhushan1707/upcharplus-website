@@ -203,20 +203,20 @@ export interface HealthAwarenessLocaleCopy {
 }
 
 export const HEALTH_AWARENESS_ASSETS = {
-  heroHeartStethoscope: '/src/assets/images/health_awareness_hero_heart_1797244598660.jpg',
-  balancedDietBowl: '/src/assets/images/health_nutrition_balanced_bowl_1797244599396.jpg',
-  heartModelCare: '/src/assets/images/health_heart_care_model_1797244600773.jpg',
-  respiratoryLungs: '/src/assets/images/health_respiratory_lungs_care_1797244602474.jpg',
-  preventiveChecklistDesk: '/src/assets/images/health_preventive_checklist_desk_1797244601489.jpg',
-  sleepLifestyleMorning: '/src/assets/images/health_lifestyle_sleep_wellness_1797244603408.jpg',
-  diabetesGlucoseMeter: '/src/assets/images/package_diabetes_checkup_1797147413469.jpg',
-  hypertensionEcgMonitor: '/src/assets/images/services_ecg_machine_1797152013773.jpg',
-  thyroidLabDiagnostics: '/src/assets/images/pathology_lab_samples_1797111189184.jpg',
-  kidneyUltrasoundRoom: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.jpg',
-  liverBiochemistryLab: '/src/assets/images/service_pathology_lab_1797145655215.jpg',
-  regularCheckupConsult: '/src/assets/images/basic_health_checkup_1797111190426.jpg',
-  weightBalancedLifestyle: '/src/assets/images/who_preventive_couple_1797167255346.jpg',
-  healthyActiveFamily: '/src/assets/images/hero_health_family_1797167253438.jpg',
+  heroHeartStethoscope: '/src/assets/images/health_awareness_hero_heart_1797244598660.webp',
+  balancedDietBowl: '/src/assets/images/health_nutrition_balanced_bowl_1797244599396.webp',
+  heartModelCare: '/src/assets/images/health_heart_care_model_1797244600773.webp',
+  respiratoryLungs: '/src/assets/images/health_respiratory_lungs_care_1797244602474.webp',
+  preventiveChecklistDesk: '/src/assets/images/health_preventive_checklist_desk_1797244601489.webp',
+  sleepLifestyleMorning: '/src/assets/images/health_lifestyle_sleep_wellness_1797244603408.webp',
+  diabetesGlucoseMeter: '/src/assets/images/package_diabetes_checkup_1797147413469.webp',
+  hypertensionEcgMonitor: '/src/assets/images/services_ecg_machine_1797152013773.webp',
+  thyroidLabDiagnostics: '/src/assets/images/pathology_lab_samples_1797111189184.webp',
+  kidneyUltrasoundRoom: '/src/assets/images/ultrasound_diagnostic_room_1797111188638.webp',
+  liverBiochemistryLab: '/src/assets/images/service_pathology_lab_1797145655215.webp',
+  regularCheckupConsult: '/src/assets/images/basic_health_checkup_1797111190426.webp',
+  weightBalancedLifestyle: '/src/assets/images/who_preventive_couple_1797167255346.webp',
+  healthyActiveFamily: '/src/assets/images/hero_health_family_1797167253438.webp',
 } as const;
 
 export const NEWSLETTER_CONFIG: { endpoint: string | null } = {

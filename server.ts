@@ -12,6 +12,7 @@ import {
   createSubmissionFingerprint,
   validateAppointmentInput,
   type AppointmentInput,
+  type NormalizedAppointmentInput,
 } from './src/utils/appointmentValidation.ts';
 import {
   createEnquiryFingerprint,
@@ -26,7 +27,8 @@ const DATA_DIR = path.resolve(__dirname, 'data');
 const APPOINTMENTS_FILE = path.join(DATA_DIR, 'appointments.json');
 const ENQUIRIES_FILE = path.join(DATA_DIR, 'contact-enquiries.json');
 
-interface StoredAppointment extends AppointmentInput {
+interface StoredAppointment extends Omit<NormalizedAppointmentInput, 'age'> {
+  age?: number;
   id: string;
   referenceCode: string;
   status: 'pending_confirmation';
@@ -75,7 +77,7 @@ async function writeStoredAppointments(records: StoredAppointment[]): Promise<vo
 
 let appointmentQueue = Promise.resolve();
 
-function saveAppointment(input: AppointmentInput) {
+function saveAppointment(input: NormalizedAppointmentInput) {
   const save = appointmentQueue.then(async () => {
     const fingerprint = createSubmissionFingerprint(input);
     const existing = await readStoredAppointments();
@@ -157,6 +159,7 @@ async function startServer() {
       const body = req.body ?? {};
       const input: AppointmentInput = {
         fullName: typeof body.fullName === 'string' ? body.fullName : '',
+        age: typeof body.age === 'number' || typeof body.age === 'string' ? body.age : '',
         phoneNumber: typeof body.phoneNumber === 'string' ? body.phoneNumber : '',
         service: typeof body.service === 'string' ? body.service : '',
         preferredDate: typeof body.preferredDate === 'string' ? body.preferredDate : '',
@@ -194,6 +197,7 @@ async function startServer() {
         request: {
           referenceCode: record.referenceCode,
           fullName: record.fullName,
+          age: record.age,
           service: record.service,
           preferredDate: record.preferredDate,
           appointmentType: record.appointmentType,

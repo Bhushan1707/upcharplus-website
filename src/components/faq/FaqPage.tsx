@@ -23,7 +23,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({
   onNavigateHome,
   onContactUs,
 }) => {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [activeCategoryId, setActiveCategoryId] = useState<FaqCategoryId>('general-information');
   const [openQuestionId, setOpenQuestionId] = useState<string | null>('gen-what-is-upchar');
 
@@ -64,8 +64,6 @@ export const FaqPage: React.FC<FaqPageProps> = ({
       {/* Hero Section with Breadcrumb & Language Selector */}
       <FaqHero
         content={content}
-        language={language}
-        onChangeLanguage={setLanguage}
         onNavigateHome={onNavigateHome}
         onContactUs={onContactUs}
       />

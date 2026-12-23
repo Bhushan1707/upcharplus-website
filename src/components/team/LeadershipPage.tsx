@@ -12,7 +12,6 @@ interface LeadershipPageProps {
   onNavigateHome: () => void;
   onNavigateAbout: () => void;
   onSelectMember: (slug: string) => void;
-  onBookAppointment: () => void;
   onContactUs: () => void;
 }
 
@@ -20,7 +19,6 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({
   onNavigateHome,
   onNavigateAbout,
   onSelectMember,
-  onBookAppointment,
   onContactUs,
 }) => {
   const { language } = useLanguage();
@@ -71,7 +69,6 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({
       {/* Section 08: Appointment CTA Banner (Reused Internal Page Design) */}
       <AppointmentCTA
         content={content.cta}
-        onBookAppointment={onBookAppointment}
         onContactUs={onContactUs}
       />
     </div>

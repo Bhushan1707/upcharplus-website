@@ -187,9 +187,10 @@ export interface TeamMember {
   isFeatured: boolean;
 
   sortOrder: number;
+  /** Position within the public team directory. */
   displayOrder: number;
 
-  /** Directory listing visibility (all 10 official leadership roles are confirmed) */
+  /** Public directory listing visibility. */
   status: 'draft' | 'published';
   /** Individual profile publication status */
   profileStatus: 'published' | 'draft';
@@ -201,7 +202,7 @@ export interface TeamMember {
  *
  * PUBLICATION GOVERNANCE:
  * - Dr. Vinit Chandrakant Malgave holds approved official profile details (`isPublished: true`).
- * - The remaining 9 leadership members carry `profileStatus: 'draft'` and `isPublished: false`.
+ * - Other team members carry `profileStatus: 'draft'` and `isPublished: false`.
  * - Sample descriptions in `sampleDraftContent` exist strictly for development layout preview
  *   and are never displayed to public visitors while `isPublished` is `false`.
  * - No academic degrees, registrations, years of experience, awards, or prior employment
@@ -215,8 +216,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     slugAliases: ['dr-vinit-malgave'],
     displayName: 'Dr. Vinit Malgave',
     fullName: 'Dr. Vinit Chandrakant Malgave',
-    eyebrowLabel: 'FOUNDER • CEO • MEDICAL DIRECTOR',
-    designation: 'Founder, CEO & Medical Director',
+    eyebrowLabel: 'CO-FOUNDER • MEDICAL DIRECTOR',
+    designation: 'Co-Founder & Medical Director',
     professionalTitle: 'Consultant Physician',
     qualification: 'MBBS, MD (Medicine)',
     qualificationSummary: 'MBBS, MD (General Medicine)',
@@ -226,18 +227,18 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'founders-board',
     directoryCategory: 'our-doctors',
     profileType: 'founder-doctor',
-    profileImage: null,
+    profileImage: '/teamphotos/vinit-malgave.webp',
     imageAlt: null,
     shortBio:
-      'Consultant Physician and Medical Director with postgraduate specialization in General Medicine and Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik.',
+      'Consultant Physician and Medical Director with postgraduate specialization in General Medicine and Co-Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik.',
     publishedContent: {
       heroBadges: [
         { label: 'Consultant Physician', icon: 'stethoscope' },
-        { label: 'Founder & Medical Director', icon: 'building' },
+        { label: 'Co-Founder & Medical Director', icon: 'building' },
         { label: 'General Medicine', icon: 'shield' },
       ],
       shortIntroduction:
-        'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine. He is the Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik. He focuses on comprehensive medical evaluation, evidence-based treatment and the management of acute and chronic medical conditions.',
+        'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine. He is a Co-Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik. He focuses on comprehensive medical evaluation, evidence-based treatment and the management of acute and chronic medical conditions.',
       fullIntroduction: [
         'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine.',
         'With an academic foundation from Grant Government Medical College and Topiwala National Medical College, Mumbai, his clinical practice focuses on comprehensive medical evaluation, evidence-based treatment and management of acute and chronic medical conditions.',
@@ -473,10 +474,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
         'Maintaining patient dignity and confidentiality.',
       ],
       vision: {
-        titlePrefix: "Founder's Vision ",
+        titlePrefix: "Co-Founder's Vision ",
         titleHighlight: 'for UPCHAR PLUS',
         intro:
-          'As the Founder and Medical Director of Upchar PLUS Polyclinic & Diagnostic Centre, Dr. Vinit envisions developing a comprehensive healthcare facility that integrates medical consultation, diagnostic investigations and preventive healthcare.',
+          'As Co-Founder and Medical Director of Upchar PLUS Polyclinic & Diagnostic Centre, Dr. Vinit envisions developing a comprehensive healthcare facility that integrates medical consultation, diagnostic investigations and preventive healthcare.',
         objectives: [
           'Comprehensive physician consultation.',
           'Integrated diagnostic facilities.',
@@ -516,8 +517,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     slugAliases: ['dr-sapana-malgave'],
     displayName: 'Dr. Sapana Malgave (Mahale)',
     fullName: 'Dr. Sapana Malgave (Mahale)',
-    eyebrowLabel: 'CO-FOUNDER • DIRECTOR',
-    designation: 'Co-Founder & Director',
+    eyebrowLabel: 'CEO • DIRECTOR',
+    designation: 'CEO & Director',
     professionalTitle: null,
     qualification: 'MBBS, MD (Radiology)',
     qualificationSummary: 'MBBS, MD (Radiology)',
@@ -527,13 +528,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'founders-board',
     directoryCategory: 'our-doctors',
     profileType: 'founder-director',
-    profileImage: null,
+    profileImage: '/teamphotos/sapana-malgave.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
     sampleDraftContent: {
       heroBadges: [
-        { label: 'Co-Founder & Director', icon: 'building' },
+        { label: 'CEO & Director', icon: 'building' },
         { label: 'Founders & Board of Directors', icon: 'award' },
         { label: 'Management', icon: 'briefcase' },
       ],
@@ -635,7 +636,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'founders-board',
     directoryCategory: 'our-doctors',
     profileType: 'founder-director',
-    profileImage: null,
+    profileImage: '/teamphotos/lalit-mahale.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -717,7 +718,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'executive-administration',
     directoryCategory: 'our-doctors',
     profileType: 'medical-leadership',
-    profileImage: null,
+    profileImage: '/teamphotos/gayatri.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -822,7 +823,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'executive-administration',
     directoryCategory: 'executive-administration',
     profileType: 'executive-leadership',
-    profileImage: null,
+    profileImage: '/teamphotos/jayesh.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -904,7 +905,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'executive-administration',
     directoryCategory: 'executive-administration',
     profileType: 'advisory',
-    profileImage: null,
+    profileImage: '/teamphotos/machindra-bodake.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -963,7 +964,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     showOnAboutPage: false,
     isFeatured: false,
     sortOrder: 6,
-    displayOrder: 6,
+    displayOrder: 7,
     status: 'published',
     profileStatus: 'draft',
     isPublished: false,
@@ -985,7 +986,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'clinical-operations',
     directoryCategory: 'executive-administration',
     profileType: 'clinical-operations',
-    profileImage: null,
+    profileImage: '/teamphotos/pramod-chaudhari.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -1044,7 +1045,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     showOnAboutPage: false,
     isFeatured: false,
     sortOrder: 7,
-    displayOrder: 7,
+    displayOrder: 9,
     status: 'published',
     profileStatus: 'draft',
     isPublished: false,
@@ -1066,7 +1067,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'clinical-operations',
     directoryCategory: 'executive-administration',
     profileType: 'clinical-operations',
-    profileImage: null,
+    profileImage: '/teamphotos/pooja.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -1125,7 +1126,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     showOnAboutPage: false,
     isFeatured: false,
     sortOrder: 8,
-    displayOrder: 8,
+    displayOrder: 6,
     status: 'published',
     profileStatus: 'draft',
     isPublished: false,
@@ -1147,7 +1148,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'clinical-operations',
     directoryCategory: 'executive-administration',
     profileType: 'technical-leadership',
-    profileImage: null,
+    profileImage: '/teamphotos/rahul.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -1206,7 +1207,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     showOnAboutPage: false,
     isFeatured: false,
     sortOrder: 9,
-    displayOrder: 9,
+    displayOrder: 10,
     status: 'published',
     profileStatus: 'draft',
     isPublished: false,
@@ -1228,7 +1229,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'clinical-operations',
     directoryCategory: 'executive-administration',
     profileType: 'digital-operations',
-    profileImage: null,
+    profileImage: '/teamphotos/bhushan.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
@@ -1287,7 +1288,35 @@ export const TEAM_MEMBERS: TeamMember[] = [
     showOnAboutPage: false,
     isFeatured: false,
     sortOrder: 10,
-    displayOrder: 10,
+    displayOrder: 11,
+    status: 'published',
+    profileStatus: 'draft',
+    isPublished: false,
+  },
+
+  {
+    id: 'kaveri-bodake',
+    slug: 'kaveri-bodake',
+    slugAliases: [],
+    displayName: 'Kaveri Bodake',
+    fullName: 'Kaveri Bodake',
+    eyebrowLabel: 'PHARMACY',
+    designation: 'Chief Pharmacist',
+    qualificationSummary: null,
+    department: 'Pharmacy',
+    category: 'clinical-operations',
+    directoryCategory: 'executive-administration',
+    profileType: 'clinical-operations',
+    profileImage: null,
+    imageAlt: null,
+    shortBio: null,
+    publishedContent: null,
+    sampleDraftContent: null,
+    showOnHomepage: false,
+    showOnAboutPage: false,
+    isFeatured: false,
+    sortOrder: 11,
+    displayOrder: 8,
     status: 'published',
     profileStatus: 'draft',
     isPublished: false,
@@ -1335,7 +1364,9 @@ export function getLeadershipDirectoryMembers(
   category: LeadershipDirectoryCategory,
   members: TeamMember[] = TEAM_MEMBERS
 ): TeamMember[] {
-  return getPublishedTeamMembers(members).filter((member) => member.directoryCategory === category);
+  return getPublishedTeamMembers(members)
+    .filter((member) => member.directoryCategory === category)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export function getHomepageLeadershipMembers(members: TeamMember[] = TEAM_MEMBERS): TeamMember[] {
