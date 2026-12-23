@@ -4,7 +4,7 @@ import { getLocalizedHomeServices } from '../config/homeServicesByLang';
 import { HOME_SERVICES_LIST, SERVICE_MOTION } from '../config/homeServicesData';
 import { QUICK_SERVICES } from '../config/siteContent';
 import { ALLOWED_SERVICES } from './appointmentValidation';
-import { resolveDiagnosticAnchorFromPath, resolveServiceIdFromPath } from './routing';
+import { resolveServiceSlugFromPath } from './routing';
 import {
   getAdjacentServiceId,
   getDefaultHomeService,
@@ -63,7 +63,7 @@ test('every service record provides 3 highlights, 3 supporting points, approved 
     );
 
     assert.ok(
-      resolveServiceIdFromPath(service.detailsRoute) || resolveDiagnosticAnchorFromPath(service.detailsRoute),
+      resolveServiceSlugFromPath(service.detailsRoute),
       `detailsRoute "${service.detailsRoute}" must resolve to a service or diagnostic detail`
     );
   }

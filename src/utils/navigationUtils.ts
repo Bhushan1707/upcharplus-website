@@ -5,7 +5,7 @@ import {
 import type { AppRoute } from './routing';
 
 export interface ActiveNavigationState {
-  activeParentId: string;
+  activeParentId: string | null;
   activeChildId: string | null;
 }
 
@@ -81,7 +81,7 @@ export function getActiveNavigationState(
     (item) => item.activeRoutes?.includes(route) || matchesRoutePattern(pathname, item.activeRoutePatterns)
   );
   return {
-    activeParentId: parent?.id ?? 'home',
+    activeParentId: parent?.id ?? null,
     activeChildId: null,
   };
 }

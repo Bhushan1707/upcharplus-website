@@ -14,6 +14,7 @@ import {
   DIAGNOSTICS_ROUTE_PATH,
   FACILITIES_ROUTE_PATH,
   FAQS_ROUTE_PATH,
+  LOCATION_ROUTE_PATH,
   HEALTH_AWARENESS_ROUTE_PATH,
   PACKAGES_ROUTE_PATH,
   PATIENT_INFO_ROUTE_PATH,
@@ -181,7 +182,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <ul className="space-y-3 text-[13.5px] text-[#C2DCD8]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#4CE295] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{clinicLocale.address}</span>
+                <a
+                  href={LOCATION_ROUTE_PATH}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(LOCATION_ROUTE_PATH, '');
+                  }}
+                  className="hover:text-[#5BE69F] transition-colors"
+                >
+                  {clinicLocale.address}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#4CE295] shrink-0" aria-hidden="true" />

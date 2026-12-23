@@ -212,42 +212,6 @@ export function isArticleIndexable(article: HealthArticle): boolean {
   return article.status === 'published' && article.medicallyReviewed && !article.isSamplePreview;
 }
 
-export function buildHealthAwarenessBreadcrumbJsonLd(
-  origin: string,
-  article?: HealthArticle | null
-): Record<string, unknown> {
-  const cleanOrigin = origin.replace(/\/+$/, '') || 'https://upcharplus.com';
-  const itemListElement: Array<Record<string, unknown>> = [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: `${cleanOrigin}/`,
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Health Awareness',
-      item: `${cleanOrigin}/health-awareness`,
-    },
-  ];
-
-  if (article) {
-    itemListElement.push({
-      '@type': 'ListItem',
-      position: 3,
-      name: article.translations.en.title,
-      item: `${cleanOrigin}/health-awareness/${article.slug}`,
-    });
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement,
-  };
-}
-
 /**
  * Emits Schema.org Article structured data ONLY for published, clinically reviewed articles.
  * Never fabricates publication dates, authors, or medical reviewers.

@@ -19,6 +19,7 @@ import {
 } from '../../utils/healthAwarenessUtils';
 import { getHealthArticlePath } from '../../utils/routing';
 import { RevealOnScroll } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface FeaturedArticlesSectionProps {
   featuredArticles: HealthArticle[];
@@ -117,6 +118,7 @@ export const FeaturedArticlesSection: React.FC<FeaturedArticlesSectionProps> = (
                   className="md:col-span-6 group block relative overflow-hidden rounded-[20px] bg-gradient-to-br from-[#E4F6EE] to-[#D4EFE3] aspect-[4/3] md:aspect-auto md:h-full md:min-h-[300px] shadow-[0_12px_30px_rgba(16,43,80,0.08)]"
                 >
                   <img
+                    {...getResponsiveImageProps(currentArticle.featuredImage)}
                     src={currentArticle.featuredImage}
                     alt={localized.imageAlt}
                     referrerPolicy="no-referrer"
@@ -288,6 +290,7 @@ export const FeaturedArticlesSection: React.FC<FeaturedArticlesSectionProps> = (
                         >
                           <div className="w-[74px] h-[56px] rounded-[12px] overflow-hidden bg-[#E5F6EE] shrink-0">
                             <img
+                              {...getResponsiveImageProps(article.featuredImage)}
                               src={article.featuredImage}
                               alt={itemCopy.imageAlt}
                               referrerPolicy="no-referrer"

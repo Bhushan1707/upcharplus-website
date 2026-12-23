@@ -216,8 +216,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     slugAliases: ['dr-vinit-malgave'],
     displayName: 'Dr. Vinit Malgave',
     fullName: 'Dr. Vinit Chandrakant Malgave',
-    eyebrowLabel: 'CO-FOUNDER • MEDICAL DIRECTOR',
-    designation: 'Co-Founder & Medical Director',
+    eyebrowLabel: 'FOUNDER • MEDICAL DIRECTOR',
+    designation: 'Founder and Medical Director',
     professionalTitle: 'Consultant Physician',
     qualification: 'MBBS, MD (Medicine)',
     qualificationSummary: 'MBBS, MD (General Medicine)',
@@ -230,15 +230,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
     profileImage: '/teamphotos/vinit-malgave.webp',
     imageAlt: null,
     shortBio:
-      'Consultant Physician and Medical Director with postgraduate specialization in General Medicine and Co-Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik.',
+      'Consultant Physician and Medical Director with postgraduate specialization in General Medicine and founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik.',
     publishedContent: {
       heroBadges: [
         { label: 'Consultant Physician', icon: 'stethoscope' },
-        { label: 'Co-Founder & Medical Director', icon: 'building' },
+        { label: 'Founder and Medical Director', icon: 'building' },
         { label: 'General Medicine', icon: 'shield' },
       ],
       shortIntroduction:
-        'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine. He is a Co-Founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik. He focuses on comprehensive medical evaluation, evidence-based treatment and the management of acute and chronic medical conditions.',
+        'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine. He is the founder of Upchar PLUS Polyclinic & Diagnostic Centre, Nashik. He focuses on comprehensive medical evaluation, evidence-based treatment and the management of acute and chronic medical conditions.',
       fullIntroduction: [
         'Dr. Vinit Chandrakant Malgave is a Consultant Physician and Medical Director with postgraduate specialization in General Medicine.',
         'With an academic foundation from Grant Government Medical College and Topiwala National Medical College, Mumbai, his clinical practice focuses on comprehensive medical evaluation, evidence-based treatment and management of acute and chronic medical conditions.',
@@ -474,10 +474,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
         'Maintaining patient dignity and confidentiality.',
       ],
       vision: {
-        titlePrefix: "Co-Founder's Vision ",
+        titlePrefix: "Founder's Vision ",
         titleHighlight: 'for UPCHAR PLUS',
         intro:
-          'As Co-Founder and Medical Director of Upchar PLUS Polyclinic & Diagnostic Centre, Dr. Vinit envisions developing a comprehensive healthcare facility that integrates medical consultation, diagnostic investigations and preventive healthcare.',
+          'As founder and medical director of Upchar PLUS Polyclinic & Diagnostic Centre, Dr. Vinit envisions developing a comprehensive healthcare facility that integrates medical consultation, diagnostic investigations and preventive healthcare.',
         objectives: [
           'Comprehensive physician consultation.',
           'Integrated diagnostic facilities.',
@@ -515,10 +515,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'sapana-malgave',
     slug: 'sapana-malgave',
     slugAliases: ['dr-sapana-malgave'],
-    displayName: 'Dr. Sapana Malgave (Mahale)',
+    displayName: 'Dr. Sapana Malgave',
     fullName: 'Dr. Sapana Malgave (Mahale)',
-    eyebrowLabel: 'CEO • DIRECTOR',
-    designation: 'CEO & Director',
+    eyebrowLabel: 'CO-FOUNDER & DIRECTOR – RADIOLOGY AND FINANCE • CEO',
+    designation: 'Co-founder & Director – Radiology and Finance · CEO',
     professionalTitle: null,
     qualification: 'MBBS, MD (Radiology)',
     qualificationSummary: 'MBBS, MD (Radiology)',
@@ -534,7 +534,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     publishedContent: null,
     sampleDraftContent: {
       heroBadges: [
-        { label: 'CEO & Director', icon: 'building' },
+        { label: 'Co-founder & Director – Radiology and Finance · CEO', icon: 'building' },
         { label: 'Founders & Board of Directors', icon: 'award' },
         { label: 'Management', icon: 'briefcase' },
       ],
@@ -625,8 +625,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     slugAliases: ['dr-lalit-mahale'],
     displayName: 'Dr. Lalit Mahale',
     fullName: 'Dr. Lalit Mahale',
-    eyebrowLabel: 'ASSOCIATE DIRECTOR • BOARD OF DIRECTORS',
-    designation: 'Associate Director',
+    eyebrowLabel: 'ASSOCIATE DIRECTOR – CLINICAL & BUSINESS DEVELOPMENT',
+    designation: 'Associate Director – Clinical & Business Development',
     professionalTitle: null,
     qualification: 'BAMS',
     qualificationSummary: 'BAMS',
@@ -642,7 +642,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     publishedContent: null,
     sampleDraftContent: {
       heroBadges: [
-        { label: 'Associate Director', icon: 'building' },
+        { label: 'Associate Director – Clinical & Business Development', icon: 'building' },
         { label: 'Founders & Board of Directors', icon: 'award' },
         { label: 'Management', icon: 'briefcase' },
       ],
@@ -702,15 +702,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
     isPublished: false,
   },
 
-  // 4. Dr. Gayatri — Draft
+  // 4. Dr. Gayatri Mahale — Draft
   {
     id: 'gayatri',
     slug: 'gayatri',
     slugAliases: ['dr-gayatri'],
-    displayName: 'Dr. Gayatri',
-    fullName: 'Dr. Gayatri',
-    eyebrowLabel: 'CHIEF MEDICAL OFFICER • MEDICAL ADMINISTRATION',
-    designation: 'Chief Medical Officer',
+    displayName: 'Dr. Gayatri Mahale',
+    fullName: 'Dr. Gayatri Mahale',
+    eyebrowLabel: 'HEAD – MEDICAL SERVICES',
+    designation: 'Head – Medical Services',
     professionalTitle: null,
     qualificationSummary: null,
     department: 'Medical Administration',
@@ -724,13 +724,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     publishedContent: null,
     sampleDraftContent: {
       heroBadges: [
-        { label: 'Chief Medical Officer', icon: 'shield' },
+        { label: 'Head – Medical Services', icon: 'shield' },
         { label: 'Medical Administration', icon: 'building' },
       ],
       shortIntroduction:
-        'Dr. Gayatri is associated with the medical leadership structure of Upchar PLUS, supporting medical administration and clinical coordination.',
+        'Dr. Gayatri Mahale is associated with the medical leadership structure of Upchar PLUS, supporting medical administration and clinical coordination.',
       fullIntroduction: [
-        'Dr. Gayatri is associated with the medical leadership structure of Upchar PLUS, supporting medical administration and clinical coordination.',
+        'Dr. Gayatri Mahale is associated with the medical leadership structure of Upchar PLUS, supporting medical administration and clinical coordination.',
         'This leadership position focuses on organized clinical workflows, protocol alignment and smooth coordination between consultation and diagnostic teams.',
       ],
       roleOverview:
@@ -807,15 +807,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
     isPublished: false,
   },
 
-  // 5. Mr. Jayesh — Draft
+  // 5. Mr. Jayesh Gurav — Draft
   {
     id: 'jayesh',
     slug: 'jayesh',
     slugAliases: ['mr-jayesh'],
-    displayName: 'Mr. Jayesh',
-    fullName: 'Mr. Jayesh',
-    eyebrowLabel: 'CHIEF OPERATING OFFICER • OPERATIONS',
-    designation: 'Chief Operating Officer',
+    displayName: 'Mr. Jayesh Gurav',
+    fullName: 'Mr. Jayesh Gurav',
+    eyebrowLabel: 'MANAGER • OPERATIONS',
+    designation: 'Manager',
     professionalTitle: null,
     qualificationSummary: null,
     department: 'Operations',
@@ -829,15 +829,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
     publishedContent: null,
     sampleDraftContent: {
       heroBadges: [
-        { label: 'Chief Operating Officer', icon: 'briefcase' },
+        { label: 'Manager', icon: 'briefcase' },
         { label: 'Executive Leadership', icon: 'building' },
         { label: 'Operations', icon: 'shield' },
       ],
       shortIntroduction:
-        'Mr. Jayesh is part of the executive leadership team, supporting the operational coordination and organizational management of Upchar PLUS.',
+        'Mr. Jayesh Gurav supports operational coordination and organizational management at Upchar PLUS.',
       fullIntroduction: [
-        'Mr. Jayesh is part of the executive leadership team, supporting the operational coordination and organizational management of Upchar PLUS.',
-        'This executive role focuses on day-to-day operational readiness, cross-department coordination and maintaining efficient, organized healthcare centre processes.',
+        'Mr. Jayesh Gurav supports operational coordination and organizational management at Upchar PLUS.',
+        'This role focuses on day-to-day operational readiness, cross-department coordination and maintaining efficient, organized healthcare centre processes.',
       ],
       roleOverview:
         'Sample role overview for layout preview: oversees operational coordination, resource planning and smooth cross-functional execution across the healthcare centre.',
@@ -1415,45 +1415,6 @@ export function getRelatedTeamMembers(
   return [...sameCategory, ...others].slice(0, limit);
 }
 
-export function buildPersonJsonLd(
-  member: TeamMember,
-  origin: string
-): Record<string, unknown> {
-  const cleanOrigin = origin.replace(/\/+$/, '');
-  const data: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': member.profileType === 'founder-doctor' ? 'Physician' : 'Person',
-    name: member.fullName,
-    jobTitle: member.designation,
-    url: `${cleanOrigin}/our-team/${member.slug}`,
-    worksFor: {
-      '@type': 'MedicalClinic',
-      name: 'Upchar PLUS Polyclinic & Diagnostic Centre',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress:
-          'Shop No. 1, 2 & 3, Ground Floor, Shri Sai Krupa Residency, Mhasrul–Peth Link Road, Mhasrul',
-        addressLocality: 'Nashik',
-        addressRegion: 'Maharashtra',
-        postalCode: '422003',
-        addressCountry: 'IN',
-      },
-    },
-  };
-
-  if (member.isPublished && member.shortBio) {
-    data.description = member.shortBio;
-  }
-
-  if (member.profileImage) {
-    data.image = member.profileImage.startsWith('http')
-      ? member.profileImage
-      : `${cleanOrigin}${member.profileImage}`;
-  }
-
-  return data;
-}
-
 export interface TeamLocaleContent {
   langLabel: string;
   organizationName: string;
@@ -1539,7 +1500,7 @@ export const TEAM_CONTENT_BY_LANG: Record<TeamLanguage, TeamLocaleContent> = {
       subtitle:
         'United by a shared vision of professional, ethical and patient-centred healthcare.',
       imageAlt:
-        'Sunlit modern healthcare administration meeting room at Upchar PLUS with natural oak table and frosted glass partitions',
+        'Sunlit modern healthcare administration meeting room with natural oak table and frosted glass partitions',
     },
     intro: {
       headingPrefix: 'Working Together for ',

@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, Target } from 'lucide-react';
 import type { ProfileVisionConfig } from '../../../config/teamData';
 import { TEAM_IMAGES } from '../../../config/teamAssets';
+import { getResponsiveImageProps } from '../../MedicalVisuals';
 
 interface VisionSectionProps {
   vision: ProfileVisionConfig | null;
@@ -24,6 +25,7 @@ export const VisionSection: React.FC<VisionSectionProps> = ({ vision }) => {
             className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] select-none lg:block"
           >
             <img
+              {...getResponsiveImageProps(TEAM_IMAGES.ctaStethoscope)}
               src={TEAM_IMAGES.ctaStethoscope}
               alt=""
               loading="lazy"

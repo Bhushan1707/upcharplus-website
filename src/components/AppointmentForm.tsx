@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -31,6 +31,7 @@ import {
   validateAppointmentInput,
   type AppointmentValidationErrors,
 } from '../utils/appointmentValidation';
+import { trackEvent } from '../utils/analytics';
 
 export interface AppointmentServiceSelection {
   service: string;
@@ -216,6 +217,8 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
   const [successData, setSuccessData] = useState<SubmissionSuccess | null>(null);
   const [lastFingerprint, setLastFingerprint] = useState<string | null>(null);
 
+  const hasStartedRef = useRef(false);
+
   const minDate = getTodayIsoDate();
   const types = APPOINTMENT_TYPES.map(({ value }) => ({ value, label: copy.appointmentTypes[value] }));
   const departments = APPOINTMENT_DEPARTMENTS.map(({ value }) => ({ value, label: copy.departments[value] }));
@@ -241,6 +244,12 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
     setServerError(null);
     setSuccessData(null);
   }, [serviceSelection]);
+
+  const handleFormStart = () => {
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    trackEvent('appointment_form_start');
+  };
 
   const handleFieldChange = (field: keyof typeof formData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -303,6 +312,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
         return;
       }
 
+      trackEvent('appointment_submit');
       const request = validation.normalized;
       setLastFingerprint(fingerprint);
       setSuccessData({
@@ -390,7 +400,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} onChange={handleFormStart} noValidate>
           <fieldset disabled={submitting} className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
             {/* Field 1: Full Name */}
             <div data-form-row>

@@ -9,6 +9,7 @@ import {
 import { PACKAGES_ROUTE_PATH } from '../../utils/routing';
 import { RevealOnScroll } from '../motion/MotionPrimitives';
 import { ScreeningFocusIcon } from './HealthAwarenessIcons';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface PreventiveHealthScreeningProps {
   language: SiteLanguage;
@@ -33,6 +34,8 @@ export const PreventiveHealthScreening: React.FC<PreventiveHealthScreeningProps>
               {/* Left 36% -> ~4.5 cols (5 cols on lg): Clinical checklist & stethoscope photo */}
               <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[300px] lg:min-h-[350px] bg-gradient-to-br from-[#E4F6EE] to-[#D4EFE3]">
                 <img
+                  {...getResponsiveImageProps(HEALTH_AWARENESS_ASSETS.preventiveChecklistDesk)}
+                  loading="lazy"
                   src={HEALTH_AWARENESS_ASSETS.preventiveChecklistDesk}
                   alt={copy.imageAlt}
                   referrerPolicy="no-referrer"

@@ -1146,7 +1146,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'प्रतिबंधात्मक तपासणी आणि क्लिनिकल निरीक्षणास सहाय्य करण्यासाठी सुसंघटित पॅथॉलॉजी आणि नियमित रक्त तपासण्या.',
           availability: 'operational',
-          detailHref: '/diagnostics/laboratory',
+          detailHref: '/services/pathology-lab',
           imageKey: 'diagLab',
           imageAlt: 'प्रयोगशाळा उपकरणांजवळ लेबल केलेल्या रक्त तपासणी नळ्या हाताळणारे पॅथॉलॉजी तज्ञ',
           imagePosition: 'center center',
@@ -1157,7 +1157,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'वैद्यकीय आवश्यकतेनुसार अंतर्गत अवयवांच्या मूल्यांकनास सहाय्य करण्यासाठी नॉन-इनव्हेसिव्ह अल्ट्रासाऊंड इमेजिंग तपासण्या.',
           availability: 'operational',
-          detailHref: '/diagnostics/ultrasonography',
+          detailHref: '/services/ultrasonography',
           imageKey: 'diagUsg',
           imageAlt: 'उपचार PLUS येथील आधुनिक अल्ट्रासोनोग्राफी कन्सोल आणि तपासणी कक्ष',
           imagePosition: 'center center',
@@ -1168,7 +1168,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'छाती, ऑर्थोपेडिक आणि सामान्य निदान मूल्यांकनास मदत करण्यासाठी एक्स-रे इमेजिंग.',
           availability: 'operational',
-          detailHref: '/diagnostics/x-ray',
+          detailHref: '/services/x-ray',
           imageKey: 'diagXray',
           imageAlt: 'निदान इमेजिंगसाठी सज्ज आधुनिक एक्स-रे रेडिओग्राफी सुइट',
           imagePosition: 'center center',
@@ -1179,7 +1179,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'हृदय व रक्तवाहिन्यांच्या मूल्यांकनास सहाय्य करणारी हृदय विद्युत ताल नोंदणी आणि अल्ट्रासाऊंड हृदय तपासणी.',
           availability: 'planned',
-          detailHref: '/diagnostics/ecg',
+          detailHref: '/services/ecg',
           imageKey: 'diagEcgEcho',
           imageAlt: '2D इकोकार्डिओग्राफी हृदय अल्ट्रासाऊंड मॉनिटर आणि निदान ट्रान्सड्यूसर',
           imagePosition: 'center center',
@@ -1190,7 +1190,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'फुफ्फुसांची क्षमता मोजण्यासाठी आणि श्वसनमार्ग आरोग्य मूल्यांकनात मदत करण्यासाठी श्वसन स्पायरोमेट्री तपासणी.',
           availability: 'planned',
-          detailHref: '/diagnostics/pft',
+          detailHref: '/services/pulmonary-function-test',
           imageKey: 'diagPft',
           imageAlt: 'पल्मोनरी फंक्शन टेस्ट स्पायरोमीटर आणि श्वसन निदान चार्ट डिस्प्ले',
           imagePosition: 'center center',
@@ -2088,7 +2088,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'निवारक स्क्रीनिंग और नैदानिक निगरानी का समर्थन करने के लिए सुव्यवस्थित पैथोलॉजी और नियमित रक्त जांच.',
           availability: 'operational',
-          detailHref: '/diagnostics/laboratory',
+          detailHref: '/services/pathology-lab',
           imageKey: 'diagLab',
           imageAlt: 'प्रयोगशाला उपकरणों के पास लेबल की गई रक्त जांच ट्यूब संभालते पैथोलॉजी विशेषज्ञ',
           imagePosition: 'center center',
@@ -2099,7 +2099,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'चिकित्सकीय रूप से संकेतित आंतरिक अंग मूल्यांकन का समर्थन करने के लिए नॉन-इनवेसिव अल्ट्रासाउंड इमेजिंग परीक्षण.',
           availability: 'operational',
-          detailHref: '/diagnostics/ultrasonography',
+          detailHref: '/services/ultrasonography',
           imageKey: 'diagUsg',
           imageAlt: 'उपचार PLUS में आधुनिक अल्ट्रासोनोग्राफी कंसोल और जांच कक्ष',
           imagePosition: 'center center',
@@ -2110,7 +2110,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'छाती, ऑर्थोपेडिक और सामान्य डायग्नोस्टिक मूल्यांकन में सहायता के लिए एक्स-रे इमेजिंग.',
           availability: 'operational',
-          detailHref: '/diagnostics/x-ray',
+          detailHref: '/services/x-ray',
           imageKey: 'diagXray',
           imageAlt: 'डायग्नोस्टिक इमेजिंग के लिए तैयार आधुनिक एक्स-रे रेडियोग्राफी सुइट',
           imagePosition: 'center center',
@@ -2121,7 +2121,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'हृदय मूल्यांकन का समर्थन करने वाली कार्डियक इलेक्ट्रिकल रिदम रिकॉर्डिंग और अल्ट्रासाउंड हृदय मूल्यांकन.',
           availability: 'planned',
-          detailHref: '/diagnostics/ecg',
+          detailHref: '/services/ecg',
           imageKey: 'diagEcgEcho',
           imageAlt: '2D इकोकार्डियोग्राफी कार्डियक अल्ट्रासाउंड मॉनिटर और डायग्नोस्टिक ट्रांसड्यूसर',
           imagePosition: 'center center',
@@ -2132,7 +2132,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT_BY_LANG: Record<
           description:
             'फेफड़ों की क्षमता मापने और वायुमार्ग स्वास्थ्य मूल्यांकन में सहायता के लिए श्वसन स्पायरोमेट्री मूल्यांकन.',
           availability: 'planned',
-          detailHref: '/diagnostics/pft',
+          detailHref: '/services/pulmonary-function-test',
           imageKey: 'diagPft',
           imageAlt: 'पल्मोनरी फंक्शन टेस्ट स्पायरोमीटर और श्वसन डायग्नोस्टिक चार्ट डिस्प्ले',
           imagePosition: 'center center',

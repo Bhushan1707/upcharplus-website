@@ -14,18 +14,18 @@ import { ServicesCTA } from './ServicesCTA';
 import { ServiceDetailModal, type ServicesModalItem } from './ServiceDetailModal';
 
 interface ServicesPageProps {
-  initialServiceId?: string | null;
   onNavigateHome: () => void;
   onContactUs: () => void;
+  onNavigate: (href: string, id: string) => void;
 }
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({
-  initialServiceId = null,
   onNavigateHome,
   onContactUs,
+  onNavigate,
 }) => {
   const { language } = useLanguage();
-  const [activeServiceId, setActiveServiceId] = useState<string | null>(initialServiceId);
+  const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
   const [modalItem, setModalItem] = useState<ServicesModalItem>(null);
   const content = SERVICES_CONTENT_BY_LANG[language];
 
@@ -37,21 +37,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     }
     return () => window.clearTimeout(timer);
   }, [language]);
-
-  // If user landed directly on a service/diagnostic sub-route, focus that service card and open its details
-  useEffect(() => {
-    if (!initialServiceId) return;
-    const matched = content.services.find((s) => s.id === initialServiceId);
-    if (!matched) return;
-    setActiveServiceId(matched.id);
-    const timer = window.setTimeout(() => {
-      scrollToSection(`#service-${matched.id}`);
-      setModalItem({ kind: 'service', item: matched });
-    }, 180);
-    return () => window.clearTimeout(timer);
-    // Only respond to initial route sub-path changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialServiceId]);
 
   const handleSelectShortcut = useCallback((serviceId: string) => {
     setActiveServiceId(serviceId);
@@ -90,6 +75,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         heading={content.grid}
         services={content.services}
         highlightedServiceId={activeServiceId}
+        onNavigate={onNavigate}
         onViewDetails={(service) => {
           setActiveServiceId(service.id);
           setModalItem({ kind: 'service', item: service });
@@ -97,7 +83,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       />
 
       {/* Section 05: General Medicine & Ongoing Care (All 11 Official Areas) */}
-      <GeneralMedicineCare content={content.ongoingCare} />
+      <GeneralMedicineCare content={content.ongoingCare} onNavigate={onNavigate} />
 
       {/* Section 06: Why Choose Upchar PLUS for Services? (6 Official Features) */}
       <WhyChooseServices content={content.whyChoose} />

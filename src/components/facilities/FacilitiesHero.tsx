@@ -206,7 +206,7 @@ export const FacilitiesHero: React.FC<FacilitiesHeroProps> = ({
                 <span data-fh-heading-line className="heading-line">
                   {hero.headingLine1}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-fh-heading-line className="heading-line text-[#079B55]">
                   {hero.headingLine2}

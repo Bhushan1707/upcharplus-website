@@ -196,7 +196,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 <ClinicImage
                   src={SITE_IMAGES.heroReception}
-                  alt="Upchar PLUS Polyclinic and Diagnostic Center modern luxury wooden reception desk and sunlit lobby"
+                  alt="Bright clinic reception with a wooden desk and waiting area"
                   eager
                   className="w-full h-full object-cover"
                   objectPosition="center 52%"
@@ -247,20 +247,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* LEFT CONTENT COLUMN (~40% desktop width, vertically centered above the glass panel) */}
           <div className="order-1 lg:order-none relative z-20 upchar-container lg:h-full flex items-center">
             <div className="w-full lg:w-[42%] xl:w-[41%] lg:pb-12">
-              {/* Introductory Label with green accent rule matching reference */}
+              {/* Page heading with green accent rule */}
               <div
                 data-hero-eyebrow
                 className="inline-flex items-center gap-3 mb-3.5"
               >
                 <span className="w-6 h-[2px] rounded-full bg-[#009747]" aria-hidden="true" />
-                <span className="text-[12.5px] md:text-[13.5px] font-bold tracking-[0.18em] text-[#09254A] uppercase">
+                <h1 className="font-heading text-[14px] md:text-[15px] font-bold leading-snug tracking-[0.01em] text-[#09254A]">
                   {hero.eyebrow}
-                </span>
+                </h1>
               </div>
 
-              {/* Main Display Heading */}
+              {/* Tagline */}
               <AnimatedHeading
-                as="h1"
+                as="p"
                 immediate
                 delay={0.14}
                 className="font-heading text-[38px] sm:text-[48px] lg:text-[52px] xl:text-[62px] 2xl:text-[72px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#09254A]"

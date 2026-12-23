@@ -189,7 +189,7 @@ export const WhoWeAre: React.FC<WhoWeAreProps> = ({ content }) => {
                 <span data-who-heading-line className="heading-line">
                   {content.headingPrefix}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-who-heading-line className="heading-line text-[#009747]">
                   {content.headingHighlight}

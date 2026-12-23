@@ -341,7 +341,7 @@ export const LeadershipPreviewSection: React.FC<LeadershipPreviewSectionProps> =
                 <span data-hl-heading-line className="heading-line">
                   {copy.headingLine1}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-hl-heading-line className="heading-line">
                   <span>{copy.headingLine2Prefix}</span>

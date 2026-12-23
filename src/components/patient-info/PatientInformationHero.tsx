@@ -9,6 +9,7 @@ import {
 import { HOME_ROUTE_PATH } from '../../utils/routing';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
 import { HealthCrossHeartTileIcon } from './PatientInfoIcons';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface PatientInformationHeroProps {
   breadcrumb: PatientInfoLocaleContent['breadcrumb'];
@@ -184,7 +185,7 @@ export const PatientInformationHero: React.FC<PatientInformationHeroProps> = ({
                 <span data-hero-line className="heading-line">
                   {content.headingLine1}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-hero-line className="heading-line text-[#00984F]">
                   {content.headingLine2}
@@ -228,6 +229,7 @@ export const PatientInformationHero: React.FC<PatientInformationHeroProps> = ({
               >
                 <img
                   data-hero-photo-img
+                  {...getResponsiveImageProps(PATIENT_INFO_ASSETS.heroConsult)}
                   src={PATIENT_INFO_ASSETS.heroConsult}
                   alt={content.imageAlt}
                   referrerPolicy="no-referrer"

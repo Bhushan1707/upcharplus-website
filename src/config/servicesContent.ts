@@ -297,7 +297,7 @@ const EN_SERVICES: MedicalService[] = [
     ],
     regulatoryNote:
       'All ultrasonography examinations are performed strictly based on clinical indication and are subject to applicable statutory registrations and regulatory requirements.',
-    route: '/diagnostics/ultrasonography',
+    route: '/services/ultrasonography',
     status: 'pending-approval',
     displayOnHomepage: true,
     sortOrder: 2,
@@ -326,7 +326,7 @@ const EN_SERVICES: MedicalService[] = [
     ],
     regulatoryNote:
       'Specific test availability and reporting schedules are confirmed at the reception desk based on the clinical test requested.',
-    route: '/diagnostics/laboratory',
+    route: '/services/pathology-lab',
     status: 'available',
     displayOnHomepage: true,
     sortOrder: 3,
@@ -353,7 +353,7 @@ const EN_SERVICES: MedicalService[] = [
     ],
     regulatoryNote:
       'X-ray imaging services operate subject to clinical indication, physician advice and applicable regulatory approvals.',
-    route: '/diagnostics/x-ray',
+    route: '/services/x-ray',
     status: 'pending-approval',
     displayOnHomepage: true,
     sortOrder: 4,
@@ -378,7 +378,7 @@ const EN_SERVICES: MedicalService[] = [
       'Evaluation of heart rhythm and rate patterns',
       'Support for routine cardiac assessment and pre-consultation review',
     ],
-    route: '/diagnostics/ecg',
+    route: '/services/ecg',
     status: 'available',
     displayOnHomepage: true,
     sortOrder: 5,
@@ -410,7 +410,7 @@ const EN_SERVICES: MedicalService[] = [
     ],
     regulatoryNote:
       '2D Echocardiography is performed according to clinical indication, specialist availability and applicable regulatory approvals.',
-    route: '/diagnostics/2d-echocardiography',
+    route: '/services/2d-echocardiography',
     status: 'pending-approval',
     displayOnHomepage: true,
     sortOrder: 6,
@@ -435,7 +435,7 @@ const EN_SERVICES: MedicalService[] = [
       'Support for clinical evaluation of persistent cough or breathlessness',
       'Ongoing respiratory monitoring for asthma and COPD as advised by your doctor',
     ],
-    route: '/diagnostics/pft',
+    route: '/services/pulmonary-function-test',
     status: 'available',
     displayOnHomepage: true,
     sortOrder: 7,
@@ -488,7 +488,7 @@ const EN_SERVICES: MedicalService[] = [
     ],
     regulatoryNote:
       'Day-care is a planned outpatient facility subject to clinical suitability and operational availability. Upchar PLUS does not provide inpatient admission, ICU, emergency department or 24-hour monitoring services.',
-    route: '/services/day-care',
+    route: '/services/daycare',
     status: 'planned',
     displayOnHomepage: true,
     sortOrder: 9,

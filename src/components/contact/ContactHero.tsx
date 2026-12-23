@@ -231,7 +231,7 @@ export const ContactHero: React.FC<ContactHeroProps> = ({
                 <span data-ch-heading-line className="heading-line">
                   {hero.headingLine1}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-ch-heading-line className="heading-line text-[#079B50]">
                   {hero.headingLine2}

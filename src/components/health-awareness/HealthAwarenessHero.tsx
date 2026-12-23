@@ -8,6 +8,7 @@ import {
 } from '../../config/healthAwarenessData';
 import { HOME_ROUTE_PATH } from '../../utils/routing';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface HealthAwarenessHeroProps {
   breadcrumb: HealthAwarenessLocaleCopy['breadcrumb'];
@@ -158,7 +159,7 @@ export const HealthAwarenessHero: React.FC<HealthAwarenessHeroProps> = ({
                 <span data-ha-line className="heading-line">
                   {content.headingNavy}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-ha-line className="heading-line">
                   {content.headingLine2Navy ? (
@@ -193,6 +194,7 @@ export const HealthAwarenessHero: React.FC<HealthAwarenessHeroProps> = ({
               >
                 <img
                   data-ha-photo-img
+                  {...getResponsiveImageProps(HEALTH_AWARENESS_ASSETS.heroHeartStethoscope)}
                   src={HEALTH_AWARENESS_ASSETS.heroHeartStethoscope}
                   alt={content.imageAlt}
                   referrerPolicy="no-referrer"

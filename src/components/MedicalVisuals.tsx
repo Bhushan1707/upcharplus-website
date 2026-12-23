@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
 import { Stethoscope } from 'lucide-react';
 
+const RESPONSIVE_IMAGE = /\/([a-z0-9_]+_\d{13})(?:-[\w-]{8})?\.webp$/;
+
+/**
+ * Photos in src/assets/images have an 800px copy in public/images/800 for phones,
+ * found by file name because some photo URLs carry a build hash and some do not.
+ */
+export function getResponsiveImageProps(src: string): { srcSet?: string; sizes?: string } {
+  const name = src.match(RESPONSIVE_IMAGE)?.[1];
+  if (!name) return {};
+  return {
+    srcSet: `/images/800/${name}.webp 800w, ${src} 1376w`,
+    sizes: '(max-width: 767px) 65vw, 100vw',
+  };
+}
+
 interface ClinicImageProps {
   src: string;
   alt: string;
@@ -35,10 +50,12 @@ export const ClinicImage: React.FC<ClinicImageProps> = ({
 
   return (
     <img
+      {...getResponsiveImageProps(src)}
       src={src}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
-      decoding={eager ? 'sync' : 'async'}
+      fetchPriority={eager ? 'high' : undefined}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

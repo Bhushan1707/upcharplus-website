@@ -17,76 +17,69 @@ import {
   PATIENT_INFO_ROUTE_PATH,
   SERVICES_ROUTE_PATH,
   TEAM_ROUTE_PATH,
-  applyRouteMetadata,
-  getCanonicalPath,
-  resolveAppRoute,
-  resolveDiagnosticAnchorFromPath,
-  resolveHealthArticleSlugFromPath,
-  resolveServiceIdFromPath,
-  resolveTeamMemberSlugFromPath,
-  type AppRoute,
+  getHealthArticlePath,
+  getTeamMemberPath,
+  resolvePageLocation,
+  type PageLocation,
 } from './utils/routing';
-import { mapHomepageArticleToAwarenessSlug } from './utils/healthAwarenessUtils';
-import { getDefaultHomeService, resolveServiceIdFromQuickValue } from './utils/homeServicesUtils';
+import { applyHead } from './seo/head';
+import { LoadedPage, loadPage } from './pageLoader';
+import { installLinkClickTracking, trackPageView } from './utils/analytics';
+import { finishEntranceAnimations } from './utils/hydration';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { InteractiveServicesSection } from './components/services-explorer/InteractiveServicesSection';
-import { AnimatedMarquee } from './components/AnimatedMarquee';
-import { WhyChooseUs } from './components/WhyChooseUs';
-import { LeadershipPreviewSection } from './components/LeadershipPreviewSection';
-import { FacilitiesSection } from './components/FacilitiesSection';
-import { HealthPackages } from './components/HealthPackages';
 import type { AppointmentServiceSelection } from './components/AppointmentForm';
-import { FAQSection } from './components/FAQSection';
-import { HealthAwareness } from './components/HealthAwareness';
 import { Footer } from './components/Footer';
 import { InfoModal, type ModalState } from './components/InfoModal';
-import { AboutPage } from './components/about/AboutPage';
-import { ServicesPage } from './components/services/ServicesPage';
-import { DiagnosticsPage } from './components/diagnostics/DiagnosticsPage';
-import { FacilitiesPage } from './components/facilities/FacilitiesPage';
-import { HealthPackagesPage } from './components/packages/HealthPackagesPage';
-import { FaqPage } from './components/faq/FaqPage';
-import { ContactPage } from './components/contact/ContactPage';
-import { LeadershipPage } from './components/team/LeadershipPage';
-import { TeamMemberProfilePage } from './components/team/TeamMemberProfilePage';
-import { PatientInformationPage } from './components/patient-info/PatientInformationPage';
-import { HealthAwarenessPage } from './components/health-awareness/HealthAwarenessPage';
-import { HealthArticleDetailPage } from './components/health-awareness/HealthArticleDetailPage';
 
-function AppShell() {
+/** Navigation ids and homepage anchors that open a dedicated page. */
+const PAGE_PATH_BY_ID: Record<string, string> = {
+  home: HOME_ROUTE_PATH,
+  about: ABOUT_ROUTE_PATH,
+  'about-us': ABOUT_ROUTE_PATH,
+  leadership: TEAM_ROUTE_PATH,
+  services: SERVICES_ROUTE_PATH,
+  'medical-services': SERVICES_ROUTE_PATH,
+  diagnostics: DIAGNOSTICS_ROUTE_PATH,
+  facilities: FACILITIES_ROUTE_PATH,
+  packages: PACKAGES_ROUTE_PATH,
+  'health-packages': PACKAGES_ROUTE_PATH,
+  'patient-information': PATIENT_INFO_ROUTE_PATH,
+  'health-awareness': HEALTH_AWARENESS_ROUTE_PATH,
+  faqs: FAQS_ROUTE_PATH,
+  contact: CONTACT_ROUTE_PATH,
+};
+
+interface AppProps {
+  /** Set by the prerenderer. The browser reads window.location. */
+  initialPath?: string;
+}
+
+function getBrowserPath(): string {
+  return typeof window !== 'undefined' ? window.location.pathname : HOME_ROUTE_PATH;
+}
+
+function AppShell({ initialPath }: AppProps) {
   const { language } = useLanguage();
-  const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? resolveAppRoute(window.location.pathname) : 'home'
+  const [location, setLocation] = useState<PageLocation>(() =>
+    resolvePageLocation(initialPath ?? getBrowserPath())
   );
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : HOME_ROUTE_PATH
-  );
-  const [initialServiceId, setInitialServiceId] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? resolveServiceIdFromPath(window.location.pathname) : null
-  );
-  const [initialDiagnosticAnchor, setInitialDiagnosticAnchor] = useState<string | null>(() =>
-    typeof window !== 'undefined'
-      ? resolveDiagnosticAnchorFromPath(window.location.pathname) ||
-        (window.location.hash ? window.location.hash.replace(/^#/, '') : null)
-      : null
-  );
-  const [teamMemberSlug, setTeamMemberSlug] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? resolveTeamMemberSlugFromPath(window.location.pathname) : null
-  );
-  const [healthArticleSlug, setHealthArticleSlug] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? resolveHealthArticleSlugFromPath(window.location.pathname) : null
-  );
+  const [diagnosticAnchor, setDiagnosticAnchor] = useState<string | null>(null);
   const [initialPackageService, setInitialPackageService] = useState<string>();
-  const [homeServiceId, setHomeServiceId] = useState(() => getDefaultHomeService().id);
+  const [appointmentOpen, setAppointmentOpen] = useState(false);
   const [appointmentServiceSelection, setAppointmentServiceSelection] = useState<AppointmentServiceSelection>();
   const [modal, setModal] = useState<ModalState>(null);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const pendingScrollHrefRef = useRef<string | null>(null);
+  const navigationIdRef = useRef(0);
+  const isFirstRenderRef = useRef(true);
+  const { route, slug } = location;
 
+  // Translated text changes the page height. The first render is covered by the refreshes below.
+  const shownLanguageRef = useRef(language);
   useEffect(() => {
+    if (shownLanguageRef.current === language) return;
+    shownLanguageRef.current = language;
     const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => window.cancelAnimationFrame(frame);
   }, [language]);
@@ -107,199 +100,105 @@ function AppShell() {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(refreshTriggers);
     }
-    window.addEventListener('load', refreshTriggers);
+    // ScrollTrigger refreshes itself on window load
 
-    return () => {
-      window.removeEventListener('load', refreshTriggers);
-      cleanupSmooth();
-    };
+    return cleanupSmooth;
   }, []);
 
-  // Keep canonical paths and browser Back/Forward synchronized
   useEffect(() => {
-    const currentResolved = resolveAppRoute(window.location.pathname);
-    const currentSlug = resolveTeamMemberSlugFromPath(window.location.pathname);
-    const currentArticleSlug = resolveHealthArticleSlugFromPath(window.location.pathname);
-    const currentDiagAnchor = resolveDiagnosticAnchorFromPath(window.location.pathname);
-    const canonical = getCanonicalPath(currentResolved, currentSlug, currentArticleSlug);
-    if (
-      window.location.pathname !== canonical &&
-      (currentResolved === 'about' ||
-        currentResolved === 'facilities' ||
-        currentResolved === 'packages' ||
-        currentResolved === 'patient-info' ||
-        currentResolved === 'health-awareness' ||
-        currentResolved === 'health-article' ||
-        currentResolved === 'faqs' ||
-        currentResolved === 'contact' ||
-        currentResolved === 'team' ||
-        currentResolved === 'team-member' ||
-        (currentResolved === 'diagnostics' && !currentDiagAnchor && window.location.pathname !== '/diagnostic-centre') ||
-        (currentResolved === 'services' && !resolveServiceIdFromPath(window.location.pathname)))
-    ) {
-      const targetWithSearch =
-        currentResolved === 'health-awareness' && window.location.search
-          ? `${canonical}${window.location.search}`
-          : canonical;
-      window.history.replaceState(
-        { route: currentResolved, slug: currentSlug, articleSlug: currentArticleSlug },
-        '',
-        targetWithSearch
-      );
-      setCurrentPath(canonical);
+    finishEntranceAnimations();
+    return installLinkClickTracking();
+  }, []);
+
+  /** Loads the page chunk, then swaps the page. A newer navigation cancels an older one. */
+  const showLocation = useCallback(async (next: PageLocation, onShown: () => void) => {
+    const navigationId = ++navigationIdRef.current;
+    try {
+      await loadPage(next.route);
+    } catch {
+      // The chunk is gone after a new deployment, so fetch the page itself
+      window.location.reload();
+      return;
+    }
+    if (navigationId !== navigationIdRef.current) return;
+    onShown();
+    setLocation(next);
+    scrollToTopImmediate();
+  }, []);
+
+  // Correct old aliases in the address bar and follow browser Back/Forward
+  useEffect(() => {
+    const current = resolvePageLocation(window.location.pathname);
+    if (current.route !== 'not-found' && window.location.pathname !== current.path) {
+      window.history.replaceState(null, '', current.path + window.location.search + window.location.hash);
     }
 
     const onPopState = () => {
-      const nextRoute = resolveAppRoute(window.location.pathname);
-      const nextSlug = resolveTeamMemberSlugFromPath(window.location.pathname);
-      const nextArticleSlug = resolveHealthArticleSlugFromPath(window.location.pathname);
-      const nextDiagAnchor =
-        resolveDiagnosticAnchorFromPath(window.location.pathname) ||
-        (window.location.hash ? window.location.hash.replace(/^#/, '') : null);
-      setRoute(nextRoute);
-      setCurrentPath(window.location.pathname);
-      setInitialServiceId(resolveServiceIdFromPath(window.location.pathname));
-      setInitialPackageService(undefined);
-      setInitialDiagnosticAnchor(nextRoute === 'diagnostics' ? nextDiagAnchor : null);
-      setTeamMemberSlug(nextSlug);
-      setHealthArticleSlug(nextArticleSlug);
-      scrollToTopImmediate();
-      window.setTimeout(() => ScrollTrigger.refresh(), 80);
+      const hash = window.location.hash.replace(/^#/, '');
+      void showLocation(resolvePageLocation(window.location.pathname), () => {
+        setInitialPackageService(undefined);
+        setDiagnosticAnchor(hash || null);
+        window.setTimeout(() => ScrollTrigger.refresh(), 80);
+      });
     };
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [showLocation]);
 
-  // Sync page SEO metadata and execute deferred cross-page anchor scrolls
+  // Sync page metadata and run deferred cross-page anchor scrolls
   useEffect(() => {
-    applyRouteMetadata(route, teamMemberSlug, healthArticleSlug);
-
-    if (route !== 'home') {
-      const timer = window.setTimeout(() => ScrollTrigger.refresh(), 90);
-      return () => window.clearTimeout(timer);
+    // The first page already has its head from the server
+    const isFirstRender = isFirstRenderRef.current;
+    isFirstRenderRef.current = false;
+    if (!isFirstRender || !document.head.querySelector('link[data-seo], meta[data-seo]')) {
+      applyHead(location);
     }
+    trackPageView(location);
 
-    const pendingHref = pendingScrollHrefRef.current;
-    if (pendingHref) {
-      pendingScrollHrefRef.current = null;
-      const timer = window.setTimeout(() => {
-        ScrollTrigger.refresh();
-        scrollToSection(pendingHref);
-      }, 90);
-      return () => window.clearTimeout(timer);
-    }
-
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 90);
+    const pendingHref = location.route === 'home' ? pendingScrollHrefRef.current : null;
+    pendingScrollHrefRef.current = null;
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (pendingHref) scrollToSection(pendingHref);
+    }, 90);
     return () => window.clearTimeout(timer);
-  }, [route, teamMemberSlug, healthArticleSlug]);
+  }, [location]);
 
-  const navigateToRoute = useCallback(
+  const navigateToPath = useCallback(
     (
-      nextRoute: AppRoute,
-      options?: {
-        deferredHref?: string;
-        slug?: string | null;
-        articleSlug?: string | null;
-        diagnosticAnchor?: string | null;
-        servicePath?: string;
-        packageService?: string;
-      }
+      href: string,
+      options?: { deferredHref?: string; packageService?: string }
     ) => {
-      const nextSlug = options?.slug ?? null;
-      const nextArticleSlug = options?.articleSlug ?? null;
-      const nextDiagAnchor = options?.diagnosticAnchor ?? null;
-      const basePath = options?.servicePath ?? getCanonicalPath(nextRoute, nextSlug, nextArticleSlug);
-      const targetPath =
-        nextRoute === 'diagnostics' && nextDiagAnchor ? `${basePath}#${nextDiagAnchor}` : basePath;
-      if (options?.deferredHref) {
-        pendingScrollHrefRef.current = options.deferredHref;
-      }
+      const [pathname, anchor = null] = href.split('#');
+      const next = resolvePageLocation(pathname);
+      const targetPath = anchor ? `${next.path}#${anchor}` : next.path;
+
       if (window.location.pathname + window.location.search + window.location.hash !== targetPath) {
-        window.history.pushState(
-          { route: nextRoute, slug: nextSlug, articleSlug: nextArticleSlug },
-          '',
-          targetPath
-        );
+        window.history.pushState(null, '', targetPath);
       }
-      setCurrentPath(basePath);
-      setInitialServiceId(resolveServiceIdFromPath(basePath));
-      setInitialPackageService(options?.packageService);
-      setInitialDiagnosticAnchor(nextDiagAnchor);
-      setTeamMemberSlug(nextSlug);
-      setHealthArticleSlug(nextArticleSlug);
-      setRoute(nextRoute);
-      scrollToTopImmediate();
+      void showLocation(next, () => {
+        pendingScrollHrefRef.current = options?.deferredHref ?? null;
+        setInitialPackageService(options?.packageService);
+        setDiagnosticAnchor(anchor);
+      });
     },
-    []
-  );
-
-  const handleNavigateToMember = useCallback(
-    (slug: string) => {
-      navigateToRoute('team-member', { slug });
-    },
-    [navigateToRoute]
-  );
-
-  const handleNavigateToArticle = useCallback(
-    (articleSlug: string) => {
-      navigateToRoute('health-article', { articleSlug });
-    },
-    [navigateToRoute]
+    [showLocation]
   );
 
   const handleNavigate = useCallback(
     (href: string, id: string) => {
-      // Dedicated Leadership & Management page navigation
-      if (
-        href === TEAM_ROUTE_PATH ||
-        href === '/team' ||
-        href === '/leadership' ||
-        id === 'leadership'
-      ) {
-        if (route !== 'team') {
-          navigateToRoute('team');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
+      const target = href.startsWith('/')
+        ? href
+        : PAGE_PATH_BY_ID[id] ?? (href === '#contact' ? CONTACT_ROUTE_PATH : null);
 
-      // Direct team member profile navigation (/our-team/:slug or /team/:slug)
-      if (href.startsWith('/our-team/') || href.startsWith('/team/')) {
-        const slug = resolveTeamMemberSlugFromPath(href);
-        if (slug) {
-          navigateToRoute('team-member', { slug });
-        } else {
-          navigateToRoute('team');
-        }
-        return;
-      }
-
-      // Dedicated About Us page navigation
-      if (href === ABOUT_ROUTE_PATH || href === '/about' || id === 'about' || id === 'about-us') {
-        if (route !== 'about') {
-          navigateToRoute('about');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Diagnostic Centre page & diagnostic detail sub-route navigation
-      if (
-        href === DIAGNOSTICS_ROUTE_PATH ||
-        href === '/diagnostic-centre' ||
-        href.startsWith('/diagnostics/') ||
-        href.startsWith('/diagnostics#') ||
-        id === 'diagnostics'
-      ) {
-        const hashPart = href.includes('#') ? href.split('#')[1] : null;
-        const anchor = resolveDiagnosticAnchorFromPath(href.split('#')[0]) || hashPart;
-        if (route !== 'diagnostics') {
-          navigateToRoute('diagnostics', { diagnosticAnchor: anchor });
+      if (target) {
+        const [pathname, anchor] = target.split('#');
+        const isCurrentPage = resolvePageLocation(pathname).path === location.path;
+        if (!isCurrentPage) {
+          navigateToPath(target);
         } else if (anchor) {
-          setInitialDiagnosticAnchor(anchor);
+          setDiagnosticAnchor(anchor);
           scrollToSection(`#${anchor}`);
         } else {
           scrollToTopImmediate();
@@ -307,147 +206,173 @@ function AppShell() {
         return;
       }
 
-      // Dedicated Facilities page navigation
-      if (href === FACILITIES_ROUTE_PATH || href === '/our-facilities' || id === 'facilities') {
-        if (route !== 'facilities') {
-          navigateToRoute('facilities');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Health Check-up Packages page navigation
-      if (
-        href === PACKAGES_ROUTE_PATH ||
-        href === '/health-packages' ||
-        href === '/health-checkup' ||
-        href === '/packages' ||
-        id === 'packages' ||
-        id === 'health-packages'
-      ) {
-        if (route !== 'packages') {
-          navigateToRoute('packages');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Patient Information page navigation
-      if (
-        href === PATIENT_INFO_ROUTE_PATH ||
-        href === '/patient-guide' ||
-        id === 'patient-information'
-      ) {
-        if (route !== 'patient-info') {
-          navigateToRoute('patient-info');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Health Awareness page & article detail navigation
-      if (href.startsWith('/health-awareness/')) {
-        const resolvedSlug = resolveHealthArticleSlugFromPath(href);
-        if (resolvedSlug) {
-          navigateToRoute('health-article', { articleSlug: resolvedSlug });
-        } else {
-          navigateToRoute('health-awareness');
-        }
-        return;
-      }
-
-      if (
-        href === HEALTH_AWARENESS_ROUTE_PATH ||
-        href === '/health-articles' ||
-        href === '#health-awareness' ||
-        id === 'health-awareness'
-      ) {
-        if (route !== 'health-awareness') {
-          navigateToRoute('health-awareness');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated FAQs page navigation
-      if (
-        href === FAQS_ROUTE_PATH ||
-        href === '/faq' ||
-        href === '/frequently-asked-questions' ||
-        id === 'faqs'
-      ) {
-        if (route !== 'faqs') {
-          navigateToRoute('faqs');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Services page navigation
-      if (resolveServiceIdFromPath(href)) {
-        navigateToRoute('services', { servicePath: href });
-        return;
-      }
-      if (
-        href === SERVICES_ROUTE_PATH ||
-        href === '/our-services' ||
-        id === 'services' ||
-        id === 'medical-services'
-      ) {
-        if (route !== 'services') {
-          navigateToRoute('services');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Dedicated Contact Us page navigation
-      if (
-        href === CONTACT_ROUTE_PATH ||
-        href === '/contact' ||
-        href === '#contact' ||
-        id === 'contact'
-      ) {
-        if (route !== 'contact') {
-          navigateToRoute('contact');
-        } else {
-          scrollToTopImmediate();
-        }
-        return;
-      }
-
-      // Return to Homepage root
-      if (href === HOME_ROUTE_PATH || href === '#home' || id === 'home') {
-        if (route !== 'home') {
-          navigateToRoute('home');
-        } else {
-          scrollToSection('#home');
-        }
-        return;
-      }
-
-      // Homepage section anchors (from any internal page)
+      // Homepage section anchors, from any page
       if (route !== 'home') {
-        navigateToRoute('home', { deferredHref: href });
+        navigateToPath(HOME_ROUTE_PATH, { deferredHref: href });
         return;
       }
-
       scrollToSection(href);
     },
-    [navigateToRoute, route]
+    [navigateToPath, route, location.path]
   );
 
-  const handleSelectQuickService = (serviceValue: string) => {
-    const serviceId = resolveServiceIdFromQuickValue(serviceValue);
-    if (serviceId) setHomeServiceId(serviceId);
-    setAppointmentServiceSelection({ service: serviceValue });
-    scrollToSection('#services');
+  const openAppointment = useCallback((serviceValue?: string) => {
+    if (serviceValue) setAppointmentServiceSelection({ service: serviceValue });
+    setAppointmentOpen(true);
+  }, []);
+
+  const goHome = () => handleNavigate(HOME_ROUTE_PATH, 'home');
+  const goAbout = () => handleNavigate(ABOUT_ROUTE_PATH, 'about-us');
+  const goTeam = () => handleNavigate(TEAM_ROUTE_PATH, 'leadership');
+  const goContact = () => handleNavigate(CONTACT_ROUTE_PATH, 'contact');
+  const goToMember = (memberSlug: string) => handleNavigate(getTeamMemberPath(memberSlug), '');
+  const goToArticle = (articleSlug: string) => handleNavigate(getHealthArticlePath(articleSlug), '');
+
+  const renderPage = () => {
+    switch (route) {
+      case 'home':
+        return (
+          <LoadedPage
+            route="home"
+            props={{
+              onNavigate: handleNavigate,
+              onMeetDoctors: () => setModal({ type: 'doctors' }),
+              onSelectAppointmentService: (service) => setAppointmentServiceSelection({ service }),
+              onSelectPackage: (packageService) =>
+                navigateToPath(PACKAGES_ROUTE_PATH, { packageService }),
+            }}
+          />
+        );
+      case 'about':
+        return (
+          <LoadedPage
+            route="about"
+            props={{
+              onNavigateHome: goHome,
+              onNavigateToTeam: goTeam,
+              onNavigateToMember: goToMember,
+              onContactUs: goContact,
+            }}
+          />
+        );
+      case 'services':
+        return (
+          <LoadedPage
+            route="services"
+            props={{ onNavigateHome: goHome, onContactUs: goContact, onNavigate: handleNavigate }}
+          />
+        );
+      case 'service':
+        return (
+          <LoadedPage
+            key={slug}
+            route="service"
+            props={{ slug: slug!, onNavigate: handleNavigate, onBookAppointment: openAppointment }}
+          />
+        );
+      case 'diagnostics':
+        return (
+          <LoadedPage
+            route="diagnostics"
+            props={{
+              initialSectionAnchor: diagnosticAnchor,
+              onNavigateHome: goHome,
+              onContactUs: goContact,
+              onNavigate: handleNavigate,
+            }}
+          />
+        );
+      case 'facilities':
+        return (
+          <LoadedPage
+            route="facilities"
+            props={{
+              onNavigateHome: goHome,
+              onContactUs: goContact,
+              onNavigateDiagnosticDetail: (href) => handleNavigate(href, ''),
+            }}
+          />
+        );
+      case 'packages':
+        return (
+          <LoadedPage
+            route="packages"
+            props={{
+              onNavigateHome: goHome,
+              initialPackageService,
+              onContactUs: goContact,
+              onNavigateDiagnosticDetail: (href) => handleNavigate(href, ''),
+            }}
+          />
+        );
+      case 'patient-info':
+        return (
+          <LoadedPage
+            route="patient-info"
+            props={{ onNavigateHome: goHome, onContactUs: goContact, onNavigate: handleNavigate }}
+          />
+        );
+      case 'health-awareness':
+        return (
+          <LoadedPage
+            route="health-awareness"
+            props={{ onNavigateHome: goHome, onSelectArticle: goToArticle, onNavigate: handleNavigate }}
+          />
+        );
+      case 'health-article':
+        return (
+          <LoadedPage
+            route="health-article"
+            props={{
+              slug: slug!,
+              onNavigateHome: goHome,
+              onBackToAwareness: () => handleNavigate(HEALTH_AWARENESS_ROUTE_PATH, 'health-awareness'),
+              onSelectArticle: goToArticle,
+              onExplorePackages: () => handleNavigate(PACKAGES_ROUTE_PATH, 'health-packages'),
+              onNavigate: handleNavigate,
+            }}
+          />
+        );
+      case 'faqs':
+        return <LoadedPage route="faqs" props={{ onNavigateHome: goHome, onContactUs: goContact }} />;
+      case 'contact':
+        return <LoadedPage route="contact" props={{ onNavigateHome: goHome }} />;
+      case 'location':
+        return (
+          <LoadedPage
+            route="location"
+            props={{ onNavigate: handleNavigate, onBookAppointment: () => openAppointment() }}
+          />
+        );
+      case 'team':
+        return (
+          <LoadedPage
+            route="team"
+            props={{
+              onNavigateHome: goHome,
+              onNavigateAbout: goAbout,
+              onSelectMember: goToMember,
+              onContactUs: goContact,
+            }}
+          />
+        );
+      case 'team-member':
+        return (
+          <LoadedPage
+            route="team-member"
+            props={{
+              slug: slug!,
+              onNavigateHome: goHome,
+              onNavigateAbout: goAbout,
+              onNavigateTeam: goTeam,
+              onSelectMember: goToMember,
+              onNavigate: handleNavigate,
+            }}
+          />
+        );
+      case 'not-found':
+        return <LoadedPage route="not-found" props={{ onNavigate: handleNavigate }} />;
+    }
   };
 
   return (
@@ -471,131 +396,14 @@ function AppShell() {
 
       <Header
         currentRoute={route}
-        currentPath={currentPath}
+        currentPath={location.path}
         onNavigate={handleNavigate}
+        appointmentOpen={appointmentOpen}
+        onAppointmentOpenChange={setAppointmentOpen}
         appointmentServiceSelection={appointmentServiceSelection}
       />
 
-      <main className="flex-1">
-        {route === 'about' ? (
-          <AboutPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onNavigateToTeam={() => handleNavigate(TEAM_ROUTE_PATH, 'leadership')}
-            onNavigateToMember={handleNavigateToMember}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-          />
-        ) : route === 'services' ? (
-          <ServicesPage
-            initialServiceId={initialServiceId}
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-          />
-        ) : route === 'diagnostics' ? (
-          <DiagnosticsPage
-            initialSectionAnchor={initialDiagnosticAnchor}
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-          />
-        ) : route === 'facilities' ? (
-          <FacilitiesPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-            onNavigateDiagnosticDetail={(href) => handleNavigate(href, 'diagnostics')}
-          />
-        ) : route === 'packages' ? (
-          <HealthPackagesPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            initialPackageService={initialPackageService}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-            onNavigateDiagnosticDetail={(href) => handleNavigate(href, 'diagnostics')}
-          />
-        ) : route === 'patient-info' ? (
-          <PatientInformationPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onContactUs={() => handleNavigate(CONTACT_ROUTE_PATH, 'contact')}
-            onNavigate={handleNavigate}
-          />
-        ) : route === 'health-awareness' ? (
-          <HealthAwarenessPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onSelectArticle={handleNavigateToArticle}
-            onNavigate={handleNavigate}
-          />
-        ) : route === 'health-article' && healthArticleSlug ? (
-          <HealthArticleDetailPage
-            slug={healthArticleSlug}
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onBackToAwareness={() => handleNavigate(HEALTH_AWARENESS_ROUTE_PATH, 'health-awareness')}
-            onSelectArticle={handleNavigateToArticle}
-            onExplorePackages={() => handleNavigate(PACKAGES_ROUTE_PATH, 'health-packages')}
-          />
-        ) : route === 'faqs' ? (
-          <FaqPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onContactUs={() => handleNavigate(CONTACT_ROUTE_PATH, 'contact')}
-          />
-        ) : route === 'contact' ? (
-          <ContactPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-          />
-        ) : route === 'team' ? (
-          <LeadershipPage
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onNavigateAbout={() => handleNavigate(ABOUT_ROUTE_PATH, 'about-us')}
-            onSelectMember={handleNavigateToMember}
-            onContactUs={() => handleNavigate('#contact', 'contact')}
-          />
-        ) : route === 'team-member' && teamMemberSlug ? (
-          <TeamMemberProfilePage
-            slug={teamMemberSlug}
-            onNavigateHome={() => handleNavigate(HOME_ROUTE_PATH, 'home')}
-            onNavigateAbout={() => handleNavigate(ABOUT_ROUTE_PATH, 'about-us')}
-            onNavigateTeam={() => handleNavigate(TEAM_ROUTE_PATH, 'leadership')}
-            onSelectMember={handleNavigateToMember}
-          />
-        ) : (
-          <>
-            <HeroSection
-              onMeetDoctors={() => setModal({ type: 'doctors' })}
-              onSelectQuickService={handleSelectQuickService}
-            />
-
-            <AboutSection />
-
-            <InteractiveServicesSection
-              activeServiceId={homeServiceId}
-              onSelectService={setHomeServiceId}
-              onViewServiceDetails={(href) =>
-                handleNavigate(href, href.startsWith(`${DIAGNOSTICS_ROUTE_PATH}/`) ? 'diagnostics' : 'services')
-              }
-            />
-
-            <AnimatedMarquee />
-
-            <WhyChooseUs onLearnMore={() => handleNavigate(ABOUT_ROUTE_PATH, 'about-us')} />
-
-            <LeadershipPreviewSection
-              onNavigateToTeam={() => handleNavigate(TEAM_ROUTE_PATH, 'leadership')}
-              onNavigateToMember={handleNavigateToMember}
-            />
-
-            <FacilitiesSection />
-
-            <HealthPackages onSelectPackage={(packageService) => navigateToRoute('packages', { packageService })} />
-
-            <FAQSection />
-
-            <HealthAwareness
-              onReadArticle={(article) =>
-                handleNavigateToArticle(mapHomepageArticleToAwarenessSlug(article.id))
-              }
-              onExploreAll={() =>
-                handleNavigate(HEALTH_AWARENESS_ROUTE_PATH, 'health-awareness')
-              }
-            />
-          </>
-        )}
-      </main>
+      <main className="flex-1">{renderPage()}</main>
 
       <Footer
         onNavigate={handleNavigate}
@@ -607,10 +415,10 @@ function AppShell() {
   );
 }
 
-export default function App() {
+export default function App({ initialPath }: AppProps) {
   return (
     <LanguageProvider>
-      <AppShell />
+      <AppShell initialPath={initialPath} />
     </LanguageProvider>
   );
 }

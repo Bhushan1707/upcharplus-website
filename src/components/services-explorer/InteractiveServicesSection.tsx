@@ -9,6 +9,7 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { getDefaultHomeService, getHomeServiceById } from '../../utils/homeServicesUtils';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 import { ServiceDetailPanel } from './ServiceDetailPanel';
 import { ServiceSelectorList } from './ServiceSelectorList';
 
@@ -64,17 +65,28 @@ export const InteractiveServicesSection: React.FC<InteractiveServicesSectionProp
     displayedServiceIdRef.current = displayedServiceId;
   }, [displayedServiceId]);
 
-  // Preload all 9 service photographs smoothly so switching produces zero blank frames
+  // Preload the service photographs as the section comes near, so switching shows no blank frames
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const preloaded: HTMLImageElement[] = HOME_SERVICES_LIST.map((service) => {
-      const img = new window.Image();
-      img.src = service.image;
-      return img;
-    });
-    return () => {
-      preloaded.length = 0;
-    };
+    const section = sectionRef.current;
+    if (!section) return;
+    const preloaded: HTMLImageElement[] = [];
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        for (const service of HOME_SERVICES_LIST) {
+          const { srcSet = '', sizes = '' } = getResponsiveImageProps(service.image);
+          const img = new window.Image();
+          img.sizes = sizes;
+          img.srcset = srcSet;
+          img.src = service.image;
+          preloaded.push(img);
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   const triggerGlassSweep = useCallback(() => {

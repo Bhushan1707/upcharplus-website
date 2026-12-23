@@ -14,9 +14,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface GeneralMedicineCareProps {
   content: ServicesLocaleContent['ongoingCare'];
+  onNavigate: (href: string, id: string) => void;
 }
 
-export const GeneralMedicineCare: React.FC<GeneralMedicineCareProps> = ({ content }) => {
+/** Care areas that have their own service page. */
+const AREA_PAGE_PATHS: Record<string, string> = {
+  diabetes: '/services/diabetes-care',
+  hypertension: '/services/hypertension',
+};
+
+export const GeneralMedicineCare: React.FC<GeneralMedicineCareProps> = ({ content, onNavigate }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -208,7 +215,20 @@ export const GeneralMedicineCare: React.FC<GeneralMedicineCareProps> = ({ conten
                     <OngoingCareIcon icon={area.icon} />
                   </span>
                   <span className="font-heading text-[13.5px] font-semibold leading-[1.28] text-[#09254A]">
-                    {area.label}
+                    {AREA_PAGE_PATHS[area.id] ? (
+                      <a
+                        href={AREA_PAGE_PATHS[area.id]}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          onNavigate(AREA_PAGE_PATHS[area.id], '');
+                        }}
+                        className="underline decoration-[#9FD9BC] underline-offset-4 transition-colors hover:text-[#007A3D]"
+                      >
+                        {area.label}
+                      </a>
+                    ) : (
+                      area.label
+                    )}
                   </span>
                 </div>
               ))}

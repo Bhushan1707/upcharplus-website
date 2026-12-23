@@ -48,9 +48,7 @@ export const HealthAwarenessPage: React.FC<HealthAwarenessPageProps> = ({
   const { language } = useLanguage();
   const copy = HEALTH_AWARENESS_COPY_BY_LANG[language] ?? HEALTH_AWARENESS_COPY_BY_LANG.en;
 
-  const [activeCategory, setActiveCategory] = useState<HealthCategoryId>(() =>
-    typeof window !== 'undefined' ? resolveCategoryFromSearch(window.location.search) : 'all'
-  );
+  const [activeCategory, setActiveCategory] = useState<HealthCategoryId>('all');
   const [activeTopicGroup, setActiveTopicGroup] = useState<
     Exclude<HealthTopicGroupId, 'patient-education'> | null
   >(null);
@@ -59,11 +57,12 @@ export const HealthAwarenessPage: React.FC<HealthAwarenessPageProps> = ({
   const [sortOption, setSortOption] = useState<HealthSortOption>('latest');
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
-  // Sync URL ?category= changes on browser back/forward
+  // Read ?category= after mount, since prerendered HTML shows all categories, and on back/forward
   useEffect(() => {
     const syncFromUrl = () => {
       setActiveCategory(resolveCategoryFromSearch(window.location.search));
     };
+    syncFromUrl();
     window.addEventListener('popstate', syncFromUrl);
     return () => window.removeEventListener('popstate', syncFromUrl);
   }, []);

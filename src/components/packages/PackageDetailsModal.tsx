@@ -18,6 +18,7 @@ import {
 } from '../../config/healthPackagesByLang';
 import { HEALTH_PACKAGES_IMAGES } from '../../config/healthPackagesAssets';
 import { useLanguage } from '../../context/LanguageContext';
+import { useScrollLock } from '../../utils/useScrollLock';
 import { ClinicImage } from '../MedicalVisuals';
 import { FocusAreaCardIcon, PackageCardIcon } from './PackagesIcons';
 
@@ -68,12 +69,11 @@ export const PackageDetailsModal: React.FC<PackageDetailsModalProps> = ({
     }
   }, [activeTab]);
 
-  // Escape key & body scroll lock
+  useScrollLock(Boolean(packageId));
+
+  // Escape key
   useEffect(() => {
     if (!packageId) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -82,7 +82,6 @@ export const PackageDetailsModal: React.FC<PackageDetailsModalProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [packageId, onClose]);
@@ -113,6 +112,7 @@ export const PackageDetailsModal: React.FC<PackageDetailsModalProps> = ({
   return (
     <div
       role="dialog"
+      data-lenis-prevent
       aria-modal="true"
       aria-labelledby={headingId}
       data-testid="package-details-modal"
@@ -123,7 +123,7 @@ export const PackageDetailsModal: React.FC<PackageDetailsModalProps> = ({
         }
       }}
     >
-      <div className="relative w-full max-w-[1160px] max-h-[92vh] rounded-[26px] bg-gradient-to-br from-white via-[#F8FDFA] to-[#EDF9F3] border border-white/95 shadow-[0_32px_90px_rgba(9,37,74,0.28)] overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-[1160px] max-h-[92dvh] rounded-[26px] bg-gradient-to-br from-white via-[#F8FDFA] to-[#EDF9F3] border border-white/95 shadow-[0_32px_90px_rgba(9,37,74,0.28)] overflow-hidden flex flex-col">
         {/* Top Floating Close Button */}
         <button
           ref={closeBtnRef}
@@ -136,7 +136,7 @@ export const PackageDetailsModal: React.FC<PackageDetailsModalProps> = ({
         </button>
 
         {/* Responsive 38% / 62% Desktop Split; Vertically Scrollable on Mobile/Tablet */}
-        <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
+        <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-y-auto overscroll-contain lg:overflow-hidden">
           {/* LEFT COLUMN — 38% Desktop */}
           <aside className="lg:w-[38%] shrink-0 bg-gradient-to-b from-[#F2FAF6] via-[#ECF8F2] to-[#E6F5EE] border-b lg:border-b-0 lg:border-r border-[#D6ECE2] p-5 sm:p-6 lg:px-6 lg:py-5 lg:overflow-y-auto">
             {/* Package Photograph */}

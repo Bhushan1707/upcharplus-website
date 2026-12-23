@@ -22,6 +22,8 @@ interface HeaderProps {
   currentRoute: AppRoute;
   currentPath: string;
   onNavigate: (href: string, id: string) => void;
+  appointmentOpen: boolean;
+  onAppointmentOpenChange: (open: boolean) => void;
   appointmentServiceSelection?: AppointmentServiceSelection;
 }
 
@@ -29,13 +31,14 @@ export const Header: React.FC<HeaderProps> = ({
   currentRoute,
   currentPath,
   onNavigate,
+  appointmentOpen,
+  onAppointmentOpenChange,
   appointmentServiceSelection,
 }) => {
   const { language } = useLanguage();
   const locale = NAVIGATION_TRANSLATIONS[language];
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [appointmentOpen, setAppointmentOpen] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -130,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleBookAppointment = () => {
     setOpenDropdownId(null);
-    setAppointmentOpen(true);
+    onAppointmentOpenChange(true);
   };
 
   return (
@@ -157,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
               : 'h-[70px] min-[1200px]:h-[80px]'
           }`}
         >
-          {/* LEFT: Original approved UPCHAR PLUS logo */}
+          {/* UPCHAR PLUS home link */}
           <a
             href="/"
             data-header-logo
@@ -201,7 +204,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       <AppointmentDialog
         open={appointmentOpen}
-        onClose={() => setAppointmentOpen(false)}
+        onClose={() => onAppointmentOpenChange(false)}
         serviceSelection={appointmentServiceSelection}
       />
 

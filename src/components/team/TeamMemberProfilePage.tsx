@@ -25,6 +25,7 @@ import {
   getTeamMemberPath,
 } from '../../utils/routing';
 import { resolveProfileViewModel } from '../../utils/profileUtils';
+import { ServiceLinks } from '../seo/ServiceLinks';
 import { MemberPortrait } from './MemberPortrait';
 import { TeamMemberProfileHero } from './profile/TeamMemberProfileHero';
 import { ProfessionalIntroduction } from './profile/ProfessionalIntroduction';
@@ -45,7 +46,20 @@ interface TeamMemberProfilePageProps {
   onNavigateAbout: () => void;
   onNavigateTeam: () => void;
   onSelectMember: (slug: string) => void;
+  onNavigate: (href: string, id: string) => void;
 }
+
+const RELATED_SERVICES_HEADING = {
+  en: 'Related services',
+  mr: 'संबंधित सेवा',
+  hi: 'संबंधित सेवाएँ',
+};
+
+const RELATED_SERVICE_SLUGS: Record<string, string[]> = {
+  'vinit-malgave': ['general-medicine', 'diabetes-care', 'hypertension', 'ecg'],
+  'sapana-malgave': ['ultrasonography', 'x-ray'],
+  'lalit-mahale': ['general-medicine'],
+};
 
 export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
   slug,
@@ -53,6 +67,7 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
   onNavigateAbout,
   onNavigateTeam,
   onSelectMember,
+  onNavigate,
 }) => {
   const { language } = useLanguage();
   const [draftPreviewMode, setDraftPreviewMode] = useState<'sample' | 'public'>('sample');
@@ -453,6 +468,15 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
           )
         )}
 
+        {RELATED_SERVICE_SLUGS[member.slug] && (
+          <ServiceLinks
+            heading={RELATED_SERVICES_HEADING[language]}
+            slugs={RELATED_SERVICE_SLUGS[member.slug]}
+            onNavigate={onNavigate}
+            className="mt-14"
+          />
+        )}
+
         {/* Related Leadership Members Navigation Strip */}
         {relatedMembers.length > 0 && (
           <section
@@ -511,7 +535,7 @@ export const TeamMemberProfilePage: React.FC<TeamMemberProfilePageProps> = ({
                     <h3 className="truncate text-[15.5px] font-bold text-[#102B50] transition-colors group-hover:text-[#079B50]">
                       {rel.displayName}
                     </h3>
-                    <p className="mt-0.5 line-clamp-2 text-[12.5px] font-semibold leading-snug text-[#087A48]">
+                    <p className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[#087A48]">
                       {rel.designation}
                     </p>
                     <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#4E637A] transition-colors group-hover:text-[#079B50]">

@@ -4,8 +4,13 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
+    build: {
+      // The prerender step reads the manifest to preload each page's own chunk
+      manifest: !isSsrBuild,
+      copyPublicDir: !isSsrBuild,
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -16,7 +21,7 @@ export default defineConfig(() => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
+          if (error || isSsrBuild) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');

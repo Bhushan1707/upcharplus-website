@@ -5,6 +5,7 @@ import { UPCHAR_SHORT_ADDRESS } from '../config/contactConfig';
 import { NAVIGATION_TRANSLATIONS } from '../config/navigationConfig';
 import { HOME_CONTENT_BY_LANG } from '../config/homeContentByLang';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollLock } from '../utils/useScrollLock';
 import { AppointmentForm, type AppointmentServiceSelection } from './AppointmentForm';
 import { ClinicImage } from './MedicalVisuals';
 
@@ -20,10 +21,15 @@ interface AppointmentDialogProps {
 
 export function AppointmentDialog({ open, onClose, serviceSelection }: AppointmentDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Mounted on first open, then kept so that closing does not lose what was typed
+  const hasOpenedRef = useRef(false);
+  if (open) hasOpenedRef.current = true;
   const titleRef = useRef<HTMLHeadingElement>(null);
   const { language } = useLanguage();
   const { appointment, appointmentForm } = HOME_CONTENT_BY_LANG[language];
   const clinicLocation = appointment.highlights.find((item) => item.id === 'location')?.title;
+
+  useScrollLock(open);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -104,7 +110,7 @@ export function AppointmentDialog({ open, onClose, serviceSelection }: Appointme
             {appointmentForm.dialogDescription}
           </p>
 
-          <AppointmentForm serviceSelection={serviceSelection} />
+          {hasOpenedRef.current && <AppointmentForm serviceSelection={serviceSelection} />}
         </div>
       </div>
     </dialog>

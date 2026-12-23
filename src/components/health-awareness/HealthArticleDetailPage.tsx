@@ -28,7 +28,9 @@ import {
   PACKAGES_ROUTE_PATH,
   getHealthArticlePath,
 } from '../../utils/routing';
+import { ServiceLinks } from '../seo/ServiceLinks';
 import { RevealOnScroll } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface HealthArticleDetailPageProps {
   slug: string;
@@ -36,7 +38,24 @@ interface HealthArticleDetailPageProps {
   onBackToAwareness: () => void;
   onSelectArticle: (slug: string) => void;
   onExplorePackages: () => void;
+  onNavigate: (href: string, id: string) => void;
 }
+
+const RELATED_SERVICES_HEADING = {
+  en: 'Related services',
+  mr: 'संबंधित सेवा',
+  hi: 'संबंधित सेवाएँ',
+};
+
+const RELATED_SERVICE_SLUGS: Record<string, string[]> = {
+  diabetes: ['diabetes-care', 'pathology-lab'],
+  hypertension: ['hypertension', 'ecg'],
+  'heart-health': ['ecg', '2d-echocardiography', 'hypertension'],
+  'respiratory-health': ['pulmonary-function-test', 'x-ray'],
+  'thyroid-health': ['general-medicine', 'pathology-lab'],
+  'kidney-health': ['pathology-lab', 'ultrasonography'],
+  'liver-health': ['pathology-lab', 'ultrasonography'],
+};
 
 export const HealthArticleDetailPage: React.FC<HealthArticleDetailPageProps> = ({
   slug,
@@ -44,6 +63,7 @@ export const HealthArticleDetailPage: React.FC<HealthArticleDetailPageProps> = (
   onBackToAwareness,
   onSelectArticle,
   onExplorePackages,
+  onNavigate,
 }) => {
   const { language } = useLanguage();
   const copy = HEALTH_AWARENESS_COPY_BY_LANG[language] ?? HEALTH_AWARENESS_COPY_BY_LANG.en;
@@ -217,6 +237,7 @@ export const HealthArticleDetailPage: React.FC<HealthArticleDetailPageProps> = (
         <RevealOnScroll y={18}>
           <div className="overflow-hidden rounded-[26px] border border-white/95 bg-[#E6F6EF] shadow-[0_18px_46px_rgba(16,43,80,0.08)] aspect-[16/9] max-h-[480px] w-full">
             <img
+              {...getResponsiveImageProps(article.featuredImage)}
               src={article.featuredImage}
               alt={localized.imageAlt}
               referrerPolicy="no-referrer"
@@ -357,6 +378,13 @@ export const HealthArticleDetailPage: React.FC<HealthArticleDetailPageProps> = (
           </aside>
         </div>
 
+        <ServiceLinks
+          heading={RELATED_SERVICES_HEADING[language]}
+          slugs={RELATED_SERVICE_SLUGS[article.categoryId] ?? ['general-medicine', 'pathology-lab']}
+          onNavigate={onNavigate}
+          className="mt-14"
+        />
+
         {/* Related Articles */}
         {relatedArticles.length > 0 && (
           <section
@@ -394,8 +422,10 @@ export const HealthArticleDetailPage: React.FC<HealthArticleDetailPageProps> = (
                       className="block aspect-[16/10] overflow-hidden bg-[#E6F6EF]"
                     >
                       <img
+                        {...getResponsiveImageProps(related.featuredImage)}
                         src={related.featuredImage}
                         alt={relCopy.imageAlt}
+                        loading="lazy"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />

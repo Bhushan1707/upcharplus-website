@@ -5,6 +5,7 @@ import type {
   MedicalService,
   ServicesLocaleContent,
 } from '../../config/servicesContent';
+import { useScrollLock } from '../../utils/useScrollLock';
 import { ClinicImage } from '../MedicalVisuals';
 import { PackageCardIcon, ServiceCategoryIcon } from './ServiceIcons';
 
@@ -24,6 +25,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   labels,
   onClose,
 }) => {
+  useScrollLock(modal !== null);
+
   useEffect(() => {
     if (!modal) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -48,12 +51,13 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04242A]/55 backdrop-blur-xs"
       role="dialog"
+      data-lenis-prevent
       aria-modal="true"
       aria-labelledby="service-detail-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[600px] max-h-[90vh] overflow-y-auto rounded-[24px] bg-white border border-[#DCEEE5] shadow-[0_28px_70px_rgba(4,59,64,0.28)]"
+        className="relative w-full max-w-[600px] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[24px] bg-white border border-[#DCEEE5] shadow-[0_28px_70px_rgba(4,59,64,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Photo Header */}

@@ -1287,10 +1287,6 @@
     transform: none !important;
   }
 }
-:is(html, body):has(.appointment-booking-dialog[open]) {
-  overflow: hidden;
-}
-
 .appointment-booking-dialog h2:focus-visible {
   outline: none;
 }

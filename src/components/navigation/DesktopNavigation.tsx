@@ -4,7 +4,7 @@ import { NavigationItem } from './NavigationItem';
 
 interface DesktopNavigationProps {
   items: NavMenuItem[];
-  activeParentId: string;
+  activeParentId: string | null;
   activeChildId: string | null;
   openDropdownId: string | null;
   setOpenDropdownId: React.Dispatch<React.SetStateAction<string | null>>;

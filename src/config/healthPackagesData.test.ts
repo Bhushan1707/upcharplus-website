@@ -133,7 +133,7 @@ test('Distinguishes operational and planned diagnostic support services clearly'
   assert.ok(services.some((s) => s.availability === 'operational'));
   assert.ok(services.some((s) => s.availability === 'planned'));
   for (const svc of services) {
-    assert.ok(svc.detailHref.startsWith('/diagnostics/'));
+    assert.ok(svc.detailHref.startsWith('/services/'));
   }
 });
 

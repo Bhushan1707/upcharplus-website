@@ -20,7 +20,7 @@ interface HeadingLineDef {
 }
 
 interface AnimatedHeadingProps {
-  as?: 'h1' | 'h2' | 'h3';
+  as?: 'h1' | 'h2' | 'h3' | 'p';
   lines: HeadingLineDef[];
   className?: string;
   immediate?: boolean;
@@ -34,7 +34,7 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
   immediate = false,
   delay = 0,
 }) => {
-  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
 
   useEffect(() => {
     const el = headingRef.current;
@@ -95,26 +95,30 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
   return (
     <Tag ref={headingRef} className={className}>
       {lines.map((line, index) => (
-        <span key={index} className="heading-mask">
-          <span className={`heading-line ${line.className ?? ''}`}>
-            {line.text}
-            {line.accent && <span className={line.accentClassName ?? 'text-[#009747]'}>{line.accent}</span>}
-            {line.suffixDot && (
-              <span className="text-[#FF4935]" aria-hidden="true">
-                .
-              </span>
-            )}
-            {line.heartAccent && (
-              <svg
-                viewBox="0 0 24 24"
-                className="heading-heart inline-block w-[0.34em] h-[0.34em] ml-1.5 -mt-1 align-baseline fill-[#FF4935]"
-                aria-hidden="true"
-              >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            )}
+        <React.Fragment key={index}>
+          {/* The space keeps the lines apart for search engines and screen readers */}
+          {index > 0 && ' '}
+          <span className="heading-mask">
+            <span className={`heading-line ${line.className ?? ''}`}>
+              {line.text}
+              {line.accent && <span className={line.accentClassName ?? 'text-[#009747]'}>{line.accent}</span>}
+              {line.suffixDot && (
+                <span className="text-[#FF4935]" aria-hidden="true">
+                  .
+                </span>
+              )}
+              {line.heartAccent && (
+                <svg
+                  viewBox="0 0 24 24"
+                  className="heading-heart inline-block w-[0.34em] h-[0.34em] ml-1.5 -mt-1 align-baseline fill-[#FF4935]"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              )}
+            </span>
           </span>
-        </span>
+        </React.Fragment>
       ))}
     </Tag>
   );

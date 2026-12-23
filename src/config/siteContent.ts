@@ -169,7 +169,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'WELCOME TO',
+  eyebrow: 'Polyclinic & Diagnostic Centre in Mhasrul, Nashik',
   headingLine1: 'Your Health.',
   headingLine2: 'Our Priority',
   description:
@@ -232,7 +232,7 @@ export const SERVICES_CONTENT = {
       description:
         'Comprehensive medical consultation for diagnosis, treatment and management of common and chronic medical conditions.',
       image: SITE_IMAGES.clinicalConsultation,
-      imageAlt: 'Physician conducting a clinical consultation with a patient at Upchar PLUS',
+      imageAlt: 'Physician conducting a clinical consultation with a patient',
       imagePosition: 'center 25%',
       icon: 'consultation',
       subFeatures: [
@@ -249,7 +249,7 @@ export const SERVICES_CONTENT = {
       description:
         'Non-invasive ultrasound examinations to evaluate internal organs and support the diagnosis of various medical conditions.',
       image: SITE_IMAGES.ultrasoundRoom,
-      imageAlt: 'Modern ultrasonography console and diagnostic room at Upchar PLUS',
+      imageAlt: 'Modern ultrasonography console and diagnostic room',
       imagePosition: 'center center',
       icon: 'usg',
       subFeatures: [
@@ -283,7 +283,7 @@ export const SERVICES_CONTENT = {
       description:
         'X-ray imaging services for the evaluation of bones, joints, chest and other medical conditions.',
       image: SITE_IMAGES.serviceDigitalXray,
-      imageAlt: 'Modern X-ray radiography suite at Upchar PLUS',
+      imageAlt: 'Modern X-ray radiography suite',
       imagePosition: 'center center',
       icon: 'xray',
       subFeatures: [
@@ -300,7 +300,7 @@ export const SERVICES_CONTENT = {
       description:
         'ECG investigations to record the electrical activity of the heart and assist in evaluating heart rhythm and cardiac abnormalities.',
       image: SITE_IMAGES.serviceCardiacLung,
-      imageAlt: 'Stethoscope beside live cardiac ECG monitor waveform at Upchar PLUS',
+      imageAlt: 'Stethoscope beside live cardiac ECG monitor waveform',
       imagePosition: 'center center',
       icon: 'ecg',
       subFeatures: [
@@ -368,7 +368,7 @@ export const SERVICES_CONTENT = {
       description:
         'Short-duration medical care and observation for patients according to clinical suitability and operational availability.',
       image: SITE_IMAGES.patientCareRoom,
-      imageAlt: 'Clean bright day-care observation and patient recovery room at Upchar PLUS',
+      imageAlt: 'Clean bright day-care observation and patient recovery room',
       imagePosition: 'center center',
       icon: 'daycare',
       subFeatures: [
@@ -415,11 +415,11 @@ export const FACILITIES_CONTENT = {
   gallery: {
     main: {
       src: SITE_IMAGES.patientCareRoom,
-      alt: 'Bright modern patient daycare and observation room at Upchar PLUS',
+      alt: 'Bright modern patient daycare and observation room',
     },
     upperRight: {
       src: SITE_IMAGES.ultrasoundRoom,
-      alt: 'Dedicated ultrasonography and diagnostic imaging room at Upchar PLUS',
+      alt: 'Dedicated ultrasonography and diagnostic imaging room',
     },
     lowerRight: {
       src: SITE_IMAGES.pathologyLab,
@@ -464,7 +464,7 @@ export const HEALTH_PACKAGES_CONTENT = {
       serviceValue: 'Comprehensive Health Check-up',
       visualType: 'photo',
       image: SITE_IMAGES.serviceFamilyCare,
-      imageAlt: 'Physician reviewing preventive health assessment with a family at Upchar PLUS',
+      imageAlt: 'Physician reviewing preventive health assessment with a family',
       imagePosition: 'center 22%',
       icon: 'shield',
     },
@@ -694,8 +694,8 @@ export const FOOTER_CONTENT = {
   servicesLinks: [
     { label: 'OPD Consultation', href: '/services' },
     { label: 'Diagnostic Tests', href: '/diagnostics' },
-    { label: 'Radiology & Imaging', href: '/diagnostics/x-ray' },
-    { label: 'Pathology & Lab Tests', href: '/diagnostics/laboratory' },
+    { label: 'Radiology & Imaging', href: '/services/x-ray' },
+    { label: 'Pathology & Lab Tests', href: '/services/pathology-lab' },
     { label: 'Preventive Health Checkups', href: '/health-checkup-packages' },
   ],
 };

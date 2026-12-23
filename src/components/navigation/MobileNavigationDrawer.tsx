@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import type { NavMenuItem } from '../../config/navigationConfig';
 import { NAVIGATION_TRANSLATIONS, getNavLabel } from '../../config/navigationConfig';
 import { useLanguage } from '../../context/LanguageContext';
+import { useScrollLock } from '../../utils/useScrollLock';
 import type { AppRoute } from '../../utils/routing';
 import { getDefaultExpandedMobileGroup } from '../../utils/navigationUtils';
 import { UpcharLogo } from '../UpcharLogo';
@@ -13,7 +14,7 @@ interface MobileNavigationDrawerProps {
   items: NavMenuItem[];
   pathname: string;
   currentRoute: AppRoute;
-  activeParentId: string;
+  activeParentId: string | null;
   activeChildId: string | null;
   onClose: () => void;
   onNavigate: (href: string, id: string) => void;
@@ -57,12 +58,11 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
     return () => window.clearTimeout(timer);
   }, [isOpen, pathname, currentRoute, items]);
 
-  // Body scroll lock & Escape close while open
+  useScrollLock(isOpen);
+
+  // Escape close while open
   useEffect(() => {
     if (!isOpen) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -73,7 +73,6 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);
@@ -90,6 +89,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
       id="mobile-navigation-drawer"
       className="fixed inset-0 z-50 min-[1200px]:hidden"
       role="dialog"
+      data-lenis-prevent
       aria-modal="true"
       aria-label="Mobile Navigation"
     >
@@ -141,7 +141,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
         </div>
 
         {/* Scrollable Navigation List */}
-        <div className="flex-1 overflow-y-auto px-4 py-3">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3">
           <nav
             aria-label="Mobile primary navigation"
             className="divide-y divide-[#E7F4ED]"

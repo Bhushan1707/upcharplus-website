@@ -11,7 +11,6 @@ import {
 } from '../config/healthAwarenessData';
 import {
   buildArticleJsonLd,
-  buildHealthAwarenessBreadcrumbJsonLd,
   estimateReadingTimeMinutes,
   filterArticles,
   getArticleBySlug,
@@ -173,27 +172,6 @@ test('resolves related articles excluding the current article and resolves deep-
   assert.equal(resolveCategoryFromSearch(''), 'all');
 });
 
-test('builds BreadcrumbList JSON-LD and maps every homepage article to a valid Health Awareness slug', () => {
-  const listCrumb = buildHealthAwarenessBreadcrumbJsonLd('https://upcharplus.com');
-  assert.equal(listCrumb['@type'], 'BreadcrumbList');
-  assert.equal((listCrumb.itemListElement as unknown[]).length, 2);
-
-  const article = HEALTH_ARTICLES[0];
-  const detailCrumb = buildHealthAwarenessBreadcrumbJsonLd('https://upcharplus.com', article);
-  assert.equal((detailCrumb.itemListElement as unknown[]).length, 3);
-
-  for (const homeId of [
-    'blood-pressure',
-    'healthy-eating',
-    'regular-checkups',
-    'daily-glucose-habits',
-    'respiratory-wellness',
-  ]) {
-    const mappedSlug = mapHomepageArticleToAwarenessSlug(homeId);
-    assert.ok(getArticleBySlug(mappedSlug), `Missing Health Awareness article for homepage ID ${homeId}`);
-  }
-});
-
 test('provides complete EN, MR, HI translations, 4 topic cards, 5 screening areas, and 6 everyday tips', () => {
   assert.equal(HEALTH_TOPIC_CARDS.length, 4);
   assert.equal(PREVENTIVE_SCREENING_AREAS.length, 5);
@@ -219,4 +197,17 @@ test('provides complete EN, MR, HI translations, 4 topic cards, 5 screening area
   assert.equal(estimateReadingTimeMinutes(['word '.repeat(350)]), 2);
   assert.equal(isValidNewsletterEmail('patient@example.com'), true);
   assert.equal(isValidNewsletterEmail('invalid-email'), false);
+});
+
+test('maps every homepage article to a valid Health Awareness slug', () => {
+  for (const homeId of [
+    'blood-pressure',
+    'healthy-eating',
+    'regular-checkups',
+    'daily-glucose-habits',
+    'respiratory-wellness',
+  ]) {
+    const mappedSlug = mapHomepageArticleToAwarenessSlug(homeId);
+    assert.ok(getArticleBySlug(mappedSlug), `Missing Health Awareness article for homepage ID ${homeId}`);
+  }
 });

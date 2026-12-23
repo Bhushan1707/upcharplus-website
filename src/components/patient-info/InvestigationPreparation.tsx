@@ -12,6 +12,7 @@ import {
 } from '../../utils/patientInfoUtils';
 import { RevealOnScroll, StaggerContainer } from '../motion/MotionPrimitives';
 import { InvestigationIcon } from './PatientInfoIcons';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface InvestigationPreparationProps {
   content: PatientInfoLocaleContent['investigationsSection'];
@@ -186,6 +187,7 @@ export const InvestigationPreparation: React.FC<InvestigationPreparationProps> =
               <div className="lg:col-span-4 xl:col-span-3">
                 <div className="overflow-hidden rounded-[20px] border border-white/90 bg-[#EAF7F1] shadow-[0_10px_26px_rgba(16,43,80,0.06)] aspect-[16/10] lg:aspect-[4/3]">
                   <img
+                    {...getResponsiveImageProps(activeInvestigation.image)}
                     src={activeInvestigation.image}
                     alt={activeInvestigation.imageAlt}
                     loading="lazy"

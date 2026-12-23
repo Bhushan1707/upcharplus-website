@@ -3,6 +3,7 @@ import { CheckCircle2, X } from 'lucide-react';
 import type { HealthArticleItem } from '../config/siteContent';
 import { HOME_CONTENT_BY_LANG } from '../config/homeContentByLang';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollLock } from '../utils/useScrollLock';
 
 export type ModalState =
   | { type: 'article'; article: HealthArticleItem }
@@ -21,6 +22,8 @@ export const InfoModal: React.FC<InfoModalProps> = ({ modal, onClose }) => {
   const { language } = useLanguage();
   const modalCopy = HOME_CONTENT_BY_LANG[language].modal;
 
+  useScrollLock(modal !== null);
+
   useEffect(() => {
     if (!modal) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -36,6 +39,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ modal, onClose }) => {
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
+      data-lenis-prevent
       aria-modal="true"
       aria-labelledby="upchar-modal-title"
     >
@@ -46,7 +50,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ modal, onClose }) => {
         className="fixed inset-0 bg-[#071C3D]/55"
       />
 
-      <div className="relative z-10 w-full max-w-[600px] max-h-[86vh] overflow-y-auto rounded-[22px] bg-white border border-[#DCEEE7] shadow-2xl p-6 sm:p-7">
+      <div className="relative z-10 w-full max-w-[600px] max-h-[86dvh] overflow-y-auto overscroll-contain rounded-[22px] bg-white border border-[#DCEEE7] shadow-2xl p-6 sm:p-7">
         <button
           type="button"
           onClick={onClose}

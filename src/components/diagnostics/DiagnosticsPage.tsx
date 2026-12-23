@@ -5,6 +5,7 @@ import {
   type DiagnosticService,
 } from '../../config/diagnosticsData';
 import { useLanguage } from '../../context/LanguageContext';
+import { ServiceLinks } from '../seo/ServiceLinks';
 import { scrollToSection } from '../../utils/smoothScroll';
 import { DiagnosticsHero } from './DiagnosticsHero';
 import { DiagnosticsGlanceStrip } from './DiagnosticsGlanceStrip';
@@ -20,7 +21,23 @@ interface DiagnosticsPageProps {
   initialSectionAnchor?: string | null;
   onNavigateHome: () => void;
   onContactUs: () => void;
+  onNavigate: (href: string, id: string) => void;
 }
+
+const TEST_PAGES_HEADING = {
+  en: 'Read more about each test',
+  mr: 'प्रत्येक चाचणीबद्दल अधिक माहिती',
+  hi: 'प्रत्येक जाँच के बारे में और जानें',
+};
+
+const DIAGNOSTIC_SERVICE_SLUGS = [
+  'ultrasonography',
+  'pathology-lab',
+  'x-ray',
+  'ecg',
+  '2d-echocardiography',
+  'pulmonary-function-test',
+];
 
 const SECTION_IDS: DiagnosticService['id'][] = [
   'ultrasonography',
@@ -35,6 +52,7 @@ export const DiagnosticsPage: React.FC<DiagnosticsPageProps> = ({
   initialSectionAnchor = null,
   onNavigateHome,
   onContactUs,
+  onNavigate,
 }) => {
   const { language } = useLanguage();
   const [activeServiceId, setActiveServiceId] = useState<string | null>(
@@ -58,7 +76,7 @@ export const DiagnosticsPage: React.FC<DiagnosticsPageProps> = ({
     return () => window.clearTimeout(timer);
   }, [language]);
 
-  // Support direct links such as /diagnostics/x-ray or /diagnostics#pft
+  // Support direct links such as /diagnostics#pft
   useEffect(() => {
     const hashAnchor =
       typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
@@ -170,6 +188,17 @@ export const DiagnosticsPage: React.FC<DiagnosticsPageProps> = ({
         service={pftService}
         conditionsLabel={content.pftSection.conditionsLabel}
       />
+
+      {/* Links to each test's own page */}
+      <div className="bg-white py-12">
+        <div className="upchar-container">
+          <ServiceLinks
+            heading={TEST_PAGES_HEADING[language]}
+            slugs={DIAGNOSTIC_SERVICE_SLUGS}
+            onNavigate={onNavigate}
+          />
+        </div>
+      </div>
 
       {/* Section 09: Patient Information & Preparation */}
       <PatientPreparationSection

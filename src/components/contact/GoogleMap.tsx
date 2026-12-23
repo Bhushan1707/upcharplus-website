@@ -75,9 +75,9 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({ language, content }) => {
           <span className="w-12 h-12 rounded-2xl bg-white border border-[#CBEAD9] shadow-xs flex items-center justify-center mb-3.5">
             <MapPin className="w-6 h-6 text-[#079B50]" aria-hidden="true" />
           </span>
-          <h4 className="font-heading text-[16px] font-bold text-[#102B50]">
+          <h3 className="font-heading text-[16px] font-bold text-[#102B50]">
             {content.mapFallbackTitle}
-          </h4>
+          </h3>
           <p className="mt-1.5 text-[13.5px] leading-[1.58] text-[#536477] max-w-[340px]">
             {content.mapFallbackDescription}
           </p>

@@ -18,6 +18,7 @@ interface ServicesGridProps {
   services: MedicalService[];
   highlightedServiceId: string | null;
   onViewDetails: (service: MedicalService) => void;
+  onNavigate: (href: string, id: string) => void;
 }
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({
@@ -25,6 +26,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
   services,
   highlightedServiceId,
   onViewDetails,
+  onNavigate,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -269,7 +271,16 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 {/* Card Content Area */}
                 <div className="px-6 pt-3.5 pb-6 flex flex-col flex-1">
                   <h3 className="font-heading text-[20px] xl:text-[21.5px] font-bold leading-[1.24] text-[#09254A]">
-                    {service.title}
+                    <a
+                      href={service.route}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onNavigate(service.route, '');
+                      }}
+                      className="transition-colors hover:text-[#007A3D]"
+                    >
+                      {service.title}
+                    </a>
                   </h3>
 
                   <p className="mt-2.5 text-[14px] leading-[1.6] text-[#4A6371]">

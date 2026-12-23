@@ -193,3 +193,11 @@ test('provides complete EN, MR, and HI translations for every navigation item', 
     }
   }
 });
+
+test('the 404 page highlights no navigation item and the location page highlights Contact', () => {
+  assert.equal(getActiveNavigationState({ pathname: '/unknown', route: 'not-found' }).activeParentId, null);
+  assert.equal(
+    getActiveNavigationState({ pathname: '/locations/clinic-in-mhasrul-nashik', route: 'location' }).activeParentId,
+    'contact'
+  );
+});

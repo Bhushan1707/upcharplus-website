@@ -12,6 +12,7 @@ import {
 } from '../../utils/healthAwarenessUtils';
 import { getHealthArticlePath } from '../../utils/routing';
 import { RevealOnScroll } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface LatestHealthArticlesProps {
   articles: HealthArticle[];
@@ -159,6 +160,8 @@ export const LatestHealthArticles: React.FC<LatestHealthArticlesProps> = ({
                         className="block aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#E6F6EF] to-[#D4EFE3]"
                       >
                         <img
+                          {...getResponsiveImageProps(article.featuredImage)}
+                          loading="lazy"
                           src={article.featuredImage}
                           alt={localized.imageAlt}
                           referrerPolicy="no-referrer"

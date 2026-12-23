@@ -269,7 +269,7 @@ export const NAVIGATION_ITEMS: NavMenuItem[] = [
     displayOrder: 6,
     isVisible: true,
     isEnabled: true,
-    activeRoutes: ['contact'],
+    activeRoutes: ['contact', 'location'],
     activeRoutePatterns: ['/contact-us', '/contact'],
   },
 ];

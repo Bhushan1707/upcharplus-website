@@ -16,6 +16,7 @@ export function UpcharLogo({ variant = 'header' }: UpcharLogoProps) {
     <img
       src={variant === 'footer' ? darkLogo : logo}
       alt={variant === 'wall' ? '' : 'Upchar PLUS Polyclinic & Diagnostic Centre'}
+      loading={variant === 'footer' ? 'lazy' : undefined}
       width={750}
       height={182}
       className={`block h-auto max-w-full select-none ${logoWidths[variant]}`}

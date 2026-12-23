@@ -338,7 +338,7 @@ export const HOME_CONTENT_BY_LANG: Record<SiteLanguage, HomeLocaleContent> = {
   },
   mr: {
     hero: {
-      eyebrow: 'स्वागत आहे',
+      eyebrow: 'म्हसरूळ, नाशिक येथील पॉलिक्लिनिक आणि डायग्नोस्टिक सेंटर',
       headingLine1: 'तुमचे आरोग्य.',
       headingLine2: 'आमचे प्राधान्य',
       description:
@@ -741,7 +741,7 @@ export const HOME_CONTENT_BY_LANG: Record<SiteLanguage, HomeLocaleContent> = {
   },
   hi: {
     hero: {
-      eyebrow: 'स्वागत है',
+      eyebrow: 'म्हसरूल, नासिक में पॉलीक्लिनिक और डायग्नोस्टिक सेंटर',
       headingLine1: 'आपका स्वास्थ्य.',
       headingLine2: 'हमारी प्राथमिकता',
       description:

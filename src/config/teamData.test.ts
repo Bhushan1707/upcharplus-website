@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   HOMEPAGE_LEADERSHIP_COPY_BY_LANG,
   TEAM_MEMBERS,
-  buildPersonJsonLd,
   getAboutLeadershipMembers,
   getHomepageLeadershipMembers,
   getLeadershipDirectoryMembers,
@@ -42,17 +41,17 @@ test('contains 11 official leadership members across 3 categories', () => {
   assert.deepEqual(
     founders.map((m) => [m.displayName, m.designation, m.slug]),
     [
-      ['Dr. Vinit Malgave', 'Co-Founder & Medical Director', 'vinit-malgave'],
-      ['Dr. Sapana Malgave (Mahale)', 'CEO & Director', 'sapana-malgave'],
-      ['Dr. Lalit Mahale', 'Associate Director', 'lalit-mahale'],
+      ['Dr. Vinit Malgave', 'Founder and Medical Director', 'vinit-malgave'],
+      ['Dr. Sapana Malgave', 'Co-founder & Director – Radiology and Finance · CEO', 'sapana-malgave'],
+      ['Dr. Lalit Mahale', 'Associate Director – Clinical & Business Development', 'lalit-mahale'],
     ]
   );
 
   assert.deepEqual(
     executives.map((m) => [m.displayName, m.designation, m.slug]),
     [
-      ['Dr. Gayatri', 'Chief Medical Officer', 'gayatri'],
-      ['Mr. Jayesh', 'Chief Operating Officer', 'jayesh'],
+      ['Dr. Gayatri Mahale', 'Head – Medical Services', 'gayatri'],
+      ['Mr. Jayesh Gurav', 'Manager', 'jayesh'],
       ['Mr. Machindra Bodake', 'Strategic Advisor (Marketing & Pharmacy)', 'machindra-bodake'],
     ]
   );
@@ -171,7 +170,7 @@ test('featured founding leadership members expose exact qualifications, icons, p
         name: 'Dr. Vinit Malgave',
         qualification: 'MBBS, MD (Medicine)',
         qualificationSummary: 'MBBS, MD (General Medicine)',
-        designation: 'Co-Founder & Medical Director',
+        designation: 'Founder and Medical Director',
         specialtyIcon: 'stethoscope',
         profileImage: '/teamphotos/vinit-malgave.webp',
         isFeatured: true,
@@ -179,10 +178,10 @@ test('featured founding leadership members expose exact qualifications, icons, p
       },
       {
         id: 'sapana-malgave',
-        name: 'Dr. Sapana Malgave (Mahale)',
+        name: 'Dr. Sapana Malgave',
         qualification: 'MBBS, MD (Radiology)',
         qualificationSummary: 'MBBS, MD (Radiology)',
-        designation: 'CEO & Director',
+        designation: 'Co-founder & Director – Radiology and Finance · CEO',
         specialtyIcon: 'imaging-monitor',
         profileImage: '/teamphotos/sapana-malgave.webp',
         isFeatured: true,
@@ -193,7 +192,7 @@ test('featured founding leadership members expose exact qualifications, icons, p
         name: 'Dr. Lalit Mahale',
         qualification: 'BAMS',
         qualificationSummary: 'BAMS',
-        designation: 'Associate Director',
+        designation: 'Associate Director – Clinical & Business Development',
         specialtyIcon: 'ayurveda-mortar',
         profileImage: '/teamphotos/lalit-mahale.webp',
         isFeatured: true,
@@ -226,25 +225,4 @@ test('other team members have draft profiles without public biography content', 
   for (const member of nonFoundingDrafts) {
     assert.equal(member.qualificationSummary, null, `${member.slug} must not invent degrees`);
   }
-});
-
-test('buildPersonJsonLd outputs Physician for Dr. Vinit and minimal Person for draft members', () => {
-  const vinit = getTeamMemberBySlug('vinit-malgave');
-  assert.ok(vinit);
-  const vinitLd = buildPersonJsonLd(vinit, 'https://upcharplus.com');
-  assert.equal(vinitLd['@type'], 'Physician');
-  assert.equal(vinitLd.name, 'Dr. Vinit Chandrakant Malgave');
-  assert.equal(vinitLd.jobTitle, 'Co-Founder & Medical Director');
-  assert.equal(vinitLd.url, 'https://upcharplus.com/our-team/vinit-malgave');
-  assert.equal(typeof vinitLd.description, 'string');
-  assert.equal(vinitLd.image, 'https://upcharplus.com/teamphotos/vinit-malgave.webp');
-
-  const sapana = getTeamMemberBySlug('sapana-malgave');
-  assert.ok(sapana);
-  const sapanaLd = buildPersonJsonLd(sapana, 'https://upcharplus.com');
-  assert.equal(sapanaLd['@type'], 'Person');
-  assert.equal(sapanaLd.jobTitle, 'CEO & Director');
-  assert.equal('description' in sapanaLd, false);
-  assert.equal(sapanaLd.image, 'https://upcharplus.com/teamphotos/sapana-malgave.webp');
-  assert.equal('award' in sapanaLd, false);
 });

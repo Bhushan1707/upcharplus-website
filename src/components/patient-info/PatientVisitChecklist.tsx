@@ -7,6 +7,7 @@ import {
 import { getChecklistProgress, toggleChecklistItem } from '../../utils/patientInfoUtils';
 import { RevealImage, RevealOnScroll, StaggerContainer } from '../motion/MotionPrimitives';
 import { ChecklistClipboardGraphic } from './PatientInfoIcons';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 const CHECKLIST_STORAGE_KEY = 'upcharplus-patient-visit-checklist-v1';
 
@@ -26,17 +27,24 @@ function readStoredChecklist(): string[] {
   }
 }
 
+const NO_CHECKED_IDS: string[] = [];
+
 export const PatientVisitChecklist: React.FC<PatientVisitChecklistProps> = ({ content }) => {
-  const [checkedIds, setCheckedIds] = useState<string[]>(readStoredChecklist);
+  const [storedIds, setStoredIds] = useState<string[] | null>(null);
+
+  // Read after mount so the first render matches the prerendered HTML
+  useEffect(() => setStoredIds(readStoredChecklist()), []);
 
   useEffect(() => {
+    if (!storedIds) return;
     try {
-      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedIds));
+      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(storedIds));
     } catch {
       // Ignore storage failures in restricted contexts
     }
-  }, [checkedIds]);
+  }, [storedIds]);
 
+  const checkedIds = storedIds ?? NO_CHECKED_IDS;
   const validIds = useMemo(() => content.items.map((item) => item.id), [content.items]);
   const progress = useMemo(
     () => getChecklistProgress(checkedIds, validIds, content.progressTemplate),
@@ -44,11 +52,11 @@ export const PatientVisitChecklist: React.FC<PatientVisitChecklistProps> = ({ co
   );
 
   const handleToggle = (id: string) => {
-    setCheckedIds((prev) => toggleChecklistItem(prev, id));
+    setStoredIds((prev) => toggleChecklistItem(prev ?? [], id));
   };
 
   const handleReset = () => {
-    setCheckedIds([]);
+    setStoredIds([]);
   };
 
   return (
@@ -169,6 +177,7 @@ export const PatientVisitChecklist: React.FC<PatientVisitChecklistProps> = ({ co
               maskClassName="rounded-[24px] overflow-hidden border border-white/90 bg-[#EAF7F1] shadow-[0_14px_38px_rgba(16,43,80,0.08)] h-full"
             >
               <img
+                {...getResponsiveImageProps(PATIENT_INFO_ASSETS.beforeVisitDesk)}
                 src={PATIENT_INFO_ASSETS.beforeVisitDesk}
                 alt={content.imageAlt}
                 loading="lazy"

@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
+import { REDIRECTS, cleanPathname } from './src/seo/redirects.ts';
 import { getAppointmentDoctors } from './src/config/appointmentConfig.ts';
 import {
   createSubmissionFingerprint,
@@ -318,9 +319,27 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const pagesDir = path.join(distDir, '_pages');
+
+    // Same rules as the generated .htaccess: one redirect to the canonical path, real 404s
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/_pages/')) {
+        return res.status(404).sendFile(path.join(distDir, '404.html'));
+      }
+      const target =
+        REDIRECTS[cleanPathname(req.path)] ??
+        (req.path.length > 1 && req.path.endsWith('/') ? req.path.replace(/\/+$/, '').replace(/^\/+/, '/') : null);
+      if (!target) return next();
+      const query = req.originalUrl.slice(req.path.length);
+      return res.redirect(301, target + query);
+    });
+    app.use(express.static(distDir, { redirect: false }));
+    app.get(/^\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/, (req, res, next) => {
+      const file = [req.params[0], req.params[1]].filter(Boolean).join('--');
+      res.sendFile(path.join(pagesDir, `${file}.html`), (error) => error && next());
+    });
+    app.use((_req, res) => {
+      res.status(404).sendFile(path.join(distDir, '404.html'));
     });
   }
 

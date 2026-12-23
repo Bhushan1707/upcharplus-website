@@ -22,11 +22,11 @@ interface DiagnosticFacilitiesSectionProps {
 }
 
 const DIAGNOSTIC_ROUTE_MAP: Record<string, string> = {
-  'ultrasound-imaging': '/diagnostics/ultrasonography',
-  'laboratory-investigation': '/diagnostics/laboratory',
-  'digital-xray-facility': '/diagnostics/x-ray',
-  'ecg-cardiac-facilities': '/diagnostics/ecg',
-  'pulmonary-function-testing': '/diagnostics/pft',
+  'ultrasound-imaging': '/services/ultrasonography',
+  'laboratory-investigation': '/services/pathology-lab',
+  'digital-xray-facility': '/services/x-ray',
+  'ecg-cardiac-facilities': '/services/ecg',
+  'pulmonary-function-testing': '/services/pulmonary-function-test',
 };
 
 export const DiagnosticFacilitiesSection: React.FC<DiagnosticFacilitiesSectionProps> = ({
@@ -114,11 +114,8 @@ export const DiagnosticFacilitiesSection: React.FC<DiagnosticFacilitiesSectionPr
     return () => ctx.revert();
   }, []);
 
-  const handleCardAction = (card: DiagnosticFacilityCardItem) => {
-    if (!onOpenDiagnosticDetail) return;
-    const href = DIAGNOSTIC_ROUTE_MAP[card.id] || '/diagnostics';
-    onOpenDiagnosticDetail(href);
-  };
+  const getCardHref = (card: DiagnosticFacilityCardItem) =>
+    DIAGNOSTIC_ROUTE_MAP[card.id] || '/diagnostics';
 
   return (
     <section
@@ -189,14 +186,18 @@ export const DiagnosticFacilitiesSection: React.FC<DiagnosticFacilitiesSectionPr
                       {getLocalizedFacilityStatusLabel(card.status, language)}
                     </span>
                     {onOpenDiagnosticDetail && (
-                      <button
-                        type="button"
-                        onClick={() => handleCardAction(card)}
+                      <a
+                        href={getCardHref(card)}
+                        aria-label={`${uiLabels.detailsButton}: ${card.title}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          onOpenDiagnosticDetail(getCardHref(card));
+                        }}
                         className="inline-flex items-center gap-1 font-semibold text-[#079B55] hover:text-[#087B4B] transition-colors cursor-pointer shrink-0"
                       >
                         <span>{uiLabels.detailsButton}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -250,14 +251,18 @@ export const DiagnosticFacilitiesSection: React.FC<DiagnosticFacilitiesSectionPr
                     {getLocalizedFacilityStatusLabel(card.status, language)}
                   </span>
                   {onOpenDiagnosticDetail && (
-                    <button
-                      type="button"
-                      onClick={() => handleCardAction(card)}
+                    <a
+                      href={getCardHref(card)}
+                      aria-label={`${uiLabels.detailsButton}: ${card.title}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onOpenDiagnosticDetail(getCardHref(card));
+                      }}
                       className="inline-flex items-center gap-1 font-semibold text-[#079B55] hover:text-[#087B4B] transition-colors cursor-pointer shrink-0"
                     >
                       <span>{uiLabels.detailsButton}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    </a>
                   )}
                 </div>
               </div>

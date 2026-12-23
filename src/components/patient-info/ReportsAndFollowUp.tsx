@@ -5,6 +5,7 @@ import {
   type PatientInfoLocaleContent,
 } from '../../config/patientInformationData';
 import { RevealImage, RevealOnScroll, StaggerContainer } from '../motion/MotionPrimitives';
+import { getResponsiveImageProps } from '../MedicalVisuals';
 
 interface ReportsAndFollowUpProps {
   content: PatientInfoLocaleContent['reportsSection'];
@@ -42,6 +43,7 @@ export const ReportsAndFollowUp: React.FC<ReportsAndFollowUpProps> = ({
                 maskClassName="rounded-[20px] overflow-hidden border border-white/90 bg-[#EAF7F1] shadow-[0_12px_30px_rgba(16,43,80,0.07)] aspect-[16/10]"
               >
                 <img
+                  {...getResponsiveImageProps(PATIENT_INFO_ASSETS.reportsHandover)}
                   src={PATIENT_INFO_ASSETS.reportsHandover}
                   alt={content.imageAlt}
                   loading="lazy"

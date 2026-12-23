@@ -14,7 +14,7 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLanguage: () => {},
 });
 
-function readInitialLanguage(): SiteLanguage {
+export function readInitialLanguage(): SiteLanguage {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);

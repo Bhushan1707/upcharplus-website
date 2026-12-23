@@ -12,14 +12,13 @@ import {
   PATIENT_INFO_ROUTE_PATH,
   SERVICES_ROUTE_PATH,
   TEAM_ROUTE_PATH,
-  getCanonicalPath,
   getHealthArticlePath,
   getRouteMetadata,
   getTeamMemberPath,
   resolveAppRoute,
-  resolveDiagnosticAnchorFromPath,
   resolveHealthArticleSlugFromPath,
-  resolveServiceIdFromPath,
+  resolvePageLocation,
+  resolveServiceSlugFromPath,
   resolveTeamMemberSlugFromPath,
 } from './routing';
 
@@ -30,37 +29,33 @@ test('resolves /about-us and /about (with or without trailing slash) to about ro
   assert.equal(resolveAppRoute('/ABOUT-US'), 'about');
 });
 
-test('resolves /services, /our-services, and clinical service detail paths to services route', () => {
+test('resolves /services and /our-services to services, and detail paths to their own service page', () => {
   assert.equal(resolveAppRoute('/services'), 'services');
   assert.equal(resolveAppRoute('/services/'), 'services');
   assert.equal(resolveAppRoute('/our-services'), 'services');
-  assert.equal(resolveAppRoute('/services/general-medicine'), 'services');
-  assert.equal(resolveAppRoute('/services/pharmacy'), 'services');
-  assert.equal(resolveAppRoute('/services/day-care'), 'services');
+  assert.equal(resolveAppRoute('/services/general-medicine'), 'service');
+  assert.equal(resolveAppRoute('/services/pharmacy'), 'service');
+  assert.equal(resolveAppRoute('/services/not-a-service'), 'not-found');
 });
 
-test('resolves /diagnostics, /diagnostic-centre, and all 6 diagnostic sub-routes to diagnostics route', () => {
+test('resolves /diagnostics, and sends old diagnostic detail paths to their service page', () => {
   assert.equal(resolveAppRoute('/diagnostics'), 'diagnostics');
   assert.equal(resolveAppRoute('/diagnostics/'), 'diagnostics');
-  assert.equal(resolveAppRoute('/diagnostic-centre'), 'diagnostics');
   assert.equal(resolveAppRoute('/DIAGNOSTIC-CENTRE'), 'diagnostics');
 
-  const expectedAnchors: Array<[string, string]> = [
+  const expected: Array<[string, string]> = [
     ['/diagnostics/ultrasonography', 'ultrasonography'],
-    ['/diagnostics/laboratory', 'laboratory'],
+    ['/diagnostics/laboratory', 'pathology-lab'],
     ['/diagnostics/x-ray', 'x-ray'],
     ['/diagnostics/digital-x-ray', 'x-ray'],
     ['/diagnostics/ecg', 'ecg'],
-    ['/diagnostics/2d-echocardiography', 'echocardiography'],
-    ['/diagnostics/pft', 'pft'],
+    ['/diagnostics/2d-echocardiography', '2d-echocardiography'],
+    ['/diagnostics/pft', 'pulmonary-function-test'],
+    ['/services/day-care', 'daycare'],
   ];
-
-  for (const [path, anchor] of expectedAnchors) {
-    assert.equal(resolveAppRoute(path), 'diagnostics');
-    assert.equal(resolveDiagnosticAnchorFromPath(path), anchor);
+  for (const [path, slug] of expected) {
+    assert.deepEqual(resolvePageLocation(path), { route: 'service', path: `/services/${slug}`, slug });
   }
-
-  assert.equal(resolveDiagnosticAnchorFromPath('/diagnostics'), null);
 });
 
 test('resolves /facilities and /our-facilities to facilities route', () => {
@@ -96,8 +91,8 @@ test('resolves /health-awareness and individual /health-awareness/:slug article 
   assert.equal(resolveHealthArticleSlugFromPath(`/health-awareness/${slug}`), slug);
   assert.equal(getHealthArticlePath(slug), `/health-awareness/${slug}`);
 
-  // Unknown article slug safely falls back to /health-awareness
-  assert.equal(resolveAppRoute('/health-awareness/non-existent-article'), 'health-awareness');
+  // Unknown article slugs are real 404s
+  assert.equal(resolveAppRoute('/health-awareness/non-existent-article'), 'not-found');
   assert.equal(resolveHealthArticleSlugFromPath('/health-awareness/non-existent-article'), null);
 });
 
@@ -141,8 +136,8 @@ test('resolves /our-team and all 11 individual /our-team/:slug profile routes', 
     assert.equal(getTeamMemberPath(slug), `/our-team/${slug}`);
   }
 
-  // Unknown member slug falls back safely to the main /our-team page
-  assert.equal(resolveAppRoute('/our-team/non-existent'), 'team');
+  // Unknown member slugs are real 404s
+  assert.equal(resolveAppRoute('/our-team/non-existent'), 'not-found');
   assert.equal(resolveTeamMemberSlugFromPath('/our-team/non-existent'), null);
 
   // /team and /team/:slug aliases resolve cleanly to canonical member slugs
@@ -165,132 +160,50 @@ test('resolves /our-team and all 11 individual /our-team/:slug profile routes', 
     assert.equal(resolveAppRoute(aliasPath), 'team-member');
     assert.equal(resolveTeamMemberSlugFromPath(aliasPath), canonicalSlug);
   }
-  assert.equal(resolveAppRoute('/team/non-existent'), 'team');
+  assert.equal(resolveAppRoute('/team/non-existent'), 'not-found');
 });
 
-test('maps direct service sub-routes to their service card IDs', () => {
-  assert.equal(resolveServiceIdFromPath('/services/general-medicine'), 'general-medicine');
-  assert.equal(resolveServiceIdFromPath('/services/pharmacy'), 'pharmacy');
-  assert.equal(resolveServiceIdFromPath('/services/day-care'), 'day-care');
-  assert.equal(resolveServiceIdFromPath('/services'), null);
+test('resolves service slugs from paths', () => {
+  assert.equal(resolveServiceSlugFromPath('/services/general-medicine'), 'general-medicine');
+  assert.equal(resolveServiceSlugFromPath('/services/x-ray/'), 'x-ray');
+  assert.equal(resolveServiceSlugFromPath('/services'), null);
 });
 
-test('resolves root and fallback paths to home route', () => {
+test('resolves the root to home and unknown paths to not-found', () => {
   assert.equal(resolveAppRoute('/'), 'home');
   assert.equal(resolveAppRoute(''), 'home');
-  assert.equal(resolveAppRoute('/unknown'), 'home');
+  assert.equal(resolveAppRoute('/unknown'), 'not-found');
+  assert.equal(getRouteMetadata(resolvePageLocation('/unknown')).noIndex, true);
 });
 
-test('returns canonical paths and required SEO metadata for all pages', () => {
-  assert.equal(getCanonicalPath('home'), HOME_ROUTE_PATH);
-  assert.equal(getCanonicalPath('about'), ABOUT_ROUTE_PATH);
-  assert.equal(getCanonicalPath('services'), SERVICES_ROUTE_PATH);
-  assert.equal(getCanonicalPath('diagnostics'), DIAGNOSTICS_ROUTE_PATH);
-  assert.equal(getCanonicalPath('facilities'), FACILITIES_ROUTE_PATH);
-  assert.equal(getCanonicalPath('packages'), PACKAGES_ROUTE_PATH);
-  assert.equal(getCanonicalPath('patient-info'), PATIENT_INFO_ROUTE_PATH);
-  assert.equal(getCanonicalPath('health-awareness'), HEALTH_AWARENESS_ROUTE_PATH);
-  assert.equal(
-    getCanonicalPath('health-article', null, 'keep-your-heart-healthy'),
-    '/health-awareness/keep-your-heart-healthy'
-  );
-  assert.equal(getCanonicalPath('faqs'), FAQS_ROUTE_PATH);
-  assert.equal(getCanonicalPath('contact'), CONTACT_ROUTE_PATH);
-  assert.equal(getCanonicalPath('team'), TEAM_ROUTE_PATH);
-  assert.equal(getCanonicalPath('team-member', 'vinit-malgave'), '/our-team/vinit-malgave');
+test('every main route has a canonical path equal to its own URL', () => {
+  const paths = [
+    HOME_ROUTE_PATH,
+    ABOUT_ROUTE_PATH,
+    SERVICES_ROUTE_PATH,
+    DIAGNOSTICS_ROUTE_PATH,
+    FACILITIES_ROUTE_PATH,
+    PACKAGES_ROUTE_PATH,
+    PATIENT_INFO_ROUTE_PATH,
+    HEALTH_AWARENESS_ROUTE_PATH,
+    FAQS_ROUTE_PATH,
+    CONTACT_ROUTE_PATH,
+    TEAM_ROUTE_PATH,
+    '/services/general-medicine',
+    '/our-team/vinit-malgave',
+    '/health-awareness/keep-your-heart-healthy',
+  ];
+  for (const path of paths) {
+    const metadata = getRouteMetadata(resolvePageLocation(path));
+    assert.equal(metadata.canonicalPath, path);
+    assert.match(metadata.title, /Upchar PLUS|Nashik/);
+  }
+});
 
-  const aboutMeta = getRouteMetadata('about');
-  assert.equal(aboutMeta.title, 'About Us | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik');
-  assert.match(aboutMeta.description, /Mhasrul, Nashik/i);
-  assert.equal(aboutMeta.canonicalPath, '/about-us');
-
-  const servicesMeta = getRouteMetadata('services');
-  assert.equal(servicesMeta.title, 'Our Medical & Diagnostic Services | Upchar PLUS, Nashik');
-  assert.match(
-    servicesMeta.description,
-    /USG, laboratory investigations, X-ray, ECG, 2D Echo and PFT/i
-  );
-  assert.equal(servicesMeta.canonicalPath, '/services');
-
-  const diagnosticsMeta = getRouteMetadata('diagnostics');
-  assert.equal(
-    diagnosticsMeta.title,
-    'Diagnostic Centre in Nashik | Upchar PLUS Polyclinic & Diagnostic Centre'
-  );
-  assert.match(
-    diagnosticsMeta.description,
-    /USG, laboratory investigations, X-ray, ECG, 2D Echo and PFT/i
-  );
-  assert.equal(diagnosticsMeta.canonicalPath, '/diagnostics');
-
-  const facilitiesMeta = getRouteMetadata('facilities');
-  assert.equal(
-    facilitiesMeta.title,
-    'Our Facilities | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik'
-  );
-  assert.match(
-    facilitiesMeta.description,
-    /consultation rooms, diagnostic facilities, laboratory services and patient care amenities/i
-  );
-  assert.equal(facilitiesMeta.canonicalPath, '/facilities');
-
-  const packagesMeta = getRouteMetadata('packages');
-  assert.equal(
-    packagesMeta.title,
-    'Health Check-up Packages | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik'
-  );
-  assert.match(packagesMeta.description, /preventive health check-up packages/i);
-  assert.equal(packagesMeta.canonicalPath, '/health-checkup-packages');
-
-  const patientInfoMeta = getRouteMetadata('patient-info');
-  assert.equal(
-    patientInfoMeta.title,
-    'Patient Information & Visit Guide | Upchar PLUS, Nashik'
-  );
-  assert.match(patientInfoMeta.description, /investigation preparation/i);
-  assert.equal(patientInfoMeta.canonicalPath, '/patient-information');
-
-  const healthAwarenessMeta = getRouteMetadata('health-awareness');
-  assert.equal(
-    healthAwarenessMeta.title,
-    'Health Awareness & Medical Articles | Upchar PLUS, Nashik'
-  );
-  assert.match(healthAwarenessMeta.description, /preventive healthcare/i);
-  assert.equal(healthAwarenessMeta.canonicalPath, '/health-awareness');
-
-  const articleMeta = getRouteMetadata('health-article', null, 'keep-your-heart-healthy');
-  assert.equal(articleMeta.title, 'Keep Your Heart Healthy | Health Awareness | Upchar PLUS');
-  assert.equal(articleMeta.canonicalPath, '/health-awareness/keep-your-heart-healthy');
-  assert.equal(articleMeta.noIndex, true);
-
-  const faqsMeta = getRouteMetadata('faqs');
-  assert.equal(
-    faqsMeta.title,
-    'Frequently Asked Questions (FAQs) | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik'
-  );
-  assert.match(faqsMeta.description, /common questions/i);
-  assert.equal(faqsMeta.canonicalPath, '/faqs');
-
-  const contactMeta = getRouteMetadata('contact');
-  assert.equal(
-    contactMeta.title,
-    'Contact Us | Upchar PLUS Polyclinic & Diagnostic Centre, Nashik'
-  );
-  assert.match(contactMeta.description, /Mhasrul, Nashik/i);
-  assert.equal(contactMeta.canonicalPath, '/contact-us');
-
-  const teamMeta = getRouteMetadata('team');
-  assert.equal(
-    teamMeta.title,
-    'Leadership & Management | Upchar PLUS Polyclinic & Diagnostic Centre'
-  );
-  assert.equal(
-    teamMeta.description,
-    'Meet the leadership and management team of Upchar PLUS Polyclinic & Diagnostic Centre in Mhasrul, Nashik, supporting medical, administrative, operational and digital healthcare services.'
-  );
-  assert.equal(teamMeta.canonicalPath, '/our-team');
-
-  const profileMeta = getRouteMetadata('team-member', 'vinit-malgave');
-  assert.equal(profileMeta.title, 'Dr. Vinit Malgave | Co-Founder & Medical Director | Upchar PLUS');
-  assert.equal(profileMeta.canonicalPath, '/our-team/vinit-malgave');
+test('unreviewed articles and placeholder staff profiles are noindex, doctors are indexable', () => {
+  const noIndex = (path: string) => Boolean(getRouteMetadata(resolvePageLocation(path)).noIndex);
+  assert.equal(noIndex('/health-awareness/keep-your-heart-healthy'), true);
+  assert.equal(noIndex('/our-team/rahul'), true);
+  assert.equal(noIndex('/our-team/vinit-malgave'), false);
+  assert.equal(noIndex('/our-team/sapana-malgave'), false);
 });

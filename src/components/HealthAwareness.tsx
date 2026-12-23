@@ -12,6 +12,8 @@ import {
   StaggerContainer,
 } from './motion/MotionPrimitives';
 import { ArticleCard } from './ArticleCard';
+import { mapHomepageArticleToAwarenessSlug } from '../utils/healthAwarenessUtils';
+import { getHealthArticlePath } from '../utils/routing';
 
 interface HealthAwarenessProps {
   onReadArticle: (article: HealthArticleItem) => void;
@@ -117,6 +119,7 @@ export const HealthAwareness: React.FC<HealthAwarenessProps> = ({
                 <SwiperSlide key={article.id} className="!h-auto">
                   <ArticleCard
                     article={article}
+                    href={getHealthArticlePath(mapHomepageArticleToAwarenessSlug(article.id))}
                     onReadMore={onReadArticle}
                     readMoreLabel={content.readMoreLabel}
                   />
@@ -149,7 +152,7 @@ export const HealthAwareness: React.FC<HealthAwarenessProps> = ({
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2" role="tablist" aria-label="Health article slides">
+            <div className="flex items-center" role="tablist" aria-label="Health article slides">
               {Array.from({ length: Math.min(3, snapCount) }).map((_, dotIdx) => {
                 const targetIdx = Math.min(dotIdx, content.articles.length - 1);
                 const isActive = activeIndex === targetIdx || (dotIdx === 0 && activeIndex === 0);
@@ -161,10 +164,14 @@ export const HealthAwareness: React.FC<HealthAwarenessProps> = ({
                     aria-selected={isActive}
                     aria-label={`View health articles group ${dotIdx + 1}`}
                     onClick={() => swiperRef.current?.slideTo(targetIdx)}
-                    className={`h-2.5 w-2.5 rounded-full transition-colors duration-250 cursor-pointer ${
-                      isActive ? 'bg-[#009747]' : 'bg-[#C4DBD2] hover:bg-[#8CCAA9]'
-                    }`}
-                  />
+                    className="group/dot grid h-6 w-6 place-items-center cursor-pointer"
+                  >
+                    <span
+                      className={`h-2.5 w-2.5 rounded-full transition-colors duration-250 ${
+                        isActive ? 'bg-[#009747]' : 'bg-[#C4DBD2] group-hover/dot:bg-[#8CCAA9]'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>

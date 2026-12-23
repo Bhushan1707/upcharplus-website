@@ -212,7 +212,7 @@ export const DiagnosticsHero: React.FC<DiagnosticsHeroProps> = ({
                 <span data-dh-heading-line className="heading-line">
                   {content.headingLine1}
                 </span>
-              </span>
+              </span>{' '}
               <span className="heading-mask">
                 <span data-dh-heading-line className="heading-line text-[#009747]">
                   {content.headingLine2}

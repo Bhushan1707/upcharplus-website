@@ -347,7 +347,7 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ onSelectPackage 
           </button>
 
           <div
-            className="flex items-center gap-2.5"
+            className="flex items-center"
             role="tablist"
             aria-label="Health check-up package slides"
           >
@@ -361,12 +361,16 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ onSelectPackage 
                   aria-selected={isActive}
                   aria-label={`View health check-up packages view ${dotIdx + 1} of ${snapCount}`}
                   onClick={() => handleDotClick(dotIdx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'w-7 bg-[#009747] shadow-[0_0_0_3px_rgba(0,151,71,0.16)]'
-                      : 'w-2.5 bg-[#BCD9CE] hover:bg-[#82C9A5]'
-                  }`}
-                />
+                  className="group/dot grid h-6 min-w-6 place-items-center px-1 cursor-pointer"
+                >
+                  <span
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-7 bg-[#009747] shadow-[0_0_0_3px_rgba(0,151,71,0.16)]'
+                        : 'w-2.5 bg-[#BCD9CE] group-hover/dot:bg-[#82C9A5]'
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>

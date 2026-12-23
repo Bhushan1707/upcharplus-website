@@ -175,7 +175,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
     secondaryCta: 'Explore Packages',
     imageKey: 'heroFamily' as HealthPackageImageId,
     imageAlt:
-      'Happy Indian parents with their young daughter smiling outdoors in soft natural morning light representing preventive family healthcare at Upchar PLUS',
+      'Happy Indian parents with their young daughter smiling outdoors in soft natural morning light',
   },
   benefitsStrip: [
     { id: 'early-detection', label: 'Early Detection', icon: 'earlyDetection' },
@@ -429,7 +429,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         icon: 'comprehensive',
         imageKey: 'pkgComprehensive',
         imageAlt:
-          'Physician discussing preventive health check-up care with a family at Upchar PLUS',
+          'Physician discussing preventive health check-up care with a family',
         imagePosition: 'center 22%',
       },
       {
@@ -970,7 +970,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         description:
           'Organized pathology and routine blood investigations to support preventive screening and clinical monitoring.',
         availability: 'operational',
-        detailHref: '/diagnostics/laboratory',
+        detailHref: '/services/pathology-lab',
         imageKey: 'diagLab',
         imageAlt:
           'Pathology specialist handling labeled blood investigation tubes beside laboratory instruments',
@@ -982,9 +982,9 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         description:
           'Non-invasive ultrasound imaging examinations to support internal organ assessment as clinically indicated.',
         availability: 'operational',
-        detailHref: '/diagnostics/ultrasonography',
+        detailHref: '/services/ultrasonography',
         imageKey: 'diagUsg',
-        imageAlt: 'Modern ultrasonography console and examination room at Upchar PLUS',
+        imageAlt: 'Modern ultrasonography console and examination room',
         imagePosition: 'center center',
       },
       {
@@ -993,7 +993,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         description:
           'X-ray imaging to assist in chest, orthopedic and general diagnostic evaluations.',
         availability: 'operational',
-        detailHref: '/diagnostics/x-ray',
+        detailHref: '/services/x-ray',
         imageKey: 'diagXray',
         imageAlt: 'Modern X-ray radiography suite prepared for diagnostic imaging',
         imagePosition: 'center center',
@@ -1004,7 +1004,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         description:
           'Cardiac electrical rhythm recording and ultrasound heart evaluation supporting cardiovascular assessment.',
         availability: 'planned',
-        detailHref: '/diagnostics/ecg',
+        detailHref: '/services/ecg',
         imageKey: 'diagEcgEcho',
         imageAlt: '2D Echocardiography cardiac ultrasound monitor and diagnostic transducer',
         imagePosition: 'center center',
@@ -1015,7 +1015,7 @@ export const HEALTH_PACKAGES_PAGE_CONTENT = {
         description:
           'Respiratory spirometry evaluation to measure lung capacity and assist in airway health assessment.',
         availability: 'planned',
-        detailHref: '/diagnostics/pft',
+        detailHref: '/services/pulmonary-function-test',
         imageKey: 'diagPft',
         imageAlt: 'Pulmonary Function Test spirometer and respiratory diagnostic chart display',
         imagePosition: 'center center',

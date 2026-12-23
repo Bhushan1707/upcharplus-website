@@ -7,6 +7,7 @@ import {
   type DiagnosticsLocaleContent,
   type PatientPreparationCard,
 } from '../../config/diagnosticsData';
+import { useScrollLock } from '../../utils/useScrollLock';
 import { PreparationCardIcon } from './DiagnosticIcons';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
@@ -23,6 +24,7 @@ export const PatientPreparationSection: React.FC<PatientPreparationSectionProps>
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [selectedCard, setSelectedCard] = useState<PatientPreparationCard | null>(null);
+  useScrollLock(selectedCard !== null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -189,6 +191,7 @@ export const PatientPreparationSection: React.FC<PatientPreparationSectionProps>
       {selectedCard && (
         <div
           role="dialog"
+          data-lenis-prevent
           aria-modal="true"
           aria-labelledby="prep-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -199,7 +202,7 @@ export const PatientPreparationSection: React.FC<PatientPreparationSectionProps>
             onClick={() => setSelectedCard(null)}
             className="fixed inset-0 bg-[#071C3D]/50 backdrop-blur-[2px] cursor-pointer"
           />
-          <div className="relative z-10 w-full max-w-[540px] rounded-[24px] bg-white border border-[#D8EDE3] shadow-[0_24px_60px_rgba(9,37,74,0.2)] p-6 sm:p-7">
+          <div className="relative z-10 w-full max-w-[540px] max-h-[88dvh] overflow-y-auto overscroll-contain rounded-[24px] bg-white border border-[#D8EDE3] shadow-[0_24px_60px_rgba(9,37,74,0.2)] p-6 sm:p-7">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5F2EC]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[12px] bg-[#E8F8F0] border border-[#C3E9D6] flex items-center justify-center shrink-0">
