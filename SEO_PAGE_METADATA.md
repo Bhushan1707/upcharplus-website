@@ -220,9 +220,9 @@ Values as they appear in the built HTML. Generated on 23 December 2026 from `dis
 ### `/our-team/gayatri`
 
 - **Title** (40): Dr. Gayatri Mahale | Upchar PLUS, Nashik
-- **Description** (91): Dr. Gayatri Mahale is Head – Medical Services at Upchar PLUS polyclinic in Mhasrul, Nashik.
+- **Description** (112): Dr. Gayatri Mahale, MBBS, MD (Medicine) is Head – Medical Services at Upchar PLUS polyclinic in Mhasrul, Nashik.
 - **H1:** Dr. Gayatri Mahale
-- **Schema:** BreadcrumbList, Person
+- **Schema:** BreadcrumbList, Person + Physician
 - **Social image:** `/teamphotos/gayatri.webp`
 
 ## Pages kept out of search (19, `noindex, follow`)

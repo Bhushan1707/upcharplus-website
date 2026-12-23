@@ -77,7 +77,7 @@ See [SEO_PAGE_METADATA.md](SEO_PAGE_METADATA.md). 27 pages are indexed. 19 are n
 | `MedicalClinic` (`https://upcharplus.com/#clinic`), `WebSite`, `WebPage` | Every page |
 | `BreadcrumbList` | Every page except home |
 | `Service` | Services marked as available: general medicine, diabetes, hypertension, pathology, ECG, PFT |
-| `Person` + `Physician` | Dr. Vinit Malgave, Dr. Sapana Malgave |
+| `Person` + `Physician` | Dr. Vinit Malgave, Dr. Sapana Malgave, Dr. Gayatri Mahale |
 | `Person` | Other team members |
 
 Left out because they are not confirmed: opening hours, coordinates, ratings, reviews, registration numbers, and the four hospital posts of Dr. Vinit Malgave that the project marks as unverified. The JSON was checked for valid syntax and content. Google's Rich Results Test needs the live site.

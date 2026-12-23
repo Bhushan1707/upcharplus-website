@@ -1,15 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   ABOUT_LEADERSHIP_COPY,
   getAboutLeadershipMembers,
   type TeamLanguage,
 } from '../../config/teamData';
 import { getLocalizedTeamMember } from '../../config/teamTranslations';
-import { TEAM_ROUTE_PATH, getTeamMemberPath } from '../../utils/routing';
-import { MemberPortrait } from '../team/MemberPortrait';
+import { TEAM_ROUTE_PATH } from '../../utils/routing';
+import { DoctorCard } from '../team/DoctorCard';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,7 +37,7 @@ export const AboutLeadershipSection: React.FC<AboutLeadershipSectionProps> = ({
       const headingLine = el.querySelector('[data-al-heading-line]');
       const paragraphs = el.querySelectorAll('[data-al-para]');
       const cta = el.querySelector('[data-al-cta]');
-      const cards = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('[data-al-card]'));
+      const cards = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('[data-doctor-card]'));
       const portraits = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('[data-portrait-inner]'));
 
       const tl = gsap.timeline({
@@ -185,38 +185,16 @@ export const AboutLeadershipSection: React.FC<AboutLeadershipSectionProps> = ({
 
           {/* Right Editorial 3-Portrait Arrangement on Organic Soft-Mint Surface (7 cols) */}
           <div className="lg:col-span-7 relative">
-            <div className="relative rounded-[32px] rounded-tl-[64px] rounded-br-[64px] p-5 sm:px-7 sm:pt-8 sm:pb-7 bg-gradient-to-br from-[#F0FAF6] via-[#E5F5EE]/90 to-[#F6FCF9] border border-[#D4EDE1] shadow-[0_14px_36px_rgba(0,103,74,0.06)]">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-4.5 items-stretch">
-                {founders.map((member, idx) => (
-                  <a
+            <div className="relative rounded-[32px] rounded-tl-[64px] rounded-br-[64px] p-5 sm:p-7 bg-gradient-to-br from-[#F0FAF6] via-[#E5F5EE]/90 to-[#F6FCF9] border border-[#D4EDE1] shadow-[0_14px_36px_rgba(0,103,74,0.06)]">
+              <div className="grid grid-cols-1 auto-rows-fr sm:grid-cols-3 gap-4 sm:gap-4.5 items-stretch">
+                {founders.map((member) => (
+                  <DoctorCard
                     key={member.id}
-                    href={getTeamMemberPath(member.slug)}
-                    data-al-card
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateToMember(member.slug);
-                    }}
-                    className={`group rounded-[20px] bg-white/95 border border-white p-2.5 shadow-[0_10px_24px_rgba(9,37,74,0.06)] hover:border-[#9AD9BA] hover:shadow-[0_16px_32px_rgba(0,103,74,0.11)] transition-[border-color,box-shadow] duration-300 flex flex-col ${
-                      idx === 1 ? 'sm:-translate-y-2.5' : ''
-                    }`}
-                  >
-                    <div className="rounded-[14px] overflow-hidden">
-                      <MemberPortrait member={member} compact />
-                    </div>
-
-                    <div className="pt-3 pb-1 px-1 flex flex-col flex-1">
-                      <h3 className="font-heading text-[14.5px] font-bold leading-[1.28] text-[#09254A] group-hover:text-[#008477] transition-colors">
-                        {member.displayName}
-                      </h3>
-                      <p className="mt-1 text-[12px] font-semibold leading-[1.38] text-[#009747]">
-                        {member.designation}
-                      </p>
-                      <span className="mt-auto pt-2.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#4D6878] group-hover:text-[#009747] transition-colors">
-                        <span>{copy.viewProfileLabel}</span>
-                        <ArrowUpRight className="w-3 h-3 stroke-[2.3]" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </a>
+                    member={member}
+                    viewProfileLabel={copy.viewProfileLabel}
+                    onSelect={onNavigateToMember}
+                    className="p-[9px]"
+                  />
                 ))}
               </div>
             </div>

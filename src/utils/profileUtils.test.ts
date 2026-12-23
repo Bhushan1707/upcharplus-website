@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { TEAM_MEMBERS, getTeamMemberBySlug } from '../config/teamData';
 import {
   getMemberInitials,
+  keepConnectors,
   resolveProfileViewModel,
   toggleExpertiseAccordion,
 } from './profileUtils';
@@ -71,4 +72,10 @@ test('getMemberInitials skips honorifics and parenthetical maiden names cleanly'
   assert.equal(getMemberInitials('Mr. Machindra Bodake'), 'MB');
   assert.equal(getMemberInitials('Mrs. Pooja'), 'PO');
   assert.equal(getMemberInitials('Mr. Bhushan'), 'BH');
+});
+
+test('keepConnectors stops a wrapped line from starting with "&" or "–"', () => {
+  assert.equal(keepConnectors('Founder & Medical Director'), 'Founder\u00a0& Medical Director');
+  assert.equal(keepConnectors('Head – Medical Services'), 'Head\u00a0– Medical Services');
+  assert.equal(keepConnectors('Associate Director'), 'Associate Director');
 });

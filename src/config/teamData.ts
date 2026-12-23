@@ -145,6 +145,11 @@ export interface TeamMember {
 
   eyebrowLabel: string;
   designation: string;
+  /**
+   * Card wording: the designation split into a title and a responsibility. `summary` is a short
+   * description that the Team and About page cards show when there is no responsibility.
+   */
+  cardDesignation?: { title: string; responsibility?: string; summary?: string };
   professionalTitle?: string | null;
   /** Concise qualification label displayed on leadership showcase cards */
   qualification?: string | null;
@@ -218,6 +223,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     fullName: 'Dr. Vinit Chandrakant Malgave',
     eyebrowLabel: 'FOUNDER • MEDICAL DIRECTOR',
     designation: 'Founder and Medical Director',
+    cardDesignation: {
+      title: 'Founder & Medical Director',
+      summary: 'Consultant Physician specializing in General Medicine.',
+    },
     professionalTitle: 'Consultant Physician',
     qualification: 'MBBS, MD (Medicine)',
     qualificationSummary: 'MBBS, MD (General Medicine)',
@@ -519,6 +528,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     fullName: 'Dr. Sapana Malgave (Mahale)',
     eyebrowLabel: 'CO-FOUNDER & DIRECTOR – RADIOLOGY AND FINANCE • CEO',
     designation: 'Co-founder & Director – Radiology and Finance · CEO',
+    cardDesignation: {
+      title: 'Co-Founder & CEO',
+      responsibility: 'Director – Radiology & Finance',
+    },
     professionalTitle: null,
     qualification: 'MBBS, MD (Radiology)',
     qualificationSummary: 'MBBS, MD (Radiology)',
@@ -627,6 +640,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     fullName: 'Dr. Lalit Mahale',
     eyebrowLabel: 'ASSOCIATE DIRECTOR – CLINICAL & BUSINESS DEVELOPMENT',
     designation: 'Associate Director – Clinical & Business Development',
+    cardDesignation: {
+      title: 'Associate Director',
+      responsibility: 'Clinical & Business Development',
+    },
     professionalTitle: null,
     qualification: 'BAMS',
     qualificationSummary: 'BAMS',
@@ -712,6 +729,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     eyebrowLabel: 'HEAD – MEDICAL SERVICES',
     designation: 'Head – Medical Services',
     professionalTitle: null,
+    qualification: 'MBBS, MD (Medicine)',
     qualificationSummary: null,
     department: 'Medical Administration',
     location: 'Nashik, Maharashtra',

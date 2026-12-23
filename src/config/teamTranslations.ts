@@ -6,6 +6,7 @@ export interface TeamMemberLocaleOverride {
   fullName?: string;
   eyebrowLabel?: string;
   designation?: string;
+  cardDesignation?: TeamMember['cardDesignation'];
   professionalTitle?: string | null;
   qualification?: string | null;
   qualificationSummary?: string | null;
@@ -72,6 +73,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. विनीत चंद्रकांत मालगवे',
       eyebrowLabel: 'संस्थापक • वैद्यकीय संचालक',
       designation: 'संस्थापक आणि वैद्यकीय संचालक',
+      cardDesignation: {
+        title: 'संस्थापक आणि वैद्यकीय संचालक',
+        summary: 'जनरल मेडिसिनमध्ये विशेष प्राविण्य असलेले सल्लागार फिजिशियन.',
+      },
       professionalTitle: 'सल्लागार फिजिशियन',
       qualification: 'MBBS, MD (मेडिसिन)',
       qualificationSummary: 'MBBS, MD (जनरल मेडिसिन)',
@@ -348,6 +353,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. सपना मालगवे (महाले)',
       eyebrowLabel: 'सह-संस्थापक व संचालक – रेडिओलॉजी आणि वित्त • मुख्य कार्यकारी अधिकारी',
       designation: 'सह-संस्थापक व संचालक – रेडिओलॉजी आणि वित्त · मुख्य कार्यकारी अधिकारी',
+      cardDesignation: {
+        title: 'सह-संस्थापक व मुख्य कार्यकारी अधिकारी',
+        responsibility: 'संचालक – रेडिओलॉजी आणि वित्त',
+      },
       qualification: 'MBBS, MD (रेडिओलॉजी)',
       qualificationSummary: 'MBBS, MD (रेडिओलॉजी)',
       department: 'व्यवस्थापन',
@@ -433,6 +442,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. ललित महाले',
       eyebrowLabel: 'सहयोगी संचालक – क्लिनिकल सेवा आणि व्यवसाय विकास',
       designation: 'सहयोगी संचालक – क्लिनिकल सेवा आणि व्यवसाय विकास',
+      cardDesignation: {
+        title: 'सहयोगी संचालक',
+        responsibility: 'क्लिनिकल सेवा आणि व्यवसाय विकास',
+      },
       qualification: 'BAMS',
       qualificationSummary: 'BAMS',
       department: 'व्यवस्थापन',
@@ -494,6 +507,7 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. गायत्री महाले',
       eyebrowLabel: 'प्रमुख – वैद्यकीय सेवा',
       designation: 'प्रमुख – वैद्यकीय सेवा',
+      qualification: 'MBBS, MD (मेडिसिन)',
       department: 'वैद्यकीय प्रशासन',
       location: 'नाशिक, महाराष्ट्र',
       sampleDraftContent: {
@@ -929,6 +943,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. विनीत चंद्रकांत मालगवे',
       eyebrowLabel: 'संस्थापक • चिकित्सा निदेशक',
       designation: 'संस्थापक और चिकित्सा निदेशक',
+      cardDesignation: {
+        title: 'संस्थापक और चिकित्सा निदेशक',
+        summary: 'जनरल मेडिसिन में विशेषज्ञता वाले सलाहकार फिजिशियन।',
+      },
       professionalTitle: 'सलाहकार फिजिशियन',
       qualification: 'MBBS, MD (मेडिसिन)',
       qualificationSummary: 'MBBS, MD (जनरल मेडिसिन)',
@@ -1204,6 +1222,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. सपना मालगवे (महाले)',
       eyebrowLabel: 'सह-संस्थापक एवं निदेशक – रेडियोलॉजी और वित्त • मुख्य कार्यकारी अधिकारी',
       designation: 'सह-संस्थापक एवं निदेशक – रेडियोलॉजी और वित्त · मुख्य कार्यकारी अधिकारी',
+      cardDesignation: {
+        title: 'सह-संस्थापक एवं मुख्य कार्यकारी अधिकारी',
+        responsibility: 'निदेशक – रेडियोलॉजी और वित्त',
+      },
       qualification: 'MBBS, MD (रेडियोलॉजी)',
       qualificationSummary: 'MBBS, MD (रेडियोलॉजी)',
       department: 'प्रबंधन',
@@ -1249,6 +1271,10 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. ललित महाले',
       eyebrowLabel: 'एसोसिएट डायरेक्टर – क्लिनिकल सेवाएँ और व्यवसाय विकास',
       designation: 'एसोसिएट डायरेक्टर – क्लिनिकल सेवाएँ और व्यवसाय विकास',
+      cardDesignation: {
+        title: 'एसोसिएट डायरेक्टर',
+        responsibility: 'क्लिनिकल सेवाएँ और व्यवसाय विकास',
+      },
       qualification: 'BAMS',
       qualificationSummary: 'BAMS',
       department: 'प्रबंधन',
@@ -1259,6 +1285,7 @@ const TEAM_TRANSLATIONS_BY_LANG: Record<
       fullName: 'डॉ. गायत्री महाले',
       eyebrowLabel: 'प्रमुख – चिकित्सा सेवाएँ',
       designation: 'प्रमुख – चिकित्सा सेवाएँ',
+      qualification: 'MBBS, MD (मेडिसिन)',
       department: 'चिकित्सा प्रशासन',
       location: 'नासिक, महाराष्ट्र',
     },

@@ -247,6 +247,11 @@
     border-color 300ms ease;
 }
 
+/* Doctor cards on the Team and About pages */
+.leadership-card-doctor {
+  border-color: rgba(139, 214, 179, 0.62);
+}
+
 .leadership-card:hover {
   border-color: rgba(139, 214, 179, 0.95);
   box-shadow:
@@ -343,6 +348,7 @@
 }
 
 .leadership-pill-btn:hover,
+.leadership-card:hover .leadership-pill-btn,
 .leadership-showcase-card:hover .leadership-pill-btn {
   background-color: #079B50;
   border-color: #079B50;
@@ -355,6 +361,7 @@
 }
 
 .leadership-pill-btn:hover .leadership-btn-arrow,
+.leadership-card:hover .leadership-pill-btn .leadership-btn-arrow,
 .leadership-showcase-card:hover .leadership-pill-btn .leadership-btn-arrow {
   transform: translateX(3px);
 }

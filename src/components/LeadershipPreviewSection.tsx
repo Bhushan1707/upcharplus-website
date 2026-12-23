@@ -9,6 +9,7 @@ import {
 } from '../config/teamData';
 import { getLocalizedTeamMember } from '../config/teamTranslations';
 import { useLanguage } from '../context/LanguageContext';
+import { keepConnectors } from '../utils/profileUtils';
 import { TEAM_ROUTE_PATH, getTeamMemberPath } from '../utils/routing';
 import { prefersReducedMotion } from './motion/MotionPrimitives';
 import { MemberPortrait } from './team/MemberPortrait';
@@ -376,10 +377,11 @@ export const LeadershipPreviewSection: React.FC<LeadershipPreviewSectionProps> =
           </div>
 
           {/* Right Column (~69–71%): Three Equal-Height Founding Leadership Glass Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-5 2xl:gap-6 items-stretch">
+          <div className="grid grid-cols-1 auto-rows-fr md:grid-cols-3 gap-5 xl:gap-5 2xl:gap-6 items-stretch">
             {founders.map((member) => {
               const memberPath = getTeamMemberPath(member.slug);
               const qualificationLabel = member.qualification || member.qualificationSummary;
+              const { title, responsibility } = member.cardDesignation ?? { title: member.designation };
 
               return (
                 <article
@@ -414,7 +416,7 @@ export const LeadershipPreviewSection: React.FC<LeadershipPreviewSectionProps> =
                   </svg>
 
                   {/* Portrait with overlapping specialty icon */}
-                  <div className="relative z-10 mx-auto mb-4 w-[164px] md:w-[144px] lg:w-[156px] xl:w-[176px] 2xl:w-[188px] shrink-0">
+                  <div className="relative z-10 mx-auto mb-[18px] w-[164px] md:w-[144px] lg:w-[156px] xl:w-[176px] 2xl:w-[188px] shrink-0">
                     <div
                       data-hl-avatar
                       className="leadership-avatar-ring w-full rounded-[26px] overflow-hidden empty:aspect-[4/5]"
@@ -433,37 +435,43 @@ export const LeadershipPreviewSection: React.FC<LeadershipPreviewSectionProps> =
                     </div>
                   </div>
 
-                  {/* 3. Member Name (uniform slot height keeps lower rows perfectly aligned across cards) */}
-                  <div className="relative z-10 w-full min-h-[48px] flex items-center justify-center">
-                    <h3 className="font-heading text-[18.5px] md:text-[17.5px] xl:text-[20px] font-bold leading-[1.22] tracking-[-0.02em] text-[#102B50] text-balance">
-                      {member.displayName}
-                    </h3>
-                  </div>
+                  {/* 3. Member Name */}
+                  <h3 className="relative z-10 w-full font-heading text-[19px] md:text-[17.5px] xl:text-[20px] font-semibold leading-[1.22] tracking-[-0.02em] text-[#102B50] text-balance">
+                    {member.displayName}
+                  </h3>
 
                   {/* 4. Medical Qualification */}
-                  <div className="relative z-10 mt-1.5 min-h-[32px] flex items-center justify-center">
-                    {qualificationLabel && (
-                      <span className="inline-flex items-center justify-center rounded-[20px] bg-[#E8F7F0]/85 px-4 py-1 text-[13.5px] xl:text-[14.5px] font-semibold leading-[1.32] text-[#068245] whitespace-nowrap">
-                        {qualificationLabel}
-                      </span>
-                    )}
-                  </div>
+                  {qualificationLabel && (
+                    <span className="relative z-10 mt-2.5 inline-flex items-center justify-center rounded-[20px] bg-[#E8F7F0]/85 px-3.5 xl:px-4 py-1 text-[13px] xl:text-[14px] font-medium leading-[1.4] text-[#068245] whitespace-nowrap">
+                      {qualificationLabel}
+                    </span>
+                  )}
 
                   {/* 5. Thin Horizontal Divider */}
                   <div
                     aria-hidden="true"
-                    className="relative z-10 w-[86%] h-px bg-gradient-to-r from-transparent via-[#D2E9DE] to-transparent my-3.5"
+                    className="relative z-10 w-[86%] h-px bg-gradient-to-r from-transparent via-[#D2E9DE] to-transparent mt-3.5 mb-3"
                   />
 
-                  {/* 6. Leadership Designation */}
-                  <div className="relative z-10 w-full min-h-[36px] flex items-center justify-center">
-                    <p className="text-[13.5px] xl:text-[14px] font-medium leading-[1.35] text-[#3B546B] text-balance">
-                      {member.designation}
+                  {/* 6. Title and responsibility. Fills the free height so the buttons line up across
+                      the cards; a title on its own sits centred in that space. */}
+                  <div
+                    className={`relative z-10 flex flex-1 flex-col items-center gap-1 self-stretch text-balance md:-mx-1.5 ${
+                      responsibility ? 'justify-start' : 'justify-center'
+                    }`}
+                  >
+                    <p className="font-heading text-[16px] md:text-[15px] xl:text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#102B50]">
+                      {keepConnectors(title)}
                     </p>
+                    {responsibility && (
+                      <p className="text-[13.5px] md:text-[13px] leading-[1.4] tracking-[-0.01em] text-[#3B546B]">
+                        {keepConnectors(responsibility)}
+                      </p>
+                    )}
                   </div>
 
                   {/* 7. View Profile Pill Button */}
-                  <div className="relative z-10 mt-auto pt-3.5">
+                  <div className="relative z-10 mt-[18px]">
                     <a
                       href={memberPath}
                       aria-label={`${copy.viewProfileLabel} – ${member.displayName}`}

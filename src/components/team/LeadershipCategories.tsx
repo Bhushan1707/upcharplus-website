@@ -10,6 +10,7 @@ import {
 import { getLocalizedTeamMember } from '../../config/teamTranslations';
 import { useLanguage } from '../../context/LanguageContext';
 import { getTeamMemberPath } from '../../utils/routing';
+import { DoctorCard } from './DoctorCard';
 import { MemberPortrait } from './MemberPortrait';
 import { prefersReducedMotion } from '../motion/MotionPrimitives';
 
@@ -268,52 +269,16 @@ export const LeadershipCategories: React.FC<LeadershipCategoriesProps> = ({
           </div>
 
           {/* 4 Cards Per Row (Single Row), Full-Container Width, Equal Card Sizes */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6">
+          <div className="w-full grid grid-cols-1 auto-rows-fr sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6">
             {doctors.map((member) => (
-              <a
+              <DoctorCard
                 key={member.id}
-                href={getTeamMemberPath(member.slug)}
-                data-doctor-card
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectMember(member.slug);
-                }}
-                className="group leadership-card p-3.5 xl:p-4 flex flex-col h-full lg:min-h-[410px] xl:min-h-[430px] 2xl:min-h-[485px] focus-visible:outline-2 focus-visible:outline-[#008477]"
-              >
-                <div className="rounded-[14px] overflow-hidden border border-white/90 shadow-[0_5px_14px_rgba(9,37,74,0.05)]">
-                  <MemberPortrait
-                    member={member}
-                    pendingLabel={portraitPendingLabel}
-                    compact
-                  />
-                </div>
-
-                <div className="pt-4 pb-0.5 px-1 flex flex-col flex-1">
-                  <h3 className="font-heading text-[17px] xl:text-[18.5px] font-bold leading-[1.26] text-[#09254A] group-hover:text-[#008477] transition-colors">
-                    {member.displayName}
-                  </h3>
-
-                  <p className="mt-1 text-[13px] xl:text-[13.5px] font-semibold leading-[1.4] text-[#009747]">
-                    {member.designation}
-                  </p>
-
-                  {member.isPublished && member.shortBio && (
-                    <p className="mt-2 text-[13px] xl:text-[13.5px] leading-[1.52] text-[#405765] line-clamp-2">
-                      {member.shortBio}
-                    </p>
-                  )}
-
-                  <div className="mt-auto pt-3.5 flex items-center justify-between border-t border-[#D8EFE4]/80">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#09254A] group-hover:text-[#009747] transition-colors">
-                      <span>{viewProfileLabel}</span>
-                      <ArrowUpRight
-                        className="w-4 h-4 stroke-[2.2] text-[#009747] transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </div>
-              </a>
+                member={member}
+                viewProfileLabel={viewProfileLabel}
+                portraitPendingLabel={portraitPendingLabel}
+                onSelect={onSelectMember}
+                className="p-3.5 xl:p-4"
+              />
             ))}
           </div>
         </div>

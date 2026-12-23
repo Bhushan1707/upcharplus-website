@@ -12,6 +12,7 @@ import {
   getTeamMembersByCategory,
   type TeamMember,
 } from './teamData';
+import { getLocalizedTeamMember } from './teamTranslations';
 
 test('homepage leadership section copy is complete across EN, MR, and HI', () => {
   for (const lang of ['en', 'mr', 'hi'] as const) {
@@ -200,6 +201,66 @@ test('featured founding leadership members expose exact qualifications, icons, p
       },
     ]
   );
+});
+
+test('homepage leadership cards show the approved title and responsibility in every language', () => {
+  const founders = getHomepageLeadershipMembers();
+  assert.deepEqual(
+    founders.map((m) => m.cardDesignation),
+    [
+      {
+        title: 'Founder & Medical Director',
+        summary: 'Consultant Physician specializing in General Medicine.',
+      },
+      { title: 'Co-Founder & CEO', responsibility: 'Director – Radiology & Finance' },
+      { title: 'Associate Director', responsibility: 'Clinical & Business Development' },
+    ]
+  );
+  for (const lang of ['mr', 'hi'] as const) {
+    for (const member of founders) {
+      const localized = getLocalizedTeamMember(member, lang).cardDesignation;
+      assert.match(localized?.title ?? '', /[\u0900-\u097F]/);
+      assert.equal(Boolean(localized?.responsibility), Boolean(member.cardDesignation?.responsibility));
+    }
+  }
+});
+
+test('Our Doctors cards show a name, qualification, title and approved detail in every language', () => {
+  const doctors = getLeadershipDirectoryMembers('our-doctors');
+  assert.deepEqual(
+    doctors.map((m) => [
+      m.displayName,
+      m.qualification,
+      m.cardDesignation?.title ?? m.designation,
+      m.cardDesignation?.responsibility ?? m.cardDesignation?.summary,
+    ]),
+    [
+      [
+        'Dr. Vinit Malgave',
+        'MBBS, MD (Medicine)',
+        'Founder & Medical Director',
+        'Consultant Physician specializing in General Medicine.',
+      ],
+      [
+        'Dr. Sapana Malgave',
+        'MBBS, MD (Radiology)',
+        'Co-Founder & CEO',
+        'Director – Radiology & Finance',
+      ],
+      ['Dr. Lalit Mahale', 'BAMS', 'Associate Director', 'Clinical & Business Development'],
+      ['Dr. Gayatri Mahale', 'MBBS, MD (Medicine)', 'Head – Medical Services', undefined],
+    ]
+  );
+  for (const lang of ['mr', 'hi'] as const) {
+    for (const member of doctors) {
+      const localized = getLocalizedTeamMember(member, lang);
+      assert.equal(localized.qualification?.split(',')[0], member.qualification?.split(',')[0]);
+      assert.match(localized.cardDesignation?.title ?? localized.designation, /[\u0900-\u097F]/);
+      if (member.cardDesignation?.summary) {
+        assert.match(localized.cardDesignation?.summary ?? '', /[\u0900-\u097F]/);
+      }
+    }
+  }
 });
 
 test('other team members have draft profiles without public biography content', () => {

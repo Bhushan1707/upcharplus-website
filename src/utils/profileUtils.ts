@@ -79,3 +79,8 @@ export function getMemberInitials(name: string): string {
   }
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
+
+/** Ties "&" and "–" to the word before them, so a wrapped line never starts with one. */
+export function keepConnectors(text: string): string {
+  return text.replace(/ ([&–])/g, '\u00a0$1');
+}
