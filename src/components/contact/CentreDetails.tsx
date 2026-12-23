@@ -8,6 +8,7 @@ import {
   type ContactLocaleContent,
 } from '../../config/contactConfig';
 import { WhatsAppIcon } from './ContactIcons';
+import { WhatsAppButton } from '../WhatsAppButton';
 import { GoogleMap } from './GoogleMap';
 
 interface CentreDetailsProps {
@@ -87,6 +88,10 @@ export const CentreDetails: React.FC<CentreDetailsProps> = ({ language, content 
                 </span>
               )}
             </div>
+          </li>
+
+          <li>
+            <WhatsAppButton className="w-full sm:w-auto" />
           </li>
 
           {/* 4. Email */}

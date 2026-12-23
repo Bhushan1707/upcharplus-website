@@ -207,7 +207,7 @@ const EN_CONTENT: FaqLocaleContent = {
           id: 'appt-whatsapp',
           question: 'Can I book an appointment through WhatsApp?',
           answerParagraphs: [
-            'Yes. You can contact our reception team through the official WhatsApp option displayed on the website once published.',
+            'Yes. You can contact our reception team through the WhatsApp button shown on every page of this website. The team will confirm your appointment.',
           ],
         },
         {
@@ -612,7 +612,7 @@ const MR_CONTENT: FaqLocaleContent = {
           id: 'appt-whatsapp',
           question: 'मी WhatsApp द्वारे अपॉइंटमेंट बुक करू शकतो का?',
           answerParagraphs: [
-            'होय. वेबसाइटवर प्रकाशित केल्यानंतर तुम्ही अधिकृत WhatsApp पर्यायाद्वारे आमच्या रिसेप्शन टीमशी संपर्क साधू शकता.',
+            'होय. वेबसाइटच्या प्रत्येक पानावरील WhatsApp बटणाद्वारे तुम्ही आमच्या रिसेप्शन टीमशी संपर्क साधू शकता. टीम तुमची अपॉइंटमेंट निश्चित करेल.',
           ],
         },
         {
@@ -1017,7 +1017,7 @@ const HI_CONTENT: FaqLocaleContent = {
           id: 'appt-whatsapp',
           question: 'क्या मैं WhatsApp के माध्यम से अपॉइंटमेंट बुक कर सकता हूँ?',
           answerParagraphs: [
-            'हाँ। वेबसाइट पर प्रकाशित होने के बाद आप आधिकारिक WhatsApp विकल्प के माध्यम से हमारी रिसेप्शन टीम से संपर्क कर सकते हैं।',
+            'हाँ। वेबसाइट के हर पेज पर दिए गए WhatsApp बटन से आप हमारी रिसेप्शन टीम से संपर्क कर सकते हैं। टीम आपकी अपॉइंटमेंट की पुष्टि करेगी।',
           ],
         },
         {

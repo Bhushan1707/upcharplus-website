@@ -1,13 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CalendarPlus, MapPin, X } from 'lucide-react';
 import { SITE_IMAGES } from '../config/siteContent';
-import { UPCHAR_SHORT_ADDRESS } from '../config/contactConfig';
+import { UPCHAR_SHORT_ADDRESS, WHATSAPP_LABELS } from '../config/contactConfig';
 import { NAVIGATION_TRANSLATIONS } from '../config/navigationConfig';
 import { HOME_CONTENT_BY_LANG } from '../config/homeContentByLang';
 import { useLanguage } from '../context/LanguageContext';
 import { useScrollLock } from '../utils/useScrollLock';
 import { AppointmentForm, type AppointmentServiceSelection } from './AppointmentForm';
 import { ClinicImage } from './MedicalVisuals';
+import { WhatsAppButton } from './WhatsAppButton';
 
 export const APPOINTMENT_DIALOG_ID = 'appointment-booking-dialog';
 
@@ -111,6 +112,11 @@ export function AppointmentDialog({ open, onClose, serviceSelection }: Appointme
           </p>
 
           {hasOpenedRef.current && <AppointmentForm serviceSelection={serviceSelection} />}
+
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[14px] text-[#486371]">
+            <span>{WHATSAPP_LABELS[language].prefer}</span>
+            <WhatsAppButton variant="link" label={WHATSAPP_LABELS[language].chatWithTeam} />
+          </p>
         </div>
       </div>
     </dialog>

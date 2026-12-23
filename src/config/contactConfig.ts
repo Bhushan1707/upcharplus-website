@@ -56,12 +56,64 @@ export function normalizeDialableNumber(phone: string | null): string | null {
   return cleaned.length >= 10 ? cleaned : null;
 }
 
-export function buildWhatsappHref(whatsapp: string | null): string | null {
+/** The clinic's official number, for calls and WhatsApp. The VITE_CLINIC_* settings override it. */
+export const UPCHAR_OFFICIAL_NUMBER = '+91 93256 39461';
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  'Hello Upchar PLUS, I would like to enquire about an appointment. Please share the available timings and details. Thank you.';
+
+/** Prefilled messages by service page slug (see seo/servicePages.ts). */
+export const WHATSAPP_SERVICE_MESSAGES: Record<string, string> = {
+  'general-medicine': 'Hello Upchar PLUS, I would like to enquire about a General Medicine appointment.',
+  'diabetes-care': 'Hello Upchar PLUS, I would like to enquire about a Diabetes Care appointment.',
+  hypertension: 'Hello Upchar PLUS, I would like to enquire about a Hypertension Care appointment.',
+  ultrasonography: 'Hello Upchar PLUS, I would like to enquire about USG / Sonography services.',
+  'x-ray': 'Hello Upchar PLUS, I would like to enquire about X-ray services.',
+  'pathology-lab': 'Hello Upchar PLUS, I would like to enquire about Pathology and Lab Tests.',
+  ecg: 'Hello Upchar PLUS, I would like to enquire about ECG services.',
+  '2d-echocardiography': 'Hello Upchar PLUS, I would like to enquire about 2D Echo services.',
+  'pulmonary-function-test':
+    'Hello Upchar PLUS, I would like to enquire about PFT (Pulmonary Function Test) services.',
+  pharmacy: 'Hello Upchar PLUS, I would like to enquire about Pharmacy services.',
+  daycare: 'Hello Upchar PLUS, I would like to enquire about Daycare services.',
+};
+
+export const WHATSAPP_LABELS: Record<
+  ContactLanguage,
+  { chat: string; enquire: string; floating: string; prefer: string; chatWithTeam: string }
+> = {
+  en: {
+    chat: 'Chat on WhatsApp',
+    enquire: 'Enquire on WhatsApp',
+    floating: 'Chat with Upchar PLUS on WhatsApp',
+    prefer: 'Prefer WhatsApp?',
+    chatWithTeam: 'Chat with our team.',
+  },
+  mr: {
+    chat: 'WhatsApp वर चॅट करा',
+    enquire: 'WhatsApp वर चौकशी करा',
+    floating: 'उपचार PLUS शी WhatsApp वर चॅट करा',
+    prefer: 'WhatsApp सोयीचे आहे?',
+    chatWithTeam: 'आमच्या टीमशी चॅट करा.',
+  },
+  hi: {
+    chat: 'WhatsApp पर चैट करें',
+    enquire: 'WhatsApp पर पूछताछ करें',
+    floating: 'उपचार PLUS से WhatsApp पर चैट करें',
+    prefer: 'WhatsApp पसंद है?',
+    chatWithTeam: 'हमारी टीम से चैट करें।',
+  },
+};
+
+export function buildWhatsappHref(
+  whatsapp: string | null,
+  message: string = WHATSAPP_DEFAULT_MESSAGE
+): string | null {
   if (!whatsapp) return null;
   const digits = whatsapp.replace(/\D/g, '');
   if (digits.length < 10) return null;
   const normalized = digits.length === 10 ? `91${digits}` : digits;
-  return `https://wa.me/${normalized}`;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildGoogleMapsEmbedUrl(options: {
@@ -97,8 +149,8 @@ export const contactConfig: ContactConfig = {
   tagline: 'Your Health. Our Priority.',
   address: UPCHAR_OFFICIAL_ADDRESS,
   shortAddress: UPCHAR_SHORT_ADDRESS,
-  phone: readEnvValue('VITE_CLINIC_PHONE'),
-  whatsapp: readEnvValue('VITE_CLINIC_WHATSAPP'),
+  phone: readEnvValue('VITE_CLINIC_PHONE') || UPCHAR_OFFICIAL_NUMBER,
+  whatsapp: readEnvValue('VITE_CLINIC_WHATSAPP') || UPCHAR_OFFICIAL_NUMBER,
   email: readEnvValue('VITE_CLINIC_EMAIL') || 'care@upcharplus.com',
   mapsUrl: readEnvValue('VITE_CLINIC_MAPS_URL') || UPCHAR_DEFAULT_MAPS_URL,
   customMapEmbedUrl: readEnvValue('VITE_CLINIC_MAP_EMBED_URL'),
@@ -109,7 +161,7 @@ export const contactConfig: ContactConfig = {
     facebook: readEnvValue('VITE_SOCIAL_FACEBOOK'),
     instagram: readEnvValue('VITE_SOCIAL_INSTAGRAM'),
     youtube: readEnvValue('VITE_SOCIAL_YOUTUBE'),
-    whatsapp: buildWhatsappHref(readEnvValue('VITE_CLINIC_WHATSAPP')),
+    whatsapp: buildWhatsappHref(readEnvValue('VITE_CLINIC_WHATSAPP') || UPCHAR_OFFICIAL_NUMBER),
   },
 };
 

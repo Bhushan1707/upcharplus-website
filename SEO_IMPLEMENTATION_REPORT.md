@@ -29,7 +29,7 @@ The live site was checked with direct requests in December 2026.
 2. **Critical:** pages had no content or own title until JavaScript ran.
 3. **High:** unknown addresses returned 200, there was no sitemap or robots file, and http, www and trailing-slash versions were duplicates.
 4. **High:** no page existed for searches such as "sonography centre in Nashik" or "ECG test in Nashik".
-5. **High:** no phone number or opening hours are published. Both matter for patients and for local search.
+5. **High:** no phone number was published (added on 24 December), and opening hours are still missing. Both matter for patients and for local search.
 6. **Medium:** wrong PIN code in structured data, and "Center" and "Centre" were mixed.
 7. **Medium:** phones downloaded full-size photos, and the home page loaded nine photos before they were needed.
 8. **Medium:** the project data disagrees about whether some services are running (section 17).
@@ -45,6 +45,7 @@ The live site was checked with direct requests in December 2026.
 - Old diagnostic links, menus and cards now point to the matching service page, using real links.
 - Optional analytics that stays off until an ID is set. It sends event names and page paths only, never form values or health information.
 - The page behind an open window no longer scrolls on phones.
+- WhatsApp chat on every page, with a message prefilled for each service. Until the forms are fixed, this is the working way to reach the clinic from the site.
 - No package was added.
 
 ## 4. New pages created
@@ -95,13 +96,35 @@ Built. All pages may be crawled except `/api/`, and the file links to the sitema
 
 ## 12. Performance results
 
-@@PERF@@
+Lighthouse, run on a local copy, 23 and 24 December 2026, before the WhatsApp button was added.
+
+| Page | Device | Score | FCP | LCP | TBT | CLS | Page size |
+|---|---|---|---|---|---|---|---|
+| Home, old | Mobile | 45 | 4.3 s | 5.3 s | 1,380 ms | 0.022 | 725 KB |
+| **Home, new** | Mobile | 55 | 1.9 s | 3.9 s | 6,360 ms* | 0 | 577 KB |
+| Contact, old | Mobile | 46 | 4.3 s | 4.6 s | 1,760 ms | 0 | 699 KB |
+| **Contact, new** | Mobile | 71 | 0.9 s | 2.8 s | 1,310 ms | 0 | 441 KB |
+| **ECG page, new** | Mobile | 73 | 1.0 s | 3.2 s | 810 ms | 0 | 473 KB |
+| **Location page, new** | Mobile | 74 | 1.0 s | 2.6 s | 1,080 ms | 0 | 410 KB |
+| Home, old | Desktop | 64 | 1.1 s | 1.6 s | 610 ms | 0.001 | 725 KB |
+| **Home, new** | Desktop | 70 | 0.5 s | 0.9 s | 850 ms* | 0.024 | 699 KB |
+| **ECG page, new** | Desktop | 100 | 0.3 s | 0.7 s | 30 ms | 0.004 | 573 KB |
+
+\* The test laptop was on battery and busy with other programs. During these runs it was 2 to 5 times slower than during others, which mainly affects TBT and the score. An earlier build of the new home page scored 67 on mobile with 560 ms TBT when the laptop was free. Treat TBT as unreliable and measure again with PageSpeed Insights after launch.
+
+**Against the targets:**
+
+- **CLS** (0.1 or less): met on every page tested.
+- **LCP** (2.5 s or less): met on desktop. **Not yet met on mobile**, at 2.6 to 3.9 s on Lighthouse's simulated slow phone and network.
+- **INP** (200 ms or less): not measured. It needs real visitors.
+
+The remaining mobile cost is mostly the animation code on the home page. Reducing it further would mean removing some animations.
 
 ## 13. Accessibility improvements
 
 - Larger touch areas for slider dots, clear text for "Read More" links, and corrected heading order.
 - Every image has an `alt` attribute. Alt texts no longer present illustrative pictures as photos of the clinic.
-- @@A11Y@@
+- Lighthouse accessibility score: 100 on seven of the eight pages checked, and 96 on `/services`. SEO and best-practice scores: 100 on all eight.
 - Not changed: the brand green (`#079B50`) on white has a contrast of 3.6 to 1, and small text needs 4.5 to 1. A darker green such as `#077E41` for small text would fix it. This is a brand decision.
 
 ## 14. Google Business Profile recommendations
@@ -114,7 +137,7 @@ Nothing was changed in the profile. Check that a profile exists before creating 
 | Main category | "Medical clinic". Consider "Diagnostic center" if tests are the main business. |
 | Additional categories | Only for running services: "Medical laboratory", "General practitioner", "Medical diagnostic imaging center", "Pharmacy" |
 | Address | Shop No. 1, 2 & 3, Ground Floor, Shri Sai Krupa Residency, Mhasrul-Peth Link Road, Mhasrul, Nashik 422003. Same as on the site. Check the map pin at the entrance. |
-| Phone and hours | Add both, plus holiday hours. Publish the same values on the site. |
+| Phone and hours | Phone: +91 93256 39461, as on the site. Add opening and holiday hours, and publish the same hours on the site. |
 | Website link | `https://upcharplus.com/` |
 | Appointment link | `https://upcharplus.com/contact-us`, only after the forms work |
 | Services | Copy the names from the service pages. Leave out planned services. |
@@ -161,7 +184,7 @@ Possible clean-up, left alone: unused pictures in `public/assets/aistudio` (abou
 
 | Item | Current state |
 |---|---|
-| Phone and WhatsApp numbers | Missing |
+| Phone number | +91 93256 39461 was supplied as the WhatsApp number and is also shown for calls. Confirm that it takes calls. |
 | Opening hours | "To be announced" |
 | Sonography (USG) | Conflicting: "available" on the home page data, "pending approval" elsewhere. Also confirm PCPNDT registration. |
 | X-ray, 2D echo, pharmacy, day-care | Marked planned or awaiting approval. Confirm whether each is running. |
@@ -177,11 +200,11 @@ Possible clean-up, left alone: unused pictures in `public/assets/aistudio` (abou
 
 | Test | Result |
 |---|---|
-| Unit tests and type check | 103 of 103 passed, no type errors |
+| Unit tests and type check | 105 of 105 passed, no type errors |
 | Page status, canonical and `noindex` (46 pages) | All correct |
 | Redirects (55, every http, https, www and slash combination) | All correct, one step |
 | 404 for unknown addresses and missing files | Correct |
-| @@CRAWL@@ |
+| Chrome on mobile and desktop size, 47 pages, 94 views | No script errors, broken images, missing alt texts, broken links or sideways scrolling |
 | Menu navigation, Back, Forward, refresh, old links | Passed |
 | Marathi: switching and staying after refresh | Passed |
 | Booking window opens from a service page, locks the background and closes | Passed. A real submission was not sent. |

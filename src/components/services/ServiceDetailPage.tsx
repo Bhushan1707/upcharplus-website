@@ -1,6 +1,6 @@
 import React from 'react';
 import { CalendarPlus, Check, Info, MapPin } from 'lucide-react';
-import { UPCHAR_SHORT_ADDRESS } from '../../config/contactConfig';
+import { UPCHAR_SHORT_ADDRESS, WHATSAPP_LABELS, WHATSAPP_SERVICE_MESSAGES } from '../../config/contactConfig';
 import { getPatientInfoContent } from '../../config/patientInformationData';
 import { SERVICES_CONTENT_BY_LANG } from '../../config/servicesContent';
 import { getTeamMemberBySlug } from '../../config/teamData';
@@ -15,6 +15,7 @@ import {
   getTeamMemberPath,
 } from '../../utils/routing';
 import { ClinicImage } from '../MedicalVisuals';
+import { WhatsAppButton } from '../WhatsAppButton';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { ServiceLinks } from '../seo/ServiceLinks';
 
@@ -202,6 +203,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
                 >
                   {labels.contact}
                 </a>
+                <WhatsAppButton
+                  variant="outline"
+                  message={WHATSAPP_SERVICE_MESSAGES[slug]}
+                  label={WHATSAPP_LABELS[language].enquire}
+                />
               </div>
             </div>
             <div className="aspect-[16/9] overflow-hidden rounded-[28px] border-[3px] border-white/95 bg-[#E3F4EC] shadow-[0_22px_50px_rgba(9,37,74,0.11)]">

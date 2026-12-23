@@ -9,7 +9,7 @@ Nothing has been deployed. Work through the parts in order.
   - connect both forms to a form or booking service. This needs a code change.
 - [ ] The clinic owner confirms the items in section 17 of `SEO_IMPLEMENTATION_REPORT.md`.
 - [ ] A doctor reviews the new text in `src/seo/serviceLandingContent.ts`.
-- [ ] Set the known values in `.env` (see `.env.example`): phone, WhatsApp, working hours, map link. They are built into the pages, so rebuild after any change.
+- [ ] Set the known values in `.env` (see `.env.example`): working hours and map link. The phone and WhatsApp number is already set in `src/config/contactConfig.ts`. The values are built into the pages, so rebuild after any change.
 - [ ] Make sure patient records in `data/*.json` are never committed to git or uploaded to the public folder.
 
 ## 2. Build
@@ -50,6 +50,7 @@ curl -s  https://upcharplus.com/services/ecg | grep -o '<title>.*</title>'
 
 - [ ] If a redirect loops, the host is not telling Apache rules that the request is HTTPS. Remove the `HTTPS` block in part 3 of the template and use the host's "Force HTTPS" switch.
 - [ ] Send a test booking and a test enquiry, and confirm that the clinic receives both.
+- [ ] Tap the WhatsApp button on a phone with WhatsApp installed and check the number, the message and that it can be edited.
 - [ ] Open the site on a real iPhone and a real Android phone. Open and scroll the booking window.
 - [ ] Test `/`, one service page and one doctor page in Google's [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema validator](https://validator.schema.org/).
 - [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) for `/` and `/services/general-medicine`.

@@ -106,7 +106,7 @@ test('Contact actions gracefully handle unconfigured vs configured phone and Wha
   assert.equal(configured.hasPhone, true);
   assert.equal(configured.hasWhatsapp, true);
   assert.equal(configured.phoneHref, 'tel:+919822012345');
-  assert.equal(configured.whatsappHref, 'https://wa.me/919822012345');
+  assert.match(configured.whatsappHref ?? '', /^https:\/\/wa\.me\/919822012345\?text=Hello%20Upchar%20PLUS/);
 });
 
 test('Complete EN, MR, and HI translations exist for all Patient Information sections', () => {

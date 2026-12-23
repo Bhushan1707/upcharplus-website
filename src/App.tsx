@@ -30,6 +30,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import type { AppointmentServiceSelection } from './components/AppointmentForm';
 import { Footer } from './components/Footer';
+import { FloatingWhatsAppButton } from './components/WhatsAppButton';
 import { InfoModal, type ModalState } from './components/InfoModal';
 
 /** Navigation ids and homepage anchors that open a dedicated page. */
@@ -403,7 +404,10 @@ function AppShell({ initialPath }: AppProps) {
         appointmentServiceSelection={appointmentServiceSelection}
       />
 
-      <main className="flex-1">{renderPage()}</main>
+      <main className="flex-1">
+        {renderPage()}
+        <FloatingWhatsAppButton />
+      </main>
 
       <Footer
         onNavigate={handleNavigate}

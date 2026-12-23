@@ -15,7 +15,7 @@ export const AppointmentGuidance: React.FC<AppointmentGuidanceProps> = ({
   content,
   onContactUs,
 }) => {
-  const [unavailableChannel, setUnavailableChannel] = useState<'phone' | 'whatsapp' | null>(null);
+  const [unavailableChannel, setUnavailableChannel] = useState<'phone' | null>(null);
   const contactActions = resolvePatientContactActions({
     phone: contactConfig.phone,
     whatsapp: contactConfig.whatsapp,
@@ -27,14 +27,6 @@ export const AppointmentGuidance: React.FC<AppointmentGuidanceProps> = ({
       return;
     }
     setUnavailableChannel('phone');
-  };
-
-  const handleWhatsAppClick = () => {
-    if (contactActions.whatsappHref) {
-      window.location.href = contactActions.whatsappHref;
-      return;
-    }
-    setUnavailableChannel('whatsapp');
   };
 
   return (
@@ -104,10 +96,11 @@ export const AppointmentGuidance: React.FC<AppointmentGuidanceProps> = ({
               </button>
 
               {/* Card 3: WhatsApp */}
-              <button
+              <a
                 data-stagger-item
-                type="button"
-                onClick={handleWhatsAppClick}
+                href={contactActions.whatsappHref ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="patient-glass-card group text-center px-4 py-6 flex flex-col items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#00984F]"
               >
                 <span className="w-12 h-12 rounded-2xl bg-[#EBF9F2] text-[#00984F] flex items-center justify-center group-hover:bg-[#00984F] group-hover:text-white transition-colors duration-200">
@@ -123,10 +116,10 @@ export const AppointmentGuidance: React.FC<AppointmentGuidanceProps> = ({
                   <span>{content.methods.whatsapp.actionLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </span>
-              </button>
+              </a>
             </StaggerContainer>
 
-            {/* Graceful inline availability panel when phone/WhatsApp is not yet configured */}
+            {/* Graceful inline availability panel when the phone number is not configured */}
             {unavailableChannel && (
               <div
                 role="status"
@@ -136,9 +129,7 @@ export const AppointmentGuidance: React.FC<AppointmentGuidanceProps> = ({
                 <Info className="w-4 h-4 text-[#00984F] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex-1">
                   <p className="leading-[1.6]">
-                    {unavailableChannel === 'phone'
-                      ? content.unavailableNotice.phone
-                      : content.unavailableNotice.whatsapp}
+                    {content.unavailableNotice.phone}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <button
