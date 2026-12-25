@@ -1325,7 +1325,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     category: 'clinical-operations',
     directoryCategory: 'executive-administration',
     profileType: 'clinical-operations',
-    profileImage: null,
+    profileImage: '/teamphotos/kaveri-bodake.webp',
     imageAlt: null,
     shortBio: null,
     publishedContent: null,
